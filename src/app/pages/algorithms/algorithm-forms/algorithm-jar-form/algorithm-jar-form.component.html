@@ -48,13 +48,9 @@
                     (change)="handleFileInput($event.target.files)"
                 > -->
 
-                <hyt-button 
-                    [color]="'hyt-base'" 
-                    (clickFn)="clickChooseLabel()"
-                    [isDisabled]="btnChooseIsDisabled"
-                >
+                <button matButton="outlined" type="button" (click)="clickChooseLabel()" [disabled]="btnChooseIsDisabled">
                     <ng-container i18n="@@HYT_algorithm_choose_file">Choose File</ng-container>
-                </hyt-button>
+                </button>
 
                 <input 
                     name="algorithmFileName"
@@ -126,12 +122,9 @@
         <div class="error-overlay d-flex flex-column justify-content-center">
             <h4 i18n="@@HYT_error_occurred">An unexpected error has occurred</h4>
 
-            <hyt-button 
-                [color]="'hyt-base-default-white'" 
-                (click)="loadingStatus = LoadingStatus.Ready"
-            >
-                <span i18n="@@HYT_close">Close</span> <span class="icon-hyt_cancelC"></span> 
-            </hyt-button>
+            <button matButton="filled" (click)="loadingStatus = LoadingStatus.Ready">
+                <span i18n="@@HYT_close">Close</span>
+            </button>
         </div>
         }
 

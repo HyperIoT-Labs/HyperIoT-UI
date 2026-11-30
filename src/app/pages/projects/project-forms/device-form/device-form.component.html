@@ -178,16 +178,16 @@
                             </div> <!-- Field Confirm Password -->
 
                             <div class="container-form-field col-12 btn-form-account">
-                                <hyt-button class="mr-3"
-                                    id ="change-password-btn" 
+                                <button matButton="filled" class="mr-3"
+                                    id ="change-password-btn"
                                     type="submit"
-                                    [isDisabled]="notValidCpf()"
+                                    [disabled]="notValidCpf()"
                                 >
                                     <ng-container i18n="@@HYT_change_password">Update password</ng-container>
-                                </hyt-button>
-                                <hyt-button id ="cancel-change-password-btn" (click)="cancelPasswordChange($event)">
+                                </button>
+                                <button matButton id ="cancel-change-password-btn" (click)="cancelPasswordChange($event)">
                                     <ng-container i18n="@@HYT_change_password">Cancel</ng-container>
-                                </hyt-button>
+                                </button>
                             </div> <!-- Container Change Password Button -->
 
                         </div>
@@ -195,9 +195,9 @@
                     </form>
                 }
                     <div>
-                        <hyt-button [ngClass]="(entity.id && !devicePasswordChangeEnabled) ?  'mr-3':'displayNone' "  id ="enable-change-password-btn" (click)="enablePasswordChange($event)">
+                        <button matButton="outlined" [ngClass]="(entity.id && !devicePasswordChangeEnabled) ?  'mr-3':'displayNone' "  id ="enable-change-password-btn" (click)="enablePasswordChange($event)">
                             <ng-container i18n="@@HYT_change_password">Change password</ng-container>
-                        </hyt-button>
+                        </button>
                     </div>
                 <!--    END CHANGE PASSWORD FORM  -->
             </div>
@@ -245,12 +245,9 @@
         <div class="error-overlay d-flex flex-column justify-content-center">
             <h4 i18n="@@HYT_error_occurred">An unexpected error has occurred</h4>
 
-            <hyt-button 
-                [color]="'hyt-base-default-white'" 
-                (click)="loadingStatus = LoadingStatus.Ready"
-            >
-                <span i18n="@@HYT_close">Close</span> <span class="icon-hyt_cancelC"></span> 
-            </hyt-button>
+            <button matButton="filled" (click)="loadingStatus = LoadingStatus.Ready">
+                <span i18n="@@HYT_close">Close</span>
+            </button>
         </div>
         }
 

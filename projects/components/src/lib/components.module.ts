@@ -3,7 +3,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HytInputComponent } from './hyt-input/hyt-input.component';
 import { DemoMaterialModule } from './material-module';
-import { HytButtonComponent } from './hyt-button/hyt-button.component';
 import { HytRadioButtonComponent } from './hyt-radio-button/hyt-radio-button.component';
 import { HytCheckboxComponent } from './hyt-checkbox/hyt-checkbox.component';
 import { HytCardComponent } from './hyt-card/hyt-card.component';
@@ -37,7 +36,6 @@ import { HytTopologyToolbarComponent } from './hyt-shared-components/hyt-topolog
 import { HytLoginComponent } from './hyt-login/login.component';
 import { RouterModule } from '@angular/router';
 import { HytInfoComponent } from './hyt-info/hyt-info.component';
-import { HytIconButtonComponent } from './hyt-icon-button/hyt-icon-button.component';
 import { ConfirmDialogComponent } from './hyt-dialog/confirm-dialog/confirm-dialog.component';
 import { InfoDialogComponent } from './hyt-dialog/info-dialog/info-dialog.component';
 import { CronEditorComponent } from './cron-editor/cron-editor.component';
@@ -71,7 +69,6 @@ import { MapDeviceInfoComponent } from './hyt-map/components/map-device-info/map
 @NgModule({
     declarations: [
         HytInputComponent,
-        HytButtonComponent,
         HytRadioButtonComponent,
         HytCheckboxComponent,
         HytCardComponent,
@@ -105,7 +102,6 @@ import { MapDeviceInfoComponent } from './hyt-map/components/map-device-info/map
         HytLoginComponent,
         HytInfoComponent,
         HytInnerFieldSelectComponent,
-        HytIconButtonComponent,
         ConfirmDialogComponent,
         InfoDialogComponent,
         CronEditorComponent,
@@ -147,7 +143,6 @@ import { MapDeviceInfoComponent } from './hyt-map/components/map-device-info/map
     exports: [
         CronEditorComponent,
         HytInputComponent,
-        HytButtonComponent,
         HytRadioButtonComponent,
         HytCheckboxComponent,
         HytCardComponent,
@@ -179,7 +174,6 @@ import { MapDeviceInfoComponent } from './hyt-map/components/map-device-info/map
         HytTopologyToolbarComponent,
         HytLoginComponent,
         HytInfoComponent,
-        HytIconButtonComponent,
         HytDialogDirective,
         HytDialogFooter,
         HytDialogContent,

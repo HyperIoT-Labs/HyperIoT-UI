@@ -164,8 +164,7 @@
 
         <div class="d-flex justify-content-end">
           <button
-            mat-raised-button
-            class="hyt-base-btn mat-hyt-base-total-blue"
+            matButton="outlined"
             type="button"
             (click)="resetForm()"
           >
@@ -187,26 +186,19 @@
   </section>
 
   <section class="dialog-footer" hyt-dialog-footer>
-    <hyt-button
-      class="button-confirm"
-      [isDisabled]="
+    <button matButton (click)="dialogRef.close()">
+      <span i18n="@@HYT_cancel">Cancel</span>
+    </button>
+
+    <button
+      matButton="filled"
+      [disabled]="
         form.invalid || hPacketListSelected.length <= 0 || exportInProgress
       "
-      [color]="'hyt-base-default-white'"
-      (clickFn)="export()"
+      (click)="export()"
     >
-      <mat-icon>check</mat-icon>
       <span i18n="@@HYT_export">Export</span>
-    </hyt-button>
-
-    <hyt-button
-      class="button-close"
-      [color]="'hyt-base-default-white'"
-      (clickFn)="dialogRef.close()"
-    >
-      <mat-icon>close</mat-icon>
-      <span i18n="@@HYT_cancel">Cancel</span>
-    </hyt-button>
+    </button>
   </section>
 
   @if (exportInProgress) {

@@ -97,23 +97,6 @@
             #navButtonsContent {
                 text-align: center;
                 margin-top: 25px;
-
-                hyt-button {
-
-                    button {
-
-                        &.hyt-base-btn {
-
-                            font-size: 0.85em;
-                            min-height: 30px;
-                            height: 40px;
-
-                        }
-
-                    }
-
-                }
-
             }
 
         }
@@ -137,49 +120,12 @@
 
             text-align: center;
 
-            hyt-button {
+            #container-action-btn .mat-mdc-button-base {
 
                 margin-right: 10px;
 
                 &.last-btn {
                     margin-right: 0px;
-                }
-
-                button {
-
-                    font-size: 0.8em;
-                    height: 40px;
-                    min-height: 40px;
-                    padding: 0 10px;
-
-                }
-
-                &#save-btn {
-
-                    span {
-
-                        &.icon-hyt_save {
-
-                            font-size: 1.4em;
-
-                        }
-
-                    }
-
-                }
-
-                &#delete-btn {
-
-                    span {
-
-                        &.icon-hyt_trash {
-
-                            font-size: 1.3em;
-
-                        }
-
-                    }
-
                 }
 
             }
@@ -428,25 +374,6 @@
                             align-items: center;
                             justify-content: flex-start;
 
-                            hyt-button {
-
-                                button {
-
-                                    font-size: .85em;
-
-                                    span {
-                                        &.mdc-button__label {
-                                            span {
-
-                                                vertical-align: sub;
-                                                font-size: 1.45em;
-
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-
                         }
 
                         #container-title {
@@ -475,25 +402,9 @@
                             align-items: center;
                             justify-content: flex-end;
 
-                            hyt-button {
+                            .mat-mdc-button-base {
 
                                 margin-right: 20px;
-
-                                button {
-
-                                    font-size: .85em;
-
-                                    span {
-                                        &.mdc-button__label {
-                                            span {
-
-                                                vertical-align: sub;
-
-                                            }
-                                        }
-                                    }
-
-                                }
 
                             }
 
@@ -617,34 +528,6 @@
 
                 }
 
-            }
-
-            #row-detail {
-                #container-project-content {
-                    .content {
-                        .container-form-title {
-                            #container-show-tree-btn {
-                                hyt-button {
-                                    button {
-
-                                        font-size: .8em;
-
-                                    }
-                                }
-                            }
-
-                            #navButtonsContent {
-                                hyt-button {
-                                    button {
-
-                                        font-size: .8em;
-
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
             }
 
         }
@@ -856,7 +739,7 @@
                                 margin-top: 10px;
                                 font-size: 0.85em;
 
-                                hyt-button {
+                                .mat-mdc-button-base {
 
                                     margin-right: 0px;
 
@@ -873,7 +756,7 @@
                                 margin-right: 20px;
                                 font-size: 0.85em;
 
-                                hyt-button {
+                                .mat-mdc-button-base {
 
                                     margin-right: 0px;
 

@@ -31,17 +31,17 @@
         </div>
     </div>
     <div class="body-association-submit-section">
-        <hyt-button [isDisabled]="isButtonDisabled()" (clickFn)="saveAndExit()">
+        <button matButton (click)="cancelAndExit()">
+            <span i18n="@@HYT_button_cancel">Cancel</span>
+        </button>
+        <button matButton="filled" [disabled]="isButtonDisabled()" (click)="saveAndExit()">
             @if (!isEditMode) {
             <span i18n="@@HYT_button_save">Save</span>
             }
             @if (isEditMode) {
             <span i18n="@@HYT_button_edit">Edit</span>
             }
-        </hyt-button>
-        <hyt-button (clickFn)="cancelAndExit()">
-            <span i18n="@@HYT_button_cancel">Cancel</span>
-        </hyt-button>
+        </button>
     </div>
 </div>
 }

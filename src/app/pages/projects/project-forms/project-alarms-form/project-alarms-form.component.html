@@ -6,11 +6,10 @@
     @if (!editMode) {
     <div id="btn-edit-mode" class="col-12">
 
-      <hyt-button [color]="'hyt-base-default-white'" (clickFn)="addAlarm()">
-        <span class="hyt-icon icon-hyt_plus"></span>
+      <button matButton="filled" (click)="addAlarm()">
+        <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_plus" />
         <span i18n="@@HYT_add_alarm">Add alarm</span>
-
-      </hyt-button>
+      </button>
 
     </div>
     }
@@ -68,11 +67,11 @@
     <div class="form-group row">
       <div id="falarm-col-addevent" class="col-12">
 
-        <hyt-button [color]="'hyt-base-default-white'" (clickFn)="addEvent()"
-          [isDisabled]="!form.get('alarm-name').valid || addEventMode">
-          <span class="hyt-icon icon-hyt_plus"></span>
+        <button matButton="outlined" (click)="addEvent()"
+          [disabled]="!form.get('alarm-name').valid || addEventMode">
+          <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_plus" />
           <span i18n="@@HYT_add_severity">Add severity</span>
-        </hyt-button>
+        </button>
 
       </div> <!-- Field Output -->
       <!-- end Summary table for events-->
@@ -103,9 +102,9 @@
     <div class="error-overlay d-flex flex-column justify-content-center">
       <h4 i18n="@@HYT_error_occurred">An unexpected error has occurred</h4>
 
-      <hyt-button [color]="'hyt-base-default-white'" (click)="loadingStatus = LoadingStatus.Ready">
-        <span i18n="@@HYT_close">Close</span> <span class="icon-hyt_cancelC"></span>
-      </hyt-button>
+      <button matButton="filled" (click)="loadingStatus = LoadingStatus.Ready">
+          <span i18n="@@HYT_close">Close</span>
+      </button>
     </div>
     }
 
@@ -201,15 +200,14 @@
 
     <!-- Save button for event only-->
     <div id="btn-edit-mode" class="col-12">
-      <hyt-button [color]="'hyt-base-default-white'" (clickFn)="saveEvent()" [isDisabled]="isSeverityInvalid()">
-        <span class="hyt-icon icon-hyt_save"></span>
+      <button matButton="filled" (click)="saveEvent()" [disabled]="isSeverityInvalid()">
         @if (!this.updateLabel) {
         <ng-container i18n="@@HYT_save_severity">Save Severity</ng-container>
         }
         @if (this.updateLabel) {
         <ng-container i18n="@@HYT_update_severity">Update Severity</ng-container>
         }
-      </hyt-button>
+      </button>
       <hyt-checkbox [(ngModel)]="addAnother" [ngModelOptions]="{standalone: true}" name="another_event" type="checkbox"
         id="another_event">
         <ng-container i18n="@@HYT_another_severity">Add another Severity</ng-container>

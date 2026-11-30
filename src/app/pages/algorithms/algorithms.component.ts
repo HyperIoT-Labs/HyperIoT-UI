@@ -1,4 +1,6 @@
 import { Component, OnInit, ViewEncapsulation, OnDestroy } from "@angular/core";
+import { MatButtonModule } from "@angular/material/button";
+import { MatIconModule } from "@angular/material/icon";
 import { MatProgressBarModule } from "@angular/material/progress-bar";
 import { NgClass } from "@angular/common";
 import { Router, RouterLink } from "@angular/router";
@@ -13,7 +15,7 @@ import { DeleteConfirmDialogComponent } from "src/app/components/dialogs/delete-
     selector: "hyt-algorithms",
     templateUrl: "./algorithms.component.html",
     styleUrls: ["./algorithms.component.scss"],
-    imports: [NgClass, RouterLink, ReactiveFormsModule, MatProgressBarModule, ComponentsModule]
+    imports: [NgClass, RouterLink, ReactiveFormsModule, MatButtonModule, MatIconModule, MatProgressBarModule, ComponentsModule]
 })
 export class AlgorithmsComponent implements OnInit {
   PageStatus = PageStatus;

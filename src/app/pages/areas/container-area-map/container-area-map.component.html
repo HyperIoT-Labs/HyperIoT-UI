@@ -39,19 +39,11 @@
 
       <div id="map-header">
         <div id="head-left">
-          <hyt-button
-            [color]="'hyt-base-total-white'"
-            (clickFn)="toggleTreeViewProject()"
-          >
-            <span
-              [ngClass]="{
-                'icon-hyt_eyeClose': treeViewIsOpen,
-                'icon-hyt_eyeOpen': !treeViewIsOpen
-              }"
-            ></span>
+          <button matButton (click)="toggleTreeViewProject()">
+            <mat-icon fontSet="hyt-icon" [fontIcon]="treeViewIsOpen ? 'icon-hyt_eyeClose' : 'icon-hyt_eyeOpen'" />
             {{ preTitleTreeView }}
-            <span i18n="HYT_area_treeview">Area Treeview</span> </hyt-button
-          ><!-- @I18N@ -->
+            <span i18n="HYT_area_treeview">Area Treeview</span>
+          </button><!-- @I18N@ -->
         </div>
 
         <div id="head-center">
@@ -61,13 +53,10 @@
         </div>
 
         <div id="head-right">
-          <hyt-button
-            [color]="'hyt-base-total-white'"
-            (clickFn)="onEditButtonClick()"
-          >
-            <span class="icon-hyt_pencil"></span>
-            Edit </hyt-button
-          ><!-- @I18N@ -->
+          <button matButton (click)="onEditButtonClick()">
+            <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_pencil" />
+            Edit
+          </button><!-- @I18N@ -->
         </div>
       </div>
 

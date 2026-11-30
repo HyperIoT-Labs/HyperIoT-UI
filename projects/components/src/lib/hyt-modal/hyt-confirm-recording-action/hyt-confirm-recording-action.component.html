@@ -14,15 +14,13 @@
 
         <div hyt-dialog-footer>
 
-            <hyt-button [color]="'hyt-base-total-green'" (clickFn)="confirm()">
-                <span class="hyt-icon icon-hyt_valid"></span> 
-                <span i18n="@@HYT_widget_settings_apply">Apply</span>
-            </hyt-button>
+            <button matButton (click)="close()">
+                <span i18n="@@HYT_widget_settings_cancel">Cancel</span>
+            </button>
 
-            <hyt-button [color]="'hyt-base-total-red'" (clickFn)="close()">
-                <span class="hyt-icon icon-hyt_cancelC"></span>
-                <span i18n="@@HYT_widget_settings_cancel">Cancel</span> 
-            </hyt-button>
+            <button matButton="filled" (click)="confirm()">
+                <span i18n="@@HYT_widget_settings_apply">Apply</span>
+            </button>
 
         </div>
     }
@@ -66,15 +64,13 @@
         @if (topologyRequestState == 2 || topologyRequestState == 4) {
         <div hyt-dialog-footer>
 
-            <hyt-button [color]="'hyt-base-total-green'" (clickFn)="confirm()">
-                <span class="hyt-icon icon-hyt_valid"></span> 
-                <span i18n="@@HYT_try_again">Try again</span>
-            </hyt-button>
+            <button matButton (click)="cancel()">
+                <span i18n="@@HYT_close">Close</span>
+            </button>
 
-            <hyt-button [color]="'hyt-base-total-red'" (clickFn)="cancel()">
-                <span class="hyt-icon icon-hyt_cancelC"></span>
-                <span i18n="@@HYT_close">Close</span> 
-            </hyt-button>
+            <button matButton="filled" (click)="confirm()">
+                <span i18n="@@HYT_try_again">Try again</span>
+            </button>
 
         </div>
         }
@@ -103,15 +99,13 @@
         @if (topologyRequestState == -1) {
         <div hyt-dialog-footer>
 
-            <hyt-button [color]="'hyt-base-total-green'" (clickFn)="confirm()">
-                <span class="hyt-icon icon-hyt_valid"></span> 
-                <span i18n="@@HYT_try_again">Try again</span>
-            </hyt-button>
+            <button matButton (click)="cancel()">
+                <span i18n="@@HYT_close">Close</span>
+            </button>
 
-            <hyt-button [color]="'hyt-base-total-red'" (clickFn)="cancel()">
-                <span class="hyt-icon icon-hyt_cancelC"></span>
-                <span i18n="@@HYT_close">Close</span> 
-            </hyt-button>
+            <button matButton="filled" (click)="confirm()">
+                <span i18n="@@HYT_try_again">Try again</span>
+            </button>
 
         </div>
         }

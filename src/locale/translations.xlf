@@ -2458,7 +2458,7 @@
         <source>Sort by</source>
       </trans-unit>
       <trans-unit id="HYT_viewProject" datatype="html">
-        <source>view project</source>
+        <source>View project</source>
       </trans-unit>
       <trans-unit id="HYT_projectsCount" datatype="html">
         <source>Showing <x id="INTERPOLATION" equiv-text="{{hProjectsFiltered.length}}"/> projects of <x id="INTERPOLATION_1" equiv-text="{{hProjects.length}}"/></source>
@@ -2883,6 +2883,33 @@
       </trans-unit>
       <trans-unit id="HYT_loading_packets_error" datatype="html">
         <source>Error loading packets</source>
+      </trans-unit>
+      <trans-unit id="HYT_first_page" datatype="html">
+        <source>First page</source>
+      </trans-unit>
+      <trans-unit id="HYT_previous_page" datatype="html">
+        <source>Previous page</source>
+      </trans-unit>
+      <trans-unit id="HYT_next_page" datatype="html">
+        <source>Next page</source>
+      </trans-unit>
+      <trans-unit id="HYT_last_page" datatype="html">
+        <source>Last page</source>
+      </trans-unit>
+      <trans-unit id="HYT_alarms_filters" datatype="html">
+        <source>Filters</source>
+      </trans-unit>
+      <trans-unit id="HYT_alarm_update" datatype="html">
+        <source>Update alarm</source>
+      </trans-unit>
+      <trans-unit id="HYT_alarm_documentation" datatype="html">
+        <source>Alarm documentation</source>
+      </trans-unit>
+      <trans-unit id="HYT_alarm_go_to" datatype="html">
+        <source>Go to alarm</source>
+      </trans-unit>
+      <trans-unit id="HYT_open_calendar" datatype="html">
+        <source>Open calendar</source>
       </trans-unit>
     </body>
   </file>

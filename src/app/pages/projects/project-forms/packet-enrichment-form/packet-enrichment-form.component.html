@@ -6,10 +6,10 @@
   @if (showCover && !editMode) {
   <div class="row">
     <div id="container-add-enrich" class="col-12">
-      <hyt-button [color]="'hyt-base-default-white'" (clickFn)="loadEmpty()">
-        <span class="hyt-icon icon-hyt_plus"></span>
+      <button matButton="filled" (click)="loadEmpty()">
+        <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_plus" />
         Add enrichment
-      </hyt-button>
+      </button>
     </div>
   </div>
   }
@@ -182,13 +182,9 @@
       >
         <h4 i18n="@@HYT_error_occurred">An unexpected error has occurred</h4>
 
-        <hyt-button
-          [color]="'hyt-base-default-white'"
-          (click)="loadingStatus = LoadingStatus.Ready"
-        >
-          <span i18n="@@HYT_close">Close</span>
-          <span class="icon-hyt_cancelC"></span>
-        </hyt-button>
+        <button matButton="filled" (click)="loadingStatus = LoadingStatus.Ready">
+            <span i18n="@@HYT_close">Close</span>
+        </button>
       </div>
       }
 

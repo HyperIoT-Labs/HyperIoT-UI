@@ -135,23 +135,19 @@ $primaryDarker: #094894;
                 }
 
                 &.btn-card-secondary {
-                    height: 36px;
+                    align-items: center;
 
                     .detailed-primary-btn {
                         width: 60%;
                         margin: 0 2% 0 8%;
-                        font-size: 15px;
-                        line-height: 13px;
                     }
 
                     .detailed-secondary-btn {
-                        width: 20%;
-                        margin: 3px 8% 3px 2%;
-                        font-size: 16px;
-                        line-height: 16px;
+                        margin: 0 8% 0 auto;
 
-                        .hyt-icon {
-                            font-size: 1.3em !important;
+                        // some HytFonts glyphs (e.g. p_share_fill) are wider than the 24px icon box
+                        .mat-icon {
+                            font-size: 20px;
                         }
                     }
                 }
@@ -188,20 +184,6 @@ $primaryDarker: #094894;
             &:hover {
                 background-color: #d40b0b;
             }
-        }
-    }
-}
-
-:host ::ng-deep {
-    .detailed-card-btn {
-        button {
-            height: 100%;
-            min-height: 100%;
-        }
-
-        &.detailed-secondary-btn button {
-            border-radius: 1rem;
-            max-width: 40px;
         }
     }
 }

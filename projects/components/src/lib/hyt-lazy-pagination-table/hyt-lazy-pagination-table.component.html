@@ -51,32 +51,33 @@
                 [selected]="rowPerPage">
             </hyt-select>
         </div>
-        <div style="float: right;">
+        <div class="page-controls" style="float: right;">
             @if (tableStatus == -1) {
             No Data
             }
             @if (tableStatus != -1) {
                 {{actualRowsIndexes[0] + 1}}-{{actualRowsIndexes[1]}} of {{allData.length}}
             }
-            <hyt-button [color]="'hyt-base-icon-only'" [isDisabled]="selectedPage <= 0" (clickFn)="updatePageData(0)">
-                &lt;&lt;
-            </hyt-button>
-            <hyt-button [color]="'hyt-base-icon-only'" [isDisabled]="selectedPage <= 0"
-                (clickFn)="updatePageData(selectedPage - 1)">
-                &lt;
-            </hyt-button>
+            <button matIconButton [disabled]="selectedPage <= 0" (click)="updatePageData(0)"
+                i18n-aria-label="@@HYT_first_page" aria-label="First page">
+                <mat-icon>first_page</mat-icon>
+            </button>
+            <button matIconButton [disabled]="selectedPage <= 0" (click)="updatePageData(selectedPage - 1)"
+                i18n-aria-label="@@HYT_previous_page" aria-label="Previous page">
+                <mat-icon>chevron_left</mat-icon>
+            </button>
             <input type="text" [hytPageInput]="math.ceil(allData.length/rowPerPage) - 1" [pageValue]="selectedPage"
                 (pageEvent)="updatePageData($event)" [attr.disabled]="tableStatus == -1 ? '' : null">
-            <hyt-button [color]="'hyt-base-icon-only'"
-                [isDisabled]=" selectedPage >= (math.ceil(allData.length/rowPerPage) - 1)"
-                (clickFn)="updatePageData(selectedPage + 1)">
-                &gt;
-            </hyt-button>
-            <hyt-button [color]="'hyt-base-icon-only'"
-                [isDisabled]="selectedPage >= (math.ceil(allData.length/rowPerPage) - 1)"
-                (clickFn)="updatePageData(math.ceil(allData.length/rowPerPage) - 1)">
-                &gt;&gt;
-            </hyt-button>
+            <button matIconButton [disabled]="selectedPage >= (math.ceil(allData.length/rowPerPage) - 1)"
+                (click)="updatePageData(selectedPage + 1)"
+                i18n-aria-label="@@HYT_next_page" aria-label="Next page">
+                <mat-icon>chevron_right</mat-icon>
+            </button>
+            <button matIconButton [disabled]="selectedPage >= (math.ceil(allData.length/rowPerPage) - 1)"
+                (click)="updatePageData(math.ceil(allData.length/rowPerPage) - 1)"
+                i18n-aria-label="@@HYT_last_page" aria-label="Last page">
+                <mat-icon>last_page</mat-icon>
+            </button>
         </div>
     </div>
 </div>

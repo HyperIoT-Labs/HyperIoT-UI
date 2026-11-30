@@ -58,13 +58,11 @@
 
     </div>
     <div hyt-dialog-footer>
-        <hyt-button [color]="'hyt-base-white'" (clickFn)="cancel()">
+        <button matButton (click)="cancel()">
             <ng-container i18n="@@HYT_cancel">Cancel</ng-container>
-            <span class="hyt-icon icon-hyt_cancel"></span>
-        </hyt-button>
-        <hyt-button [color]="'hyt-base-white'" (clickFn)="confirm()" [isDisabled]="customRangeForm.invalid">
+        </button>
+        <button matButton="filled" (click)="confirm()" [disabled]="customRangeForm.invalid">
             <ng-container i18n="@@HYT_area_confirm_btn_confirm">Confirm</ng-container>
-            <span class="hyt-icon icon-hyt_arrowRight"></span>
-        </hyt-button>
+        </button>
     </div>
 </div>

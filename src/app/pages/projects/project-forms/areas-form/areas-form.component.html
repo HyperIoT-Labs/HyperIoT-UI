@@ -3,13 +3,12 @@
     <div class="content">
 
         <div class="actions">
-            <hyt-button
-                mat-mini-fab
-                [color]="'hyt-base-default-white'"
+            <a
+                matButton="filled"
                 [routerLink]="[ '/projects/', projectId, {outlets: { projectDetails: ['areas', 0 ] } } ]">
+                <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_plus" />
                 <span i18n="@@HYT_area_add">Add area</span>
-                <span class="hyt-icon icon-hyt_plusC"></span>
-            </hyt-button>
+            </a>
         </div>
         <hyt-areas-list
             [projectId]="projectId"
@@ -94,10 +93,10 @@
             @if (areaId > 0 && entity.areaViewType !== 'BIM_XKT') {
             <mat-tab label="Sub-areas ({{ areaList.length }})" i18n-label="@@HYT_area_section_inner" aria-label="SUB-AREA">
                 <div class="actions">
-                    <hyt-button [color]="'hyt-base-default-white'" mat-mini-fab (clickFn)="onAddInnerAreaClick($event)">
+                    <button matButton="filled" (click)="onAddInnerAreaClick($event)">
+                        <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_plus" />
                         <span i18n="@@HYT_area_inner_add">Add sub-area</span>
-                        <span class="hyt-icon icon-hyt_plusC"></span>
-                    </hyt-button>
+                    </button>
                 </div>
                 <hyt-areas-list
                     [projectId]="projectId"
@@ -118,10 +117,11 @@
             >
                 <div class="mt-4 mb-2 d-flex flex-row justify-content-center">
 
-                    <hyt-button [color]="'hyt-base-default-white'">
-                        <label class="m-0 p-0" for="map-image-input" i18n="@@HYT_area_set_image">Set image</label>
-                    </hyt-button>
+                    <button matButton="outlined" (click)="mapImageInput.click()">
+                        <span i18n="@@HYT_area_set_image">Set image</span>
+                    </button>
                     <input
+                      #mapImageInput
                       class="hidden"
                       id="map-image-input"
                       name="area-image"
@@ -131,8 +131,8 @@
                       accept="{{ acceptFiles }}"
                   >
 
-                    <hyt-button [color]="'hyt-base-default-white'" (clickFn)="onMapDeviceAddClick($event)" i18n="@@HYT_area_map_device_add">Add device</hyt-button>
-                    <hyt-button [color]="'hyt-base-default-white'" [isDisabled]="areaList.length === 0" (clickFn)="onMapAreaAddClick($event)" i18n="@@HYT_area_map_area_add">Add sub-area</hyt-button>
+                    <button matButton="outlined" (click)="onMapDeviceAddClick($event)" i18n="@@HYT_area_map_device_add">Add device</button>
+                    <button matButton="outlined" [disabled]="areaList.length === 0" (click)="onMapAreaAddClick($event)" i18n="@@HYT_area_map_area_add">Add sub-area</button>
 
                 </div>
                 <hyt-area-map #map [editMode]="true"></hyt-area-map>
@@ -143,10 +143,11 @@
             <mat-tab label="BIM" aria-label="BIM_XKT">
 
               <div id="bimTabProject" class="mt-4 mb-2 d-flex flex-row justify-content-center">
-                <hyt-button [color]="'hyt-base-default-white'">
-                  <label class="m-0 p-0" for="map-bim-input" i18n="@@HYT_area_set_bim_model">Set Model</label>
-                </hyt-button>
+                <button matButton="outlined" (click)="mapBimInput.click()">
+                  <span i18n="@@HYT_area_set_bim_model">Set Model</span>
+                </button>
                 <input
+                  #mapBimInput
                   class="hidden"
                   id="map-bim-input"
                   name="area-bim"
@@ -185,8 +186,8 @@
             >
             <ng-template matTabContent>
               <div class="mt-4 mb-2 d-flex flex-row justify-content-center">
-                <hyt-button [color]="'hyt-base-default-white'" [isDisabled]="!entity.areaConfiguration" (clickFn)="onMapDeviceAddClick($event)" i18n="@@HYT_area_map_device_add">Add device</hyt-button>
-                <hyt-button [color]="'hyt-base-default-white'" [isDisabled]="!entity.areaConfiguration || areaList.length === 0" (clickFn)="onMapAreaAddClick($event)" i18n="@@HYT_area_map_area_add">Add sub-area</hyt-button>
+                <button matButton="outlined" [disabled]="!entity.areaConfiguration" (click)="onMapDeviceAddClick($event)" i18n="@@HYT_area_map_device_add">Add device</button>
+                <button matButton="outlined" [disabled]="!entity.areaConfiguration || areaList.length === 0" (click)="onMapAreaAddClick($event)" i18n="@@HYT_area_map_area_add">Add sub-area</button>
               </div>
               <hyt-map #map mapType="'LEAFLETMAP'" [editMode]="editMode" [(areaConfiguration)]="entity.areaConfiguration">
                 <hyt-dynamic-map-user-configurator
@@ -221,11 +222,9 @@
         @if (loadingStatus === LoadingStatus.Error) {
         <div class="error-overlay d-flex flex-column justify-content-center">
             <p class="error-message" i18n="@@HYT_error_occurred">An unexpected error has occurred</p>
-            <hyt-button
-                [color]="'hyt-base-total-blue'"
-                (click)="returnToAreaProjectDetails()">
-                <span i18n="@@HYT_return_area_project">Return to project areas</span> <span class="icon-hyt_cancelC"></span>
-            </hyt-button>
+            <button matButton="filled" (click)="returnToAreaProjectDetails()">
+                <span i18n="@@HYT_return_area_project">Return to project areas</span>
+            </button>
         </div>
         }
 

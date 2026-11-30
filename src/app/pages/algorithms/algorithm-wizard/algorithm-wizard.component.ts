@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnInit, ViewChild, ViewEncapsulation,ChangeDetectorRef } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { NgClass } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -22,6 +23,7 @@ import { AlgorithmWizardReportModalComponent } from './algorithm-wizard-report-m
     imports: [
         NgClass,
         RouterLink,
+        MatButtonModule,
         MatIconModule,
         ComponentsModule,
         AlgorithmInfoFormComponent,

@@ -12,13 +12,13 @@
 
             <div id="timeline-arrow-left">
 
-                <hyt-button
+                <button
+                    matButton="filled"
                     (click)="timeBack()"
                     [ngClass]="{'hasData': timeSelection[0] ? timeSelection[0] < domainStart : false}"
-                    [color]="'hyt-base-total-white'"
                 >
                     &lt;&lt; Prev
-                </hyt-button>
+                </button>
 
             </div>
 
@@ -44,8 +44,7 @@
 
               <button
                 id="export-data-button"
-                mat-raised-button
-                class="mat-hyt-base-total-blue hyt-base-btn"
+                matButton="outlined"
                 (click)="openDataExportModel()"
               >
                 Export Data
@@ -73,13 +72,13 @@
 
             <div id="timeline-arrow-right">
 
-                <hyt-button
+                <button
+                    matButton="filled"
                     (click)="timeForward()"
                     [ngClass]="{'hasData': timeSelection[1] ? timeSelection[1] > domainStop : false}"
-                    [color]="'hyt-base-total-white'"
                 >
                     Next &gt;&gt;
-                </hyt-button>
+                </button>
 
             </div>
 

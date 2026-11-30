@@ -196,9 +196,9 @@
                 (change)="handleLogoInput($event.target.files)"
                 hidden
               />
-              <hyt-button (clickFn)="initUpload()">
+              <button matButton="outlined" (click)="initUpload()">
                 <ng-container i18n="@@HYT_upload">Upload</ng-container>
-              </hyt-button>
+              </button>
               @if (fileToUpload != null) {
                 <button
                   mat-icon-button
@@ -253,25 +253,27 @@
             <div class="container-form-field col-12">
               <div class="btn-group">
                 <!-- [isDisabled]="!fileToUpload" -->
-                <hyt-button
+                <button
+                  matButton="filled"
                   id="save-logo-btn"
-                  [isDisabled]="canNotSaveTheme"
-                  (clickFn)="saveTheme()"
+                  [disabled]="canNotSaveTheme"
+                  (click)="saveTheme()"
                   type="submit"
                 >
                   <ng-container i18n="@@HYT_save">Save</ng-container>
-                </hyt-button>
+                </button>
 
-                <hyt-button
+                <button
+                  matButton
                   id="reset-logo-btn"
-                  (clickFn)="restoreDefaultTheme(logoFileInput)"
-                  [isDisabled]="!isBrandedTheme"
+                  (click)="restoreDefaultTheme(logoFileInput)"
+                  [disabled]="!isBrandedTheme"
                   type="submit"
                 >
                   <ng-container i18n="@@HYT_restore_default"
                     >Restore default</ng-container
                   >
-                </hyt-button>
+                </button>
               </div>
             </div>
 
@@ -443,15 +445,16 @@
               <!-- End Field Lastame -->
 
               <div class="container-form-field col-12 btn-form-account">
-                <hyt-button
+                <button
+                  matButton="filled"
                   id="update-info-btn"
                   type="submit"
-                  [isDisabled]="notValidPif() || loading"
+                  [disabled]="notValidPif() || loading"
                 >
                   <ng-container i18n="@@HYT_update_personal_info"
                     >Update Personal Info</ng-container
                   >
-                </hyt-button>
+                </button>
               </div>
               <!-- Container Update Details Button -->
             </div>
@@ -529,15 +532,16 @@
               <!-- Field Confirm Password -->
 
               <div class="container-form-field col-12 btn-form-account">
-                <hyt-button
+                <button
+                  matButton="filled"
                   id="change-password-btn"
                   type="submit"
-                  [isDisabled]="notValidCpf() || loading || passwordChanged"
+                  [disabled]="notValidCpf() || loading || passwordChanged"
                 >
                   <ng-container i18n="@@HYT_change_password"
                     >Change password</ng-container
                   >
-                </hyt-button>
+                </button>
               </div>
               <!-- Container Change Password Button -->
             </div>

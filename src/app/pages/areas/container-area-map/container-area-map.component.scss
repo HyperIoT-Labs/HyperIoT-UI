@@ -194,29 +194,6 @@
 
       }
 
-      hyt-button {
-
-        button {
-
-          font-size: .9em;
-
-          span {
-            &.mdc-button__label {
-
-              span {
-
-                vertical-align: sub;
-                font-size: 1.45em;
-
-              }
-
-            }
-          }
-
-        }
-
-      }
-
     }
 
     #map-body {
@@ -345,20 +322,6 @@
 
     }
 
-
-    #container-map {
-      #map-header {
-        hyt-button {
-
-          button {
-
-            font-size: .75em;
-
-          }
-
-        }
-      }
-    }
   }
 }
 
@@ -424,17 +387,6 @@
           flex: 0 0 100%;
           justify-content: center;
           margin-bottom: 10px;
-
-        }
-
-        hyt-button {
-
-          button {
-
-            font-size: 0.8em;
-            padding: 0px 16px;
-
-          }
 
         }
 

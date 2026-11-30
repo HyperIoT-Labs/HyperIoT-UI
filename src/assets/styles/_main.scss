@@ -47,9 +47,14 @@ mat-radio-button label {
   white-space: nowrap;
 }
 
-hyt-button[type]:not(:disabled),
-hyt-icon-button[type]:not(:disabled) {
-  cursor: default;
+// reboot gives buttons "line-height: inherit", which pushes down the icon of icon buttons
+.mat-mdc-icon-button {
+  line-height: normal;
+}
+
+// reboot underlines links on hover, also the ones styled as buttons (<a matButton>)
+a.mat-mdc-button-base:hover {
+  text-decoration: none;
 }
 
 .mdc-button__label .hyt-icon,
