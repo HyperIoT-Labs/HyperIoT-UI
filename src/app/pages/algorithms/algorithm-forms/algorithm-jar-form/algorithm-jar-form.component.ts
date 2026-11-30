@@ -1,5 +1,6 @@
 import { Component, ViewChild, ElementRef, Injector, ChangeDetectorRef, ViewEncapsulation, Input, AfterViewInit, OnInit } from '@angular/core';
 import { ComponentsModule } from 'components';
+import { MatButtonModule } from '@angular/material/button';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { NgClass } from '@angular/common';
 
@@ -15,7 +16,7 @@ import { UntypedFormControl, UntypedFormGroup, ReactiveFormsModule } from '@angu
     templateUrl: './algorithm-jar-form.component.html',
     styleUrls: ['./algorithm-jar-form.component.scss'],
     encapsulation: ViewEncapsulation.None,
-    imports: [NgClass, ReactiveFormsModule, MatProgressBarModule, ComponentsModule]
+    imports: [NgClass, ReactiveFormsModule, MatButtonModule, MatProgressBarModule, ComponentsModule]
 })
 export class AlgorithmJarFormComponent extends AlgorithmFormEntity implements OnInit {
 

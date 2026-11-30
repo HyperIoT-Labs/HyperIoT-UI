@@ -90,14 +90,10 @@
 
                         <div id="container-show-tree-btn">
 
-                            <hyt-button [color]="'hyt-base-total-white'" (clickFn)="toggleTreeViewProject()">
-
-                                <span
-                                    [ngClass]="{'icon-hyt_eyeClose': treeViewIsOpen, 'icon-hyt_eyeOpen': !treeViewIsOpen}"
-                                ></span>
+                            <button matButton (click)="toggleTreeViewProject()">
+                                <mat-icon fontSet="hyt-icon" [fontIcon]="treeViewIsOpen ? 'icon-hyt_eyeClose' : 'icon-hyt_eyeOpen'" />
                                 {{ preTitleTreeView }} Treeview
-
-                            </hyt-button><!-- @I18N@ -->
+                            </button><!-- @I18N@ -->
 
                         </div>
 
@@ -111,19 +107,15 @@
 
                         <div id="navButtonsContent">
 
-                            <hyt-button
-                                [color]="'hyt-base-total-white'"
-                                (clickFn)="goToDashboard()"
-                            >
-                                <span class="hyt-icon icon-hyt_dash"></span> <ng-container i18n="@@HYT_go_to_dashboard">Go to dashboard</ng-container>
-                            </hyt-button>
+                            <button matButton (click)="goToDashboard()">
+                                <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_dash" />
+                                <ng-container i18n="@@HYT_go_to_dashboard">Go to dashboard</ng-container>
+                            </button>
 
-                            <hyt-button
-                                [color]="'hyt-base-total-white'"
-                                (clickFn)="goToProjectWizard()"
-                            >
-                                <span class="hyt-icon icon-hyt_pencil"></span> <ng-container i18n="@@HYT_edit_in_wizard">Edit in wizard</ng-container>
-                            </hyt-button>
+                            <button matButton (click)="goToProjectWizard()">
+                                <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_pencil" />
+                                <ng-container i18n="@@HYT_edit_in_wizard">Edit in wizard</ng-container>
+                            </button>
 
                         </div>
 
@@ -147,33 +139,31 @@
                 <div class="side-bar">
 
                     <div id="container-action-btn">
-                        <hyt-button
-                            [color]="'hyt-base-total-white'"
+                        <button
+                            matButton="filled"
                             [ngClass]="{hidden: !currentEntity.showSave}"
                             id="save-btn"
-                            (clickFn)="onSaveClick()"
-                            [isDisabled]="(!currentEntity.isValid() || !currentEntity.isDirty()) && (isDisableProjectAlarmsFormComponent(this.currentEntity))">
-                            <span class="hyt-icon icon-hyt_save"></span>
+                            (click)="onSaveClick()"
+                            [disabled]="(!currentEntity.isValid() || !currentEntity.isDirty()) && (isDisableProjectAlarmsFormComponent(this.currentEntity))">
                             <span i18n="@@HYT_save">Save</span>
-                        </hyt-button>
+                        </button>
 
-                        <hyt-button
-                            [color]="'hyt-base-total-white'"
+                        <button
+                            matButton
                             [ngClass]="currentEntity.hideDelete ? 'hidden' : 'last-btn'"
                             id="delete-btn"
-                            (clickFn)="onDeleteClick()">
-                            <span class="hyt-icon icon-hyt_trash"></span>
+                            (click)="onDeleteClick()">
+                            <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_trash" />
                             <span i18n="@@HYT_delete">Delete</span>
-                        </hyt-button>
+                        </button>
 
-                        <hyt-button
-                            [color]="'hyt-base-total-white'"
+                        <button
+                            matButton
                             [ngClass]="!currentEntity.showCancel ? 'hidden' : 'last-btn' "
                             id="cancel-btn"
-                            (clickFn)="onCancelClick()">
-                            <span class="hyt-icon icon-hyt_arrowLeft"></span>
+                            (click)="onCancelClick()">
                             <span i18n="@@HYT_cancel">Cancel</span>
-                        </hyt-button>
+                        </button>
 
                     </div> <!-- END BTN -->
 

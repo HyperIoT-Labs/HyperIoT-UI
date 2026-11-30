@@ -1,4 +1,5 @@
 import { Component, ViewChild, ElementRef, Injector, ViewEncapsulation, ChangeDetectorRef, Input, AfterViewInit, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgClass } from '@angular/common';
@@ -17,7 +18,7 @@ import { DeleteConfirmDialogComponent } from 'src/app/components/dialogs/delete-
     templateUrl: './output-fields-form.component.html',
     styleUrls: ['./output-fields-form.component.scss'],
     encapsulation: ViewEncapsulation.None,
-    imports: [NgClass, ReactiveFormsModule, MatProgressBarModule, ComponentsModule]
+    imports: [NgClass, ReactiveFormsModule, MatButtonModule, MatProgressBarModule, ComponentsModule]
 })
 export class OutputFieldsFormComponent extends AlgorithmFormEntity implements OnInit, AfterViewInit {
 

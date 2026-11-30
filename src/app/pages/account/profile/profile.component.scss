@@ -232,25 +232,6 @@
           @include css3-prefix("border-radius", "5px");
           margin-left: auto;
           margin-right: auto;
-
-          hyt-button {
-            &#upgrade-plane-btn {
-              margin-left: auto;
-
-              button {
-                background-color: var(--hyt-primary-dark-unsaturated);
-                color: #fff;
-                font-family: "Exo";
-                font-size: 1em;
-                font-weight: 200;
-
-                &:hover {
-                  background-color: var(--hyt-primary-light);
-                  box-shadow: none;
-                }
-              }
-            }
-          }
         }
       }
     }
@@ -332,27 +313,6 @@
 
             &.btn-form-account {
               text-align: right;
-
-              hyt-button {
-                button.mat-mdc-raised-button {
-                  background-color: var(--hyt-primary-dark-unsaturated);
-                  color: #fff;
-                  font-family: "Exo";
-                  font-size: 1em;
-                  font-weight: 200;
-                  text-transform: uppercase;
-
-                  &:hover {
-                    background-color: var(--hyt-primary-light);
-                    box-shadow: none;
-                  }
-
-                  &:disabled {
-                    background-color: #bcbcbc;
-                    cursor: not-allowed;
-                  }
-                }
-              }
             }
 
             .btn-group {

@@ -35,6 +35,12 @@
   left: 0;
 }
 
+.hyt-lazy-pagination-table .table-navigation .page-controls {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
 .hyt-lazy-pagination-table tr.single-row-data-elements td {
   padding: 0px 5px;
 }

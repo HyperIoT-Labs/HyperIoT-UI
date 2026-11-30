@@ -10,14 +10,12 @@
     </div>
 
     <div id="footer-row" hyt-dialog-footer>
-        <hyt-button [color]="'hyt-base-total-green'" (clickFn)="close('confirm')">
-            <span class="hyt-icon icon-hyt_valid"></span> 
-            <span i18n="@@HYT_next">Next</span>
-        </hyt-button>
-        <hyt-button [color]="'hyt-base-total-red'" (clickFn)="close('cancel')">
-            <span class="hyt-icon icon-hyt_cancelC"></span>
+        <button matButton (click)="close('cancel')">
             <span i18n="@@HYT_back">Back</span>
-        </hyt-button>
+        </button>
+        <button matButton="filled" (click)="close('confirm')">
+            <span i18n="@@HYT_next">Next</span>
+        </button>
     </div>
 
 </div>

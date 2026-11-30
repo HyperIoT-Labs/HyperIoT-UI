@@ -19,15 +19,13 @@
             [@enterTrigger]="'fadeIn'"
         >
             <div class="add-collaborator">
-                <hyt-button
-                    class="detailed-card-btn detailed-primary-btn"
-                    type="outlined"
-                    [rounded]="true"
-                    (clickFn)="updateOverlayState(sharedPagesEnum.ADD_COLLABORATOR)"
+                <button
+                    matButton="filled"
+                    (click)="updateOverlayState(sharedPagesEnum.ADD_COLLABORATOR)"
                     i18n="@@HYT_new_collaborator"
                 >
                     New collaborator
-                </hyt-button>
+                </button>
             </div>
             <ul>
                 @for (coll of collaboratorList; track coll) {
@@ -59,16 +57,16 @@
                 AS COLLABORATOR OF THE PROJECT?
             </h3>
             <div class="confirm-grid-btn">
-                <hyt-button 
-                    type="outlined-error" 
-                    (clickFn)="updateOverlayState(sharedPagesEnum.COLLABORATOR)"
+                <button
+                    matButton
+                    (click)="updateOverlayState(sharedPagesEnum.COLLABORATOR)"
                     i18n="@@HYT_area_confirm_btn_reject"
-                >Reject</hyt-button>
-                <hyt-button 
-                    type="outlined"
-                    (clickFn)="deleteCollaborator()"
+                >Reject</button>
+                <button
+                    matButton="filled"
+                    (click)="deleteCollaborator()"
                     i18n="@@HYT_area_confirm_btn_confirm"
-                >Confirm</hyt-button>
+                >Confirm</button>
             </div>
         </div>
         }
@@ -85,17 +83,15 @@
                     placeholder="Username or email"
                     (keyup)="onCollaboratorChange($event)"
                 ></hyt-input-text>
-                <hyt-button
-                    class="detailed-card-btn detailed-primary-btn"
-                    type="outlined"
+                <button
+                    matButton="filled"
                     style="width: 200px;"
-                    [rounded]="true"
-                    (clickFn)="addCollaborator()"
-                    [isDisabled]="!newCollaboratorValue.length"
+                    (click)="addCollaborator()"
+                    [disabled]="!newCollaboratorValue.length"
                     i18n="@@HYT_projects_share"
                 >
                     share
-                </hyt-button>
+                </button>
             </div>
         </div>
         }
@@ -140,16 +136,16 @@
             <div style="display: grid; place-items: center;">
                 <h3 i18n="@@HYT_projects_addAgain">he user is already linked to the project, what do you want to do?</h3>
                 <div class="confirm-grid-btn">
-                    <hyt-button 
-                        type="outlined-warning" 
-                        (clickFn)="updateOverlayState(sharedPagesEnum.COLLABORATOR)"
+                    <button
+                        matButton
+                        (click)="updateOverlayState(sharedPagesEnum.COLLABORATOR)"
                         i18n="@@HYT_projects_backToProjectList"
-                    >Back to the list</hyt-button>
-                    <hyt-button 
-                        type="outlined"
-                        (clickFn)="updateOverlayState(sharedPagesEnum.ADD_COLLABORATOR)"
+                    >Back to the list</button>
+                    <button
+                        matButton="filled"
+                        (click)="updateOverlayState(sharedPagesEnum.ADD_COLLABORATOR)"
                         i18n="@@HYT_try_again"
-                    >Try again</hyt-button>
+                    >Try again</button>
                 </div>
             </div>
                 

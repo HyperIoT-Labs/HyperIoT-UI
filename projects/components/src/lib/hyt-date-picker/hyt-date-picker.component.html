@@ -9,8 +9,11 @@
         #dateInput="ngModel"
     >
 </mat-form-field>
-<hyt-button id="hyt-date-picker-button" class="left-btn" (clickFn)="openCal()" [color]="color">
-    <span class="hyt-icon icon-hyt_tableBig"></span>
-</hyt-button>
-<hyt-button id="hyt-date-submit-button" class="right-btn" (clickFn)="submit()" [color]="color" [isDisabled]="dateInput.invalid || dateString == ''">Submit</hyt-button>
+<!-- the wrapper keeps the id the pop-up click-outside check looks for -->
+<span id="hyt-date-picker-button" class="left-btn">
+    <button matIconButton type="button" (click)="openCal()" i18n-aria-label="@@HYT_open_calendar" aria-label="Open calendar">
+        <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_tableBig" />
+    </button>
+</span>
+<button matButton="filled" id="hyt-date-submit-button" class="right-btn" type="button" (click)="submit()" [disabled]="dateInput.invalid || dateString == ''">Submit</button>
 <hyt-picker-pop-up [lowView]="minStep" [show]="showPopup" [languageCode]="languageCode" (dateOutput)="setDate($event)" (popUpEvent)="showPopup = $event"></hyt-picker-pop-up>

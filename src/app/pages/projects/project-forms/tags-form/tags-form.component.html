@@ -66,15 +66,10 @@
 
         <div class="col-12">
 
-          <hyt-button 
-            mat-mini-fab 
-            (click)="addTagModal()"
-            [color]="'hyt-base-default-white'">
-  
+          <button matButton="filled" (click)="addTagModal()">
+              <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_plus" />
               <ng-container i18n="@@HYT_add_tag">Add Tag </ng-container>
-              <span class="hyt-icon icon-hyt_plusC"></span>
-
-          </hyt-button>
+          </button>
 
         </div>
 

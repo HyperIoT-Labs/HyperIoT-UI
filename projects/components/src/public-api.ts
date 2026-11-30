@@ -4,7 +4,6 @@
 
 export * from './lib/components.module';
 export * from './lib/hyt-autocomplete/hyt-autocomplete.component'
-export * from './lib/hyt-button/hyt-button.component';
 export * from './lib/hyt-button-toggle/hyt-button-toggle.component';
 export * from './lib/hyt-card/hyt-card.component';
 export * from './lib/hyt-checkbox/hyt-checkbox.component';
@@ -48,8 +47,6 @@ export { HytFilterButtonShape, HytFilterButtonFilter } from './lib/hyt-filter-bu
 export { CardDetailOnHover, CardEmittedValue } from './lib/hyt-detailed-card/hyt-detailed-card.component'
 
 export { HytInputComponent } from './lib/hyt-input/hyt-input.component';
-export { HytButtonComponent } from './lib/hyt-button/hyt-button.component';
-export { HytIconButtonComponent } from './lib/hyt-icon-button/hyt-icon-button.component';
 export { HytRadioButtonComponent } from './lib/hyt-radio-button/hyt-radio-button.component';
 export { HytCheckboxComponent } from './lib/hyt-checkbox/hyt-checkbox.component';
 export { HytCardComponent } from './lib/hyt-card/hyt-card.component';

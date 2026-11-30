@@ -62,12 +62,9 @@
         <div class="error-overlay d-flex flex-column justify-content-center">
             <h4 i18n="@@HYT_error_occurred">An unexpected error has occurred</h4>
 
-            <hyt-button 
-                [color]="'hyt-base-default-white'" 
-                (click)="loadingStatus = LoadingStatus.Ready"
-            >
-                <span i18n="@@HYT_close">Close</span> <span class="icon-hyt_cancelC"></span> 
-            </hyt-button>
+            <button matButton="filled" (click)="loadingStatus = LoadingStatus.Ready">
+                <span i18n="@@HYT_close">Close</span>
+            </button>
         </div> 
         }
 

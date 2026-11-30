@@ -44,22 +44,20 @@
         <div
           class="btn-card btn-card-{{secondaryButtonIcon.length && 'secondary'}}"
         >
-          <hyt-button
-            class="detailed-card-btn detailed-primary-btn"
-            type="outlined"
-            [routerLink]="valRouterLink || null"
-            (click)="valRouterLink ? null : onClick($event)"
-          >
-            {{btnLabel}}
-          </hyt-button>
+          @if (valRouterLink) {
+          <a matButton="filled" class="detailed-primary-btn" [routerLink]="valRouterLink">{{btnLabel}}</a>
+          } @else {
+          <button matButton="filled" class="detailed-primary-btn" (click)="onClick($event)">{{btnLabel}}</button>
+          }
           @if (secondaryButtonIcon.length) {
-          <hyt-button
-            class="detailed-card-btn detailed-secondary-btn"
-            type="outlined"
+          <button
+            matIconButton
+            class="detailed-secondary-btn"
+            [attr.aria-label]="secondaryButtonLabel || null"
             (click)="onSecondaryClick($event)"
           >
-            <span class="hyt-icon icon-hyt_{{secondaryButtonIcon}}"></span>
-          </hyt-button>
+            <mat-icon fontSet="hyt-icon" [fontIcon]="'icon-hyt_' + secondaryButtonIcon" />
+          </button>
           }
         </div>
         <!-- End Card Footer -->

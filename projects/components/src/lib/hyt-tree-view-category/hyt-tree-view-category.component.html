@@ -52,11 +52,7 @@
 </mat-tree>
 }
 
-<hyt-button 
-  [color]="'hyt-base-total-white'" 
-  id="add-node-btn"
-  mat-mini-fab 
-  (click)="addNode(null)"
->
-  Add Category <span class="hyt-icon icon-hyt_plusC"></span> 
-</hyt-button>
+<button matButton="filled" id="add-node-btn" (click)="addNode(null)">
+  <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_plus" />
+  Add Category
+</button>

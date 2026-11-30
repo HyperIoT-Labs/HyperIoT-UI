@@ -79,6 +79,10 @@ export class HytDetailedCardComponent {
    */
   @Input() secondaryButtonIcon: string = "";
   /**
+   * @property {string} secondaryButtonLabel - Accessible name of the secondary button, which shows only an icon
+   */
+  @Input() secondaryButtonLabel: string = "";
+  /**
    * @property {any} paramEmittedOnClick - The value that will be emitted on every button click
    */
   @Input() paramEmittedOnClick: any = "";

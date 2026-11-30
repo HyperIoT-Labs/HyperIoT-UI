@@ -23,9 +23,10 @@
     <div class="pwa-row">
 
         <div id="pwa-btn">
-            <hyt-button [color]="'hyt-base-total-white'" (click)="addToHomeScreen()">
-                <span class="hyt-icon icon-hyt_arrowDown"></span> Aggiungi alla Home
-            </hyt-button>
+            <button matButton="filled" (click)="addToHomeScreen()">
+                <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_arrowDown" />
+                Aggiungi alla Home
+            </button>
         </div>
 
     </div>

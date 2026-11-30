@@ -10,11 +10,10 @@
       <div class="align-self-right">
   
         @if (pageStatus === 1) {
-        <hyt-button [isDisabled]="deletingInLoading" id="add-algorithm-btn-top" (clickFn)="addAlgorithm()"
-          [color]="'hyt-base-total-white'">
-          <span class="hyt-icon icon-hyt_plusC"></span>
+        <button matButton="filled" [disabled]="deletingInLoading" id="add-algorithm-btn-top" (click)="addAlgorithm()">
+          <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_plus" />
           <ng-container i18n="@@HYT_add_new_algorithm">Add new algorithm</ng-container>
-        </hyt-button>
+        </button>
         }
   
       </div>
@@ -132,9 +131,9 @@
   
           <div id="btn-no-algorithms" class="col-md-12">
   
-            <hyt-button id="add-algorithm-btn" (click)="addAlgorithm()" type="button">
+            <button matButton="filled" id="add-algorithm-btn" (click)="addAlgorithm()" type="button">
               <ng-container i18n="@@HYT_create_first_algorithm">Create your first algorithm</ng-container>
-            </hyt-button>
+            </button>
   
           </div>
   

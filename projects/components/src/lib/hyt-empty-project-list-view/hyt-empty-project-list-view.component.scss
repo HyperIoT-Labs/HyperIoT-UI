@@ -26,25 +26,4 @@
         }
     }
 
-    .btn-empty-project-list {
-        .add-project-btn {
-            button.mat-mdc-raised-button {
-
-                background-color: #0d416d;
-                color: #fff;
-                font-family: "Exo";
-                font-size: 1.2em;
-                font-weight: 400;
-                text-transform: uppercase;
-                line-height: 45px;
-
-                &:hover {
-                  background-color: #105f99;
-                  box-shadow: none;
-                }
-
-            }
-        }
-    }
-
 }

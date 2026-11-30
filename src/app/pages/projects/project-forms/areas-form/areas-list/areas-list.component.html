@@ -67,13 +67,14 @@
       @if (!isInFormArea) {
       <div class="container-btn-no-list">
         @if (!isSubAreaList) {
-        <hyt-button
-          [color]="'hyt-base-total-white'"
+        <a
+          matButton="filled"
           id="create-first-area"
           [routerLink]="[ '/projects/', projectId, {outlets: { projectDetails: ['areas'] } } ]"
         >
-          <ng-container i18n="@@HYT_areaa_go_to_create_area">Create the first area for this project</ng-container> <span class="hyt-icon icon-hyt_arrowRight"></span>
-        </hyt-button>
+          <ng-container i18n="@@HYT_areaa_go_to_create_area">Create the first area for this project</ng-container>
+          <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_arrowRight" iconPositionEnd />
+        </a>
         }
       </div>
       }

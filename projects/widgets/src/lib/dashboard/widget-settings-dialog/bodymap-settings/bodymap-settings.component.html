@@ -31,10 +31,10 @@
         <div class="info-element info-color"></div>
       </div>
       <div class="muscle-row-actions">
-        <hyt-button (clickFn)="openDialog()">
+        <button matButton="outlined" (click)="openDialog()">
             <mat-icon>add</mat-icon>
             <span i18n="@@HYT_button_add">Add</span>
-        </hyt-button>
+        </button>
       </div>
     </div>
 
@@ -65,10 +65,12 @@
         </div>
 
         <div class="muscle-row-actions">
-          <hyt-icon-button (clickFn)="editAssociation(association)" icon="edit">
-          </hyt-icon-button>
-          <hyt-icon-button (clickFn)="removeAssociation(association)" icon="delete">
-          </hyt-icon-button>
+          <button matIconButton type="button" (click)="editAssociation(association)" i18n-aria-label="@@HYT_edit" aria-label="Edit">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button matIconButton type="button" (click)="removeAssociation(association)" i18n-aria-label="@@HYT_delete" aria-label="Delete">
+            <mat-icon>delete</mat-icon>
+          </button>
         </div>
 
       </div>

@@ -44,14 +44,14 @@
             </div>
           </div>
           <div class="addButton">
-            <hyt-button
-              (clickFn)="addVariable()"
-              [color]="'hyt-base-total-white'"
-              [isDisabled]="variableFormGroup.invalid || disableAdd()"
+            <button
+              matButton="outlined"
+              (click)="addVariable()"
+              [disabled]="variableFormGroup.invalid || disableAdd()"
             >
-              <span>ADD</span>
-              <span class="hyt-icon icon-hyt_plusC"></span>
-            </hyt-button>
+              <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_plus" />
+              <span>Add</span>
+            </button>
           </div>
         </div>
         }
@@ -278,35 +278,35 @@
           >
             @if (enableEditPackedField) {
               <div class="addButton">
-                <hyt-button
-                  (clickFn)="updatePacketField()"
-                  [color]="'hyt-base-total-white'"
-                  [isDisabled]="outputPacketFieldGroup.invalid"
+                <button
+                  matButton="filled"
+                  (click)="updatePacketField()"
+                  [disabled]="outputPacketFieldGroup.invalid"
                 >
-                  <span>UPDATE</span>
-                </hyt-button>
+                  <span>Update</span>
+                </button>
               </div>
             } @else {
               @if (!enableEditPackedField) {
-              <hyt-button
-                (clickFn)="enableEditPackedField = true"
-                [color]="'hyt-base-total-white'"
+              <button
+                matButton="outlined"
+                (click)="enableEditPackedField = true"
               >
-                <span>EDIT</span>
-              </hyt-button>
+                <span>Edit</span>
+              </button>
               }
             }
           </div>
           } @else {
             <div class="addButton">
-              <hyt-button
-                (clickFn)="createPacketField()"
-                [color]="'hyt-base-total-white'"
-                [isDisabled]="outputPacketFieldGroup.invalid"
+              <button
+                matButton="filled"
+                (click)="createPacketField()"
+                [disabled]="outputPacketFieldGroup.invalid"
               >
-                <span>CREATE</span>
-                <span class="hyt-icon icon-hyt_plusC"></span>
-              </hyt-button>
+                <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_plus" />
+                <span>Create</span>
+              </button>
             </div>
           }
 

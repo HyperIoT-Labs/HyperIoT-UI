@@ -17,12 +17,10 @@
           <h2 id="form-title">Project Wizard</h2>
         </div>
 
-        <hyt-button
-          [color]="'hyt-base-total-white'"
-          (clickFn)="goToProjectEdit()"
-        >
-        <span class="hyt-icon icon-hyt_pencil"></span> <ng-container>Project Detail</ng-container>
-        </hyt-button>
+        <button matButton (click)="goToProjectEdit()">
+          <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_pencil" />
+          <ng-container>Project Detail</ng-container>
+        </button>
 
       </div>
 
@@ -140,21 +138,21 @@
           <div class="col-12">
 
             @if (currentForm) {
-            <hyt-button [color]="'hyt-base-default-white'" class="toRight" (clickFn)="onSaveClick($event)"
-            [isDisabled]="!currentForm.isValid() || !currentForm.isDirty() || currentForm.loadingStatus != 0">
+            <button matButton="filled" class="toRight" (click)="onSaveClick($event)"
+            [disabled]="!currentForm.isValid() || !currentForm.isDirty() || currentForm.loadingStatus != 0">
               @if (currentForm && currentForm.isNew()) {
               <ng-container i18n="@@HYT_save">Save</ng-container>
               }
               @if (currentForm && !currentForm.isNew()) {
               <ng-container i18n="@@HYT_update">Update</ng-container>
               }
-            </hyt-button>
+            </button>
             }
 
             @if (currentForm && showCancel()) {
-            <hyt-button [color]="'hyt-base-default-white'" class="toRight" (clickFn)="onCancelClick($event)">
+            <button matButton class="toRight" (click)="onCancelClick($event)">
               <ng-container i18n="@@HYT_cancel">Cancel</ng-container>
-            </hyt-button>
+            </button>
             }
 
             <div class="clear"></div>
@@ -172,9 +170,10 @@
             <!-- <hyt-button (clickFn)="stepper.previous()">
               <ng-container i18n="@@HYT_back">Back</ng-container>
             </hyt-button> -->
-            <hyt-button [color]="'hyt-stepper-prev'" (clickFn)="stepper.previous()">
-              <span class="hyt-icon icon-hyt_arrowLeft"></span> <ng-container i18n="@@HYT_back">Back</ng-container>
-            </hyt-button>
+            <button matButton (click)="stepper.previous()">
+              <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_arrowLeft" />
+              <ng-container i18n="@@HYT_back">Back</ng-container>
+            </button>
 
           </div>
           }
@@ -185,11 +184,12 @@
               <ng-container i18n="@@HYT_next">Next</ng-container>
             </hyt-button> -->
 
-            <hyt-button class="toRight" [color]="'hyt-stepper-next'" [isDisabled]="isNextDisabled()"
-              (clickFn)="(currentStepIndex == 3 && !optionModalViewed || currentStepIndex == 6)? openOptionModal() : stepper.next()"
+            <button matButton="outlined" class="toRight" [disabled]="isNextDisabled()"
+              (click)="(currentStepIndex == 3 && !optionModalViewed || currentStepIndex == 6)? openOptionModal() : stepper.next()"
             >
-            <ng-container i18n="@@HYT_next">Next</ng-container> <span class="hyt-icon icon-hyt_arrowRight"></span>
-            </hyt-button>
+              <ng-container i18n="@@HYT_next">Next</ng-container>
+              <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_arrowRight" iconPositionEnd />
+            </button>
 
           </div>
 

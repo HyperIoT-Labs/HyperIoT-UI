@@ -54,14 +54,17 @@
           <strong class="text-primary">{{(alarmListArray$ | async).length}}</strong>
         </div>
         <div class="filter-button">
-          <hyt-button
-            color="hyt-square-btn"
-            (clickFn)="showFilter = !showFilter"
+          <button
+            matIconButton
+            (click)="showFilter = !showFilter"
+            [attr.aria-pressed]="showFilter"
+            i18n-aria-label="@@HYT_alarms_filters"
+            aria-label="Filters"
           >
-            <svg width="26" height="26" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M41 1H1L17 22.0222V36.5556L25 41V22.0222L41 1Z" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>        
-          </hyt-button>
+            <svg width="24" height="24" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M41 1H1L17 22.0222V36.5556L25 41V22.0222L41 1Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
       </div>
       @if ((alarmListArray$ | async).length && (filteredList$ | async).length == 0) {

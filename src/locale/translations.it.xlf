@@ -3277,8 +3277,8 @@
         <target>Ordina per</target>
       </trans-unit>
       <trans-unit id="HYT_viewProject" datatype="html">
-        <source>view project</source>
-        <target>apri progetto</target>
+        <source>View project</source>
+        <target>Apri progetto</target>
       </trans-unit>
       <trans-unit id="HYT_projectsCount" datatype="html">
         <source>Showing <x id="INTERPOLATION" equiv-text="{{hProjectsFiltered.length}}"/> projects of <x id="INTERPOLATION_1" equiv-text="{{hProjects.length}}"/></source>
@@ -3856,6 +3856,42 @@
       <trans-unit id="HYT_loading_packets_error" datatype="html">
         <source>Error loading packets</source>
         <target>Errore nel caricamento dei pacchetti</target>
+      </trans-unit>
+      <trans-unit id="HYT_first_page" datatype="html">
+        <source>First page</source>
+        <target>Prima pagina</target>
+      </trans-unit>
+      <trans-unit id="HYT_previous_page" datatype="html">
+        <source>Previous page</source>
+        <target>Pagina precedente</target>
+      </trans-unit>
+      <trans-unit id="HYT_next_page" datatype="html">
+        <source>Next page</source>
+        <target>Pagina successiva</target>
+      </trans-unit>
+      <trans-unit id="HYT_last_page" datatype="html">
+        <source>Last page</source>
+        <target>Ultima pagina</target>
+      </trans-unit>
+      <trans-unit id="HYT_alarms_filters" datatype="html">
+        <source>Filters</source>
+        <target>Filtri</target>
+      </trans-unit>
+      <trans-unit id="HYT_alarm_update" datatype="html">
+        <source>Update alarm</source>
+        <target>Aggiorna allarme</target>
+      </trans-unit>
+      <trans-unit id="HYT_alarm_documentation" datatype="html">
+        <source>Alarm documentation</source>
+        <target>Documentazione dell&apos;allarme</target>
+      </trans-unit>
+      <trans-unit id="HYT_alarm_go_to" datatype="html">
+        <source>Go to alarm</source>
+        <target>Vai all&apos;allarme</target>
+      </trans-unit>
+      <trans-unit id="HYT_open_calendar" datatype="html">
+        <source>Open calendar</source>
+        <target>Apri calendario</target>
       </trans-unit>
     </body>
   </file>

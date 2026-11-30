@@ -64,21 +64,21 @@
           <div class="col-12">
 
             @if (currentForm) {
-            <hyt-button [color]="'hyt-base-default-white'" class="toRight" (clickFn)="onSaveClick($event)"
-            [isDisabled]="!currentForm.isValid() || !currentForm.isDirty() || currentForm.loadingStatus != 0">
+            <button matButton="filled" class="toRight" (click)="onSaveClick($event)"
+            [disabled]="!currentForm.isValid() || !currentForm.isDirty() || currentForm.loadingStatus != 0">
               @if (currentForm && currentForm.isNew()) {
               <ng-container i18n="@@HYT_save">Save</ng-container>
               }
               @if (currentForm && !currentForm.isNew()) {
               <ng-container i18n="@@HYT_update">Update</ng-container>
               }
-            </hyt-button>
+            </button>
             }
 
             @if (currentForm && showCancel()) {
-            <hyt-button [color]="'hyt-base-default-white'" class="toRight" (clickFn)="onCancelClick($event)">
+            <button matButton class="toRight" (click)="onCancelClick($event)">
               <ng-container i18n="@@HYT_cancel">Cancel</ng-container>
-            </hyt-button>
+            </button>
             }
 
             <div class="clear"></div>
@@ -93,19 +93,21 @@
 
           @if (currentStepIndex != 0) {
           <div class="col-6">
-            <hyt-button [color]="'hyt-stepper-prev'" (clickFn)="stepper.previous()">
-              <span class="hyt-icon icon-hyt_arrowLeft"></span> <ng-container i18n="@@HYT_back">Back</ng-container>
-            </hyt-button>
+            <button matButton (click)="stepper.previous()">
+              <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_arrowLeft" />
+              <ng-container i18n="@@HYT_back">Back</ng-container>
+            </button>
           </div>
           }
 
           <div [ngClass]="{'offset-6': currentStepIndex == 0}" class="col-6">
 
-            <hyt-button class="toRight" [color]="'hyt-stepper-next'" [isDisabled]="isNextDisabled()" 
-              (clickFn)="currentStepIndex == 3 ? openFinishModal() : stepper.next()"
+            <button matButton="outlined" class="toRight" [disabled]="isNextDisabled()"
+              (click)="currentStepIndex == 3 ? openFinishModal() : stepper.next()"
             >
-            <ng-container i18n="@@HYT_next">Next</ng-container> <span class="hyt-icon icon-hyt_arrowRight"></span>
-            </hyt-button>
+              <ng-container i18n="@@HYT_next">Next</ng-container>
+              <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_arrowRight" iconPositionEnd />
+            </button>
 
           </div>
 

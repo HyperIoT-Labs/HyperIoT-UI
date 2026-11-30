@@ -28,14 +28,14 @@
 
                 @if (canBindInputFields(statisticInputForm.leafFieldList)) {
                 <div id="container-bind-input" class="col-5">
-                    <hyt-button [color]="'hyt-base-total-green'" (clickFn)="openInputFieldsModal(i)" >
+                    <button matButton="outlined" type="button" (click)="openInputFieldsModal(i)">
                         @if (!inputHaveBeenBounded(i)) {
                         <ng-container i18n="@@HYT_bind_input_fields">Bind input fields</ng-container>
                         }
                         @if (inputHaveBeenBounded(i)) {
                         <ng-container i18n="@@HYT_input_binding_done">Input binding done</ng-container>
                         }
-                    </hyt-button>
+                    </button>
                 </div>
                 }
 

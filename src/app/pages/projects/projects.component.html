@@ -10,11 +10,10 @@
     <div class="align-self-right">
 
       @if (pageStatus === 1) {
-      <hyt-button [isDisabled]="deletingInLoading" id="add-project-btn-top" (clickFn)="addProject()"
-        [color]="'hyt-base-total-white'">
-        <span class="hyt-icon icon-hyt_plusC"></span>
+      <button matButton="filled" [disabled]="deletingInLoading" id="add-project-btn-top" (click)="addProject()">
+        <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_plus" />
         <ng-container i18n="@@HYT_add_new_project">Add new project</ng-container>
-      </hyt-button>
+      </button>
       }
 
     </div>
@@ -114,14 +113,15 @@
                 [title]="p.name"
                 [description]="p.description"
                 [detailedIcon]="sharedIconMap.get(sharedType(p.hProjectSharingInfo))"
-                btnLabel="view projects"
                 i18n-btnLabel="@@HYT_viewProject"
-                btnLabel="view project"
+                btnLabel="View project"
                 [valRouterLink]="p.id"
                 [details]="generateDetails(p)"
                 [paramEmittedOnClick]="p"
                 (deleteClick)="openDeleteDialog($event)"
                 [secondaryButtonIcon]="isOwner(p.hProjectSharingInfo.ownerId) ? 'p_share_fill' : ''"
+                i18n-secondaryButtonLabel="@@HYT_projects_share"
+                secondaryButtonLabel="share"
                 (secondaryBtnClick)="showPanel($event)"
                 [forceHover]="forceHoverId == p.id"
                 ></hyt-detailed-card>

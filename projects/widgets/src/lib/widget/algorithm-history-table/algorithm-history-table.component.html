@@ -112,12 +112,14 @@
                 @if (executionRows.length > PAGE_SIZE) {
                 <div class="table-navigation">
                     <span>{{ pageIndex * PAGE_SIZE + 1 }}-{{ pageIndex * PAGE_SIZE + pageRows.length }} / {{ executionRows.length }}</span>
-                    <hyt-button [color]="'hyt-base-icon-only'" [isDisabled]="pageIndex <= 0" (clickFn)="changePage(pageIndex - 1)">
-                        &lt;
-                    </hyt-button>
-                    <hyt-button [color]="'hyt-base-icon-only'" [isDisabled]="pageIndex >= lastPageIndex" (clickFn)="changePage(pageIndex + 1)">
-                        &gt;
-                    </hyt-button>
+                    <button matIconButton [disabled]="pageIndex <= 0" (click)="changePage(pageIndex - 1)"
+                        i18n-aria-label="@@HYT_previous_page" aria-label="Previous page">
+                        <mat-icon>chevron_left</mat-icon>
+                    </button>
+                    <button matIconButton [disabled]="pageIndex >= lastPageIndex" (click)="changePage(pageIndex + 1)"
+                        i18n-aria-label="@@HYT_next_page" aria-label="Next page">
+                        <mat-icon>chevron_right</mat-icon>
+                    </button>
                 </div>
                 }
             </div>

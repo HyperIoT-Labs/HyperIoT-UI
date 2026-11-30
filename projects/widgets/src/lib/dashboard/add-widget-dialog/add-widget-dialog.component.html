@@ -90,28 +90,13 @@
 
         <div hyt-dialog-footer>
 
-            <hyt-button
-                [color]="'hyt-base-default-white'"
-                class="button-close"
-                (clickFn)="close()"
-            >
-
+            <button matButton (click)="close()">
                 <span i18n="@@HYT_cancel">Cancel</span>
-                <span class="hyt-icon icon-hyt_cancel"></span>
+            </button>
 
-            </hyt-button>
-
-            <hyt-button
-                [color]="'hyt-base-default-white'"
-                [isDisabled]="selectedWidgets.length === 0"
-                class="button-confirm"
-                (clickFn)="confirm()"
-            >
-
+            <button matButton="filled" [disabled]="selectedWidgets.length === 0" (click)="confirm()">
                 <span i18n="@@HYT_add">Add</span>
-                <span class="hyt-icon icon-hyt_plus"></span>
-
-            </hyt-button>
+            </button>
 
         </div>
     }

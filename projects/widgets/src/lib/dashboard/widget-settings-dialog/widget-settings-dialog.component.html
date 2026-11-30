@@ -171,14 +171,12 @@
         </div>
 
         <div class="dialog-footer" hyt-dialog-footer>
-            <hyt-button class="button-confirm" [color]="'hyt-base-default-white'" (clickFn)="confirm()" [isDisabled]="settingsForm.invalid || isLoading">
-                <mat-icon>check</mat-icon>
-                <span i18n="@@HYT_apply">Apply</span>
-            </hyt-button>
-            <hyt-button class="button-close" [color]="'hyt-base-default-white'" (clickFn)="closeModal($event)">
-                <mat-icon>close</mat-icon>
+            <button matButton (click)="closeModal()">
                 <span i18n="@@HYT_cancel">Cancel</span>
-            </hyt-button>
+            </button>
+            <button matButton="filled" (click)="confirm()" [disabled]="settingsForm.invalid || isLoading">
+                <span i18n="@@HYT_apply">Apply</span>
+            </button>
         </div>
     }
     @case (-1) {
