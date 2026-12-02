@@ -1,12 +1,12 @@
 <div #axis id="axis">
   <div id="tineline-control-buttons" #controlButtons>
-    <div id="refresh-data-btn" (click)="emitCurrentSelection()">
-      Refresh Data
-    </div>
+    <button matButton="filled" id="refresh-data-btn" (click)="emitCurrentSelection()" i18n="@@HYT_refresh_data">
+      Refresh data
+    </button>
 
-    <div id="reset-sel-btn" (click)="resetSelectionByBtn()">
-      Reset Selection
-    </div>
+    <button matButton="outlined" id="reset-sel-btn" (click)="resetSelectionByBtn()" i18n="@@HYT_reset_selection">
+      Reset selection
+    </button>
   </div>
 
   <div id="selection-initial-tip" #selectionInitialTip>

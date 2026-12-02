@@ -2917,6 +2917,12 @@
       <trans-unit id="HYT_areas_list" datatype="html">
         <source>Areas list</source>
       </trans-unit>
+      <trans-unit id="HYT_refresh_data" datatype="html">
+        <source>Refresh data</source>
+      </trans-unit>
+      <trans-unit id="HYT_reset_selection" datatype="html">
+        <source>Reset selection</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

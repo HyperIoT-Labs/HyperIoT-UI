@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 #axis {
   //height: 70px;
   height:auto;
@@ -12,39 +14,7 @@
     display: none;
     gap: 0.5em;
 
-    #refresh-data-btn,
-    #reset-sel-btn {
-      cursor: pointer;
-      background-color: var(--mat-sys-primary);
-      padding: 3px 10px;
-      color: var(--mat-sys-on-primary);
-
-      -webkit-border-radius: 5px;
-      -moz-border-radius: 5px;
-      border-radius: 5px;
-
-      -webkit-box-shadow: 0px 0px 4px -1px #000;
-      -moz-box-shadow: 0px 0px 4px -1px #000;
-      box-shadow: 0px 0px 4px -1px #000;
-
-      transition: all .2s ease-in-out;
-
-      &:hover {
-
-        background-color: var(--hyt-primary-light);
-
-        -webkit-box-shadow: rgb(0 0 0) 0px 0px 0px 0px;
-        -moz-box-shadow: rgb(0 0 0) 0px 0px 0px 0px;
-        box-shadow: rgb(0 0 0) 0px 0px 0px 0px;
-
-      }
-
-      &:active {
-        background-color: var(--mat-sys-secondary);
-      }
-
-    }
-
+    @include mat.button-density(-3);
   }
 
   #selection-initial-tip {

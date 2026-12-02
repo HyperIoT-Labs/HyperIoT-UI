@@ -3901,6 +3901,14 @@
         <source>Areas list</source>
         <target>Elenco aree</target>
       </trans-unit>
+      <trans-unit id="HYT_refresh_data" datatype="html">
+        <source>Refresh data</source>
+        <target>Aggiorna dati</target>
+      </trans-unit>
+      <trans-unit id="HYT_reset_selection" datatype="html">
+        <source>Reset selection</source>
+        <target>Annulla selezione</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
