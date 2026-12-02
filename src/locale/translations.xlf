@@ -2923,6 +2923,12 @@
       <trans-unit id="HYT_reset_selection" datatype="html">
         <source>Reset selection</source>
       </trans-unit>
+      <trans-unit id="HYT_start_simulation" datatype="html">
+        <source>Start simulation</source>
+      </trans-unit>
+      <trans-unit id="HYT_pause_simulation" datatype="html">
+        <source>Pause simulation</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

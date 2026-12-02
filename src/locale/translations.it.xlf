@@ -3909,6 +3909,14 @@
         <source>Reset selection</source>
         <target>Annulla selezione</target>
       </trans-unit>
+      <trans-unit id="HYT_start_simulation" datatype="html">
+        <source>Start simulation</source>
+        <target>Avvia simulazione</target>
+      </trans-unit>
+      <trans-unit id="HYT_pause_simulation" datatype="html">
+        <source>Pause simulation</source>
+        <target>Metti in pausa simulazione</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
