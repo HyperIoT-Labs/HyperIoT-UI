@@ -1,6 +1,7 @@
 <div class="hyt-project-card">
   <mat-card
     class="mat-elevation-z5 {{forceHover && 'hover'}}"
+    [class.card-pattern]="!imageFrontCard"
     [ngStyle]="{'background-image': imageFrontCard ? getImageUrl(imageFrontCard) : null}"
   >
     <div
@@ -15,6 +16,7 @@
     }
     <div
       class="box-card-hover"
+      [class.card-pattern]="!imageHoverCard"
       [ngStyle]="{'background-image': imageHoverCard ? getImageUrl(imageHoverCard) : null}"
     >
       <div class="content-card">

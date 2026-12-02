@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 522 668">
+  <!-- mask for the project card front: shapes only, the color comes from CSS -->
+  <defs>
+    <!-- 3px gap around every filled hexagon: it becomes the white separator line -->
+    <mask id="separators" maskUnits="userSpaceOnUse" x="0" y="0" width="522" height="668">
+      <rect width="522" height="668" fill="#fff" />
+      <g fill="none" stroke="#000" stroke-width="3">
+        <polygon points="184,317.5 338,317.5 415,451 338,584.5 184,584.5 107,451" />
+        <polygon points="184,584.5 338,584.5 415,718 338,851.5 184,851.5 107,718" />
+        <polygon points="-47,451 107,451 184,584.5 107,718 -47,718 -124,584.5" />
+        <polygon points="415,184 569,184 646,317.5 569,451 415,451 338,317.5" />
+        <polygon points="415,451 569,451 646,584.5 569,718 415,718 338,584.5" />
+      </g>
+    </mask>
+  </defs>
+  <g fill="none" stroke="#000" stroke-width="3" mask="url(#separators)">
+    <polygon points="184,-216.5 338,-216.5 415,-83 338,50.5 184,50.5 107,-83" />
+    <polygon points="184,50.5 338,50.5 415,184 338,317.5 184,317.5 107,184" />
+    <polygon points="-47,-83 107,-83 184,50.5 107,184 -47,184 -124,50.5" />
+    <polygon points="415,-83 569,-83 646,50.5 569,184 415,184 338,50.5" />
+    <polygon points="-47,184 107,184 184,317.5 107,451 -47,451 -124,317.5" />
+  </g>
+  <g fill="#000">
+    <polygon points="184.87,319 337.13,319 413.27,451 337.13,583 184.87,583 108.73,451" />
+    <polygon points="184.87,586 337.13,586 413.27,718 337.13,850 184.87,850 108.73,718" />
+    <polygon points="-46.13,452.5 106.13,452.5 182.27,584.5 106.13,716.5 -46.13,716.5 -122.27,584.5" />
+    <polygon points="415.87,185.5 568.13,185.5 644.27,317.5 568.13,449.5 415.87,449.5 339.73,317.5" />
+    <polygon points="415.87,452.5 568.13,452.5 644.27,584.5 568.13,716.5 415.87,716.5 339.73,584.5" />
+  </g>
+</svg>

@@ -23,9 +23,9 @@
         min-height: var(--line-height);
 
         &:hover {
-            border-left: 2px solid #00459a;
+            border-left: 2px solid var(--hyt-primary-dark);
             margin-left: -2px;
-            color: #00459a;
+            color: var(--hyt-primary-dark);
             // background-color: rgba(0,0,0,0.3);
 
             .expand-collapse {
@@ -161,7 +161,7 @@
                         font-size: .8em;
                         text-align: center;
                         vertical-align: middle;
-                        color: #4050a2;
+                        color: var(--mat-sys-primary);
                     }
 
                     &:hover {

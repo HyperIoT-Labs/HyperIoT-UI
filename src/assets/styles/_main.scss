@@ -8,6 +8,9 @@
 @import 'ngx-toastr/toastr';
 // Bootstrap
 @import "../../../node_modules/bootstrap/scss/functions";
+// TEMPORARY FIX: link colors used by reboot, taken from the theme
+$link-color: var(--mat-sys-primary);
+$link-hover-color: var(--hyt-primary-dark);
 @import "../../../node_modules/bootstrap/scss/variables";
 @import "../../../node_modules/bootstrap/scss/mixins";
 // toastr dependency: commented to use the regular style of toastr (not bootstrap)

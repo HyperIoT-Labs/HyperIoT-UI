@@ -138,10 +138,10 @@
               font-style: italic;
 
               a {
-                color: #0d416d;
+                color: var(--hyt-primary-dark-unsaturated);
 
                 &:hover {
-                  color: #105f99;
+                  color: var(--mat-sys-primary);
                 }
 
               }

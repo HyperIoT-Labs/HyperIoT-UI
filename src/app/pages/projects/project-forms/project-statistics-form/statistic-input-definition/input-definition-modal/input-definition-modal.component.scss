@@ -1,7 +1,7 @@
 #container-input-definition-modal {
 
   .dialog-header {
-    background-color: #2258a5;
+    background-color: var(--mat-sys-primary);
     position: relative;
     min-height: 40px;
 
@@ -14,7 +14,7 @@
         cursor: pointer;
 
         &:hover {
-          color: #5fdeea;
+          opacity: 0.7;
         }
 
       }
@@ -32,7 +32,7 @@
         margin-bottom: 30px;
         text-align: center;
         font-size: 1.1em;
-        color: #2258a5;
+        color: var(--mat-sys-primary);
         text-transform: uppercase;
         font-weight: bold;
       }
@@ -57,7 +57,7 @@
 
             &.section-title {
 
-              color: #073271;
+              color: var(--hyt-primary-dark);
               font-size: 1.1em;
               text-transform: capitalize;
               margin-bottom: 40px;
@@ -102,7 +102,7 @@
 
             font-size: 1.1em;
             font-weight: bold;
-            color: #2258a5;
+            color: var(--mat-sys-primary);
 
           }
         }
@@ -216,8 +216,8 @@
             label {
 
               font-size: 0.65em;
-              background-color: #2259a5;
-              color: white;
+              background-color: var(--mat-sys-primary);
+              color: var(--mat-sys-on-primary);
               position: absolute;
               top: 0;
               right: -28px;
@@ -250,7 +250,7 @@
 
           .cdk-drag {
             &.example-box {
-              background-color: #f5faff;
+              background-color: var(--mat-sys-secondary-container);
               display: flex;
               flex-direction: row;
               height: 59px;
@@ -277,7 +277,7 @@
 
           &.section-title {
 
-            color: #073271;
+            color: var(--hyt-primary-dark);
             font-size: 1.1em;
             text-transform: capitalize;
             margin-bottom: 0px;
@@ -298,7 +298,7 @@
             min-height: 40px;
             outline: none;
             font-family: 'Exo';
-            border-bottom: 1px solid #2258a5;
+            border-bottom: 1px solid var(--mat-sys-primary);
           }
         }
 
@@ -341,9 +341,9 @@
 
               &:hover {
 
-                -webkit-box-shadow: 0px 0px 12px -8px #080471;
-                -moz-box-shadow: 0px 0px 12px -8px #080471;
-                box-shadow: 0px 0px 12px -8px #080471;
+                -webkit-box-shadow: 0px 0px 12px -8px var(--mat-sys-shadow);
+                -moz-box-shadow: 0px 0px 12px -8px var(--mat-sys-shadow);
+                box-shadow: 0px 0px 12px -8px var(--mat-sys-shadow);
   
               }
 

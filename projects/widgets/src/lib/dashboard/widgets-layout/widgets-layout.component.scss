@@ -57,7 +57,7 @@ label {
   height: 4em;
 }
 .loader {
-  color: #0956b6;
+  color: var(--mat-sys-primary);
   text-indent: -9999em;
   margin: 216px auto 0px auto;
   position: relative;

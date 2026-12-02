@@ -1,4 +1,5 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
+import { Meta } from '@angular/platform-browser';
 
 /** Colors the user can choose, as CSS hex colors. The secondary color is derived in CSS. */
 export interface ThemeColors {
@@ -20,12 +21,16 @@ export function isHexColor(value: unknown): value is string {
   return typeof value === 'string' && HEX_COLOR.test(value);
 }
 
-/** Applies the user's colors at runtime by writing --hyt-brand-primary on the root element. */
+/**
+ * Applies the user's colors at runtime by writing --hyt-brand-primary on the root element,
+ * and the primary color in the theme-color meta tag used by mobile browsers.
+ */
 @Injectable({
   providedIn: 'root'
 })
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
+  private readonly meta = inject(Meta);
 
   /** Null when the default colors are used. */
   private readonly customColors = signal<ThemeColors | null>(null);
@@ -52,6 +57,7 @@ export class ThemeService {
     } else {
       style.removeProperty(PRIMARY_VARIABLE);
     }
+    this.meta.updateTag({ name: 'theme-color', content: (valid ?? DEFAULT_THEME_COLORS).primary });
     this.saveColors(valid);
   }
 

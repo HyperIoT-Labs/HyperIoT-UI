@@ -2,6 +2,11 @@
 @use "./assets/styles/theme/theme";
 @import "./assets/styles/main";
 
+// native radio buttons, checkboxes and sliders follow the theme
+html {
+    accent-color: var(--mat-sys-primary);
+}
+
 #bodyMap {
     .blue {
         fill-rule: evenodd;
@@ -51,7 +56,6 @@
 
 .cdk-overlay-container .hyt-header-tooltip .mdc-tooltip__surface {
     font-size: 0.8rem;
-    background-color: #266dca;
 }
 
 .hyt-card-wrapper {
@@ -93,8 +97,8 @@
     justify-content: center;
     flex-shrink: 0;
     border-bottom: 1px solid #e9ecef;
-    color: white;
-    background-color: #225a95;
+    color: var(--mat-sys-on-primary);
+    background-color: var(--mat-sys-primary);
     padding: 0.5rem 1rem;
     font-weight: 600;
     font-size: 1.4rem;
@@ -180,7 +184,7 @@ pre.hyt-code {
 
     .overlay-badge {
         height: 32px;
-        background: #0d416d;
+        background: var(--hyt-primary-dark-unsaturated);
         color: #fff;
         border-radius: 6px;
     }
@@ -208,7 +212,7 @@ pre.hyt-code {
             padding: 8px 1em;
             min-width: 100px;
             line-height: 16px;
-            box-shadow: 2px 2px 0px 1px #041a2d;
+            box-shadow: 2px 2px 0px 1px color-mix(in srgb, var(--hyt-primary-dark-unsaturated) 40%, black);
 
             &.overlay-badge-error {
                 background: #F44336 ;
@@ -243,8 +247,8 @@ pre.hyt-code {
             opacity: 1;
             padding: 2px 4px;
             border-radius: 3px;
-            background: #0856b6;
-            color: #fff;
+            background: var(--mat-sys-primary);
+            color: var(--mat-sys-on-primary);
         }
     }
 
@@ -287,11 +291,11 @@ pre.hyt-code {
         }
 
         input:checked+.slider {
-            background-color: #0856b6;
+            background-color: var(--mat-sys-primary);
         }
 
         input:focus+.slider {
-            box-shadow: 0 0 1px #0856b6;
+            box-shadow: 0 0 1px var(--mat-sys-primary);
         }
 
         input:checked+.slider:before {

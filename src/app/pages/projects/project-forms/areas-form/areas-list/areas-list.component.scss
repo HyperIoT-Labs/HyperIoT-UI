@@ -14,7 +14,7 @@
       h2 {
 
         font-size: 1.6em;
-        color: #0956b6;
+        color: var(--mat-sys-primary);
         text-align: center;
 
       }
@@ -124,7 +124,7 @@
       text-align: center;
       font-size: 1.5em;
       font-style: italic;
-      color: #0956b6;
+      color: var(--mat-sys-primary);
     }
   }
 

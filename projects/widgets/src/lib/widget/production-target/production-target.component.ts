@@ -24,7 +24,11 @@ export class ProductionTargetComponent extends BaseGenericComponent implements O
    */
   chartData: { [field: string]: any }[] = [];
   chartDataLabels: string[] = ['Produced', 'Target'];
-  chartDataColors: string[] = ['#0956b6', '#ffffff'];
+  // Plotly does not accept CSS variables: the theme primary color is read when the widget is created
+  chartDataColors: string[] = [
+    getComputedStyle(document.documentElement).getPropertyValue('--mat-sys-primary').trim() || '#0956b6',
+    '#ffffff',
+  ];
 
   /**
    * Filled with labels on data channel data retrieval, starts with remaining since it's a value we extrapolate from target - produced
@@ -215,7 +219,7 @@ export class ProductionTargetComponent extends BaseGenericComponent implements O
           marker: {
             colors: chartColors,
             line: {
-              color: '#0956b6',
+              color: this.chartDataColors[0],
               width: [2, 2, 2]
             },
           },

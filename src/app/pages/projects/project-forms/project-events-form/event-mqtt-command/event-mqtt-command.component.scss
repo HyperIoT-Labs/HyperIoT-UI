@@ -15,7 +15,7 @@
   #fieldset-mqtt {
     margin: 0px -15px 25px -15px;
     padding: 10px 25px;
-    border: 1px solid #2558a5;
+    border: 1px solid var(--mat-sys-primary);
     border-radius: 5px;
     display: flex;
     flex-direction: column;
@@ -26,7 +26,7 @@
       margin-left: 20px;
       padding: 5px 10px;
       font-size: 1.2em;
-      color: #2558a5;
+      color: var(--mat-sys-primary);
     }
 
     .fieldset-row-mqtt {

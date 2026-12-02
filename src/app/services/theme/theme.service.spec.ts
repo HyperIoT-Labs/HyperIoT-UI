@@ -3,6 +3,10 @@ import { DEFAULT_THEME_COLORS, ThemeService, isHexColor } from './theme.service'
 
 const STORAGE_KEY = 'hytThemeColors';
 
+function themeColorMeta(): string | null {
+  return document.head.querySelector('meta[name="theme-color"]')?.getAttribute('content') ?? null;
+}
+
 describe('isHexColor', () => {
   it.each(['#abc', '#ABC', '#0956b6', '#0956B6'])('accepts %s', (value) => {
     expect(isHexColor(value)).toBe(true);
@@ -20,6 +24,7 @@ describe('ThemeService', () => {
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.removeAttribute('style');
+    document.head.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.remove());
     rootStyle = document.documentElement.style;
     TestBed.configureTestingModule({});
     service = TestBed.inject(ThemeService);
@@ -59,6 +64,20 @@ describe('ThemeService', () => {
     expect(rootStyle.getPropertyValue('--hyt-brand-primary')).toBe('');
     expect(service.colors()).toEqual(DEFAULT_THEME_COLORS);
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
+
+  it('writes the primary color in the theme-color meta tag', () => {
+    service.setColors({ primary: '#C62828' });
+
+    expect(themeColorMeta()).toBe('#c62828');
+  });
+
+  it('writes the default primary color in the theme-color meta tag on reset', () => {
+    service.setColors({ primary: '#c62828' });
+
+    service.reset();
+
+    expect(themeColorMeta()).toBe(DEFAULT_THEME_COLORS.primary);
   });
 
   it('restores the colors saved by the last session', () => {

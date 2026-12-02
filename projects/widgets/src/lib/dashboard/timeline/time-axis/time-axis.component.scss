@@ -15,9 +15,9 @@
     #refresh-data-btn,
     #reset-sel-btn {
       cursor: pointer;
-      background-color: rgb(30, 88, 165);
+      background-color: var(--mat-sys-primary);
       padding: 3px 10px;
-      color: rgb(255, 255, 255);
+      color: var(--mat-sys-on-primary);
 
       -webkit-border-radius: 5px;
       -moz-border-radius: 5px;
@@ -31,7 +31,7 @@
 
       &:hover {
 
-        background-color: #2469c6;
+        background-color: var(--hyt-primary-light);
 
         -webkit-box-shadow: rgb(0 0 0) 0px 0px 0px 0px;
         -moz-box-shadow: rgb(0 0 0) 0px 0px 0px 0px;
@@ -40,7 +40,7 @@
       }
 
       &:active {
-        background-color: #3984e9;
+        background-color: var(--mat-sys-secondary);
       }
 
     }

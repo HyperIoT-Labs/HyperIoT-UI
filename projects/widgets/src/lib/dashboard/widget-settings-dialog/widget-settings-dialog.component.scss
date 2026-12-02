@@ -3,7 +3,7 @@
   #title-modal {
     text-transform: uppercase;
     height: 45px;
-    background-color: #0956b6;
+    background-color: var(--mat-sys-primary);
   }
 
   .loader,
@@ -17,7 +17,7 @@
   }
 
   .loader {
-    color: #0956b6;
+    color: var(--mat-sys-primary);
     text-indent: -9999em;
     margin: 216px auto 0px auto;
     position: relative;

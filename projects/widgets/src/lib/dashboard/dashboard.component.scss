@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 @import url(//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css);
 @import url(//fonts.googleapis.com/icon?family=Material+Icons&display=block);
 
@@ -58,13 +60,15 @@
             border-radius: .8em;
             box-shadow: 0 2px 6px 0px rgba(0, 0, 0, 0.2);
 
-            &:not(.inLoading) {
+            // toolbar buttons show the icon above the label, so they size to their content
+            @include mat.button-overrides((
+                text-horizontal-padding: 0,
+                text-container-height: auto,
+                text-label-text-size: 16px,
+            ));
 
-                .mat-mdc-button {
-                    &:hover {
-                        color: #008aff;
-                    }
-                }
+            .mat-mdc-button {
+                min-width: unset;
             }
 
             #device-header {
@@ -304,14 +308,6 @@
 
         }
 
-    }
-
-    .mat-mdc-button {
-        padding: 0;
-        font-family: 'Exo', serif;
-        font-size: 16px;
-        min-width: unset;
-        height: auto;
     }
 
 }

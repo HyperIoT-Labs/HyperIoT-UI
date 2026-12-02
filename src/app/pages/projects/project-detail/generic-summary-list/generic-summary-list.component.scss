@@ -1,5 +1,5 @@
 #container-table-device {
-  border: 1px solid #376caf;
+  border: 1px solid var(--hyt-primary-light);
   margin-bottom: 30px;
   font-size: 10px; /* Base Font */
   padding-bottom: 10px;
@@ -14,7 +14,7 @@
       font-size: 1.5em;
       font-weight: bold;
       color: #fff;
-      background-color: #376caf;
+      background-color: var(--hyt-primary-light);
       text-transform: uppercase;
       margin-bottom: 5px;
       line-height: 20px;
@@ -30,7 +30,7 @@
         }
 
         &:hover.icon-hyt_plusC {
-          color: #2258a5;
+          opacity: 0.7;
         }
       }
     }

@@ -23,7 +23,7 @@
                 &.text-loading {
 
                     font-size: 1.6em;
-                    color: #175dbb;
+                    color: var(--mat-sys-primary);
 
                 }
 
@@ -40,7 +40,7 @@
             }
         
             .loader {
-                color: #0956B6;
+                color: var(--mat-sys-primary);
                 text-indent: -9999em;
                 margin: 100px auto 0px auto;
                 position: relative;
@@ -177,7 +177,7 @@
                 #tags-container {
 
                     padding: 20px;
-                    border: .5px solid #c8d1ff;
+                    border: .5px solid var(--mat-sys-outline-variant);
                     border-radius: 8px;
                     max-height: 255px;
                     overflow-y: auto;
@@ -189,7 +189,7 @@
                             margin-bottom: 15px;
                             font-size: 1.1em;
                             font-weight: bold;
-                            color: #3f51b5;
+                            color: var(--mat-sys-primary);
 
                         }
 

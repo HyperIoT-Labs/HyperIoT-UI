@@ -25,7 +25,7 @@
 
 .sensor-value-container .value-container .sensor-value {
     font-size: 2em;
-    color: #275691;
+    color: var(--mat-sys-primary);
 }
 
 .sensor-value-container .value-container .timestamp {
@@ -41,7 +41,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 0px 12px;
-    border-top: .5px solid #c7d9e3;
+    border-top: .5px solid var(--mat-sys-outline-variant);
 }
 
 .sensor-value-container .info-container .sensor-field {
@@ -52,7 +52,7 @@
 }
 
 .sensor-value-container.bright .info-container {
-    border-top: .5px solid #c7d9e3;
+    border-top: .5px solid var(--mat-sys-outline-variant);
 }
 .sensor-value-container.dark .info-container {
     border-top: .5px solid #ffffff;

@@ -38,14 +38,14 @@
 
     .box-fields-customization-title {
       display: flex;
-      color: #0856b6;
+      color: var(--mat-sys-primary);
       align-items: center;
       gap: 4px;
       text-transform: uppercase;
     }
 
     .customization-field-title {
-      color: #0856b6;
+      color: var(--mat-sys-primary);
       text-transform: uppercase;
     }
 
@@ -60,7 +60,7 @@
         flex-direction: column;
         margin-top: 12px;
         .section-title {
-          color: #0856b6;
+          color: var(--mat-sys-primary);
           display: flex;
         }
       }

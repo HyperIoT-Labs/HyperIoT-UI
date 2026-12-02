@@ -1,9 +1,9 @@
 .accordion-group {
     .accordion-header {
         cursor: pointer;
-        background-color: #074290;
+        background-color: var(--mat-sys-primary);
         font-family: 'Exo', serif;
-        color: #fff;
+        color: var(--mat-sys-on-primary);
         padding: 10px 5px;
         display: flex;
         flex-direction: row;

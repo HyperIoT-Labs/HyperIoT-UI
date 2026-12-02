@@ -4,10 +4,34 @@
   height: 100px;
 }
 
+/*
+ * Hexagon drawn in CSS so it follows the theme (same shape as assets/images/projects/Exagon_Exagon.svg):
+ * ::before is the filled hexagon, ::after the thin outer ring
+ */
+.hexagon-container::before,
+.hexagon-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hexagon-container::before {
+  background-color: var(--mat-sys-primary);
+  clip-path: polygon(89.06px 50px, 69.53px 83.83px, 30.47px 83.83px, 10.94px 50px, 30.47px 16.17px, 69.53px 16.17px);
+}
+
+.hexagon-container::after {
+  background-color: var(--mat-sys-secondary);
+  clip-path: path(evenodd, "M98.9 50 L74.45 92.35 L25.55 92.35 L1.1 50 L25.55 7.65 L74.45 7.65 Z M98 50 L74 91.57 L26 91.57 L2 50 L26 8.43 L74 8.43 Z");
+}
+
 .hyt-hexagon-icon {
   position: absolute;
   font-size: 2.6em;
-  color: white;
+  color: var(--mat-sys-on-primary);
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);

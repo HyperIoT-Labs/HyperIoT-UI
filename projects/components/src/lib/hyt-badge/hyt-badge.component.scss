@@ -1,6 +1,6 @@
 @use "sass:math";
-$primary: #0956b6;
-$primaryDarker: #00008B;
+$primary: var(--mat-sys-primary);
+$primaryDarker: var(--hyt-primary-dark);
 
 @mixin size($notPills) {
     &.hyt-badge- {
@@ -43,7 +43,7 @@ $primaryDarker: #00008B;
 
 .hyt-badge {
     font-weight: 600;
-    color: #fff;
+    color: var(--mat-sys-on-primary);
     margin: auto;
     display: flex;
     justify-content: center;

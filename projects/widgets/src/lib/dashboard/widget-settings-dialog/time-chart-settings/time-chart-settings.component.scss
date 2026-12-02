@@ -83,7 +83,7 @@
 
 .box-fields-customization-title {
     display: flex;
-    color: #0856b6;
+    color: var(--mat-sys-primary);
     align-items: center;
     gap: 4px;
     text-transform: uppercase;
@@ -135,14 +135,6 @@
 ::ng-deep mat-option .mdc-list-item__primary-text {
     display: block;
     line-height: 1.5;
-}
-
-::ng-deep .mat-mdc-option:hover {
-    background-color: #c9d8ff !important; /* Colore personalizzato */
-}
-
-::ng-deep .mat-mdc-option.mdc-list-item--disabled:hover {
-    background-color: #E0E0E0 !important;
 }
 
 ::ng-deep .mat-mdc-select-panel {

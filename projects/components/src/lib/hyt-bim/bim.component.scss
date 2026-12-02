@@ -65,7 +65,7 @@
           color: #000;
           pointer-events: all;
           display: inline-block;
-          background-color: #f0f8ff;
+          background-color: var(--mat-sys-secondary-container);
           vertical-align: baseline;
           text-align: center;
           line-height: 16px;
@@ -203,7 +203,7 @@
 
     .annotation-title {
       font-size: 1.1em;
-      color: #235a94;
+      color: var(--hyt-primary-dark);
       font-weight: 400;
     }
 
@@ -254,7 +254,7 @@
 
             a {
               margin-top: 10px;
-              color: #3480cf;
+              color: var(--mat-sys-primary);
               display: flex;
               align-items: center;
               justify-content: center;
@@ -301,7 +301,7 @@
           font-size: 0.95em;
           font-weight: 400;
           margin-bottom: 5px;
-          color: #235a94;
+          color: var(--hyt-primary-dark);
         }
       }
     }

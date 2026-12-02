@@ -32,17 +32,38 @@
             height: auto;
             padding-top: 20px;
 
+            // The hexagon is drawn in CSS (it was the bg-stepper-60x60.png sprite) so it follows the theme:
+            // ::before is the outer ring, .mat-step-icon-content the filled hexagon, ::after the icon
             .mat-step-icon {
+                --hyt-step-ring: var(--mat-sys-outline-variant);
+                --hyt-step-fill: var(--mat-sys-surface-container-high);
+
                 margin-right: 0px;
                 width: 60px;
                 height: 60px;
                 border-radius: unset;
                 background-color: transparent;
-                background-image: url('/assets/images/bg-stepper-60x60.png');
-                background-repeat: no-repeat;
-                background-position: 0px 0px;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: var(--hyt-step-ring);
+                    clip-path: path(evenodd, "M59.5 30 L44.75 55.55 L15.25 55.55 L0.5 30 L15.25 4.45 L44.75 4.45 Z M57.5 30 L43.75 53.82 L16.25 53.82 L2.5 30 L16.25 6.18 L43.75 6.18 Z");
+                }
 
                 .mat-step-icon-content { /* Hide Step Numbers */
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    transform: none;
+                    background: var(--hyt-step-fill);
+                    clip-path: polygon(56.5px 30px, 43.25px 52.95px, 16.75px 52.95px, 3.5px 30px, 16.75px 7.05px, 43.25px 7.05px);
 
                     span {
                         display: none;
@@ -50,7 +71,8 @@
                 }
 
                 &.mat-step-icon-selected {
-                    background-position: 0px -60px;
+                    --hyt-step-ring: var(--mat-sys-primary);
+                    --hyt-step-fill: linear-gradient(var(--mat-sys-primary), var(--mat-sys-secondary));
 
                     .mat-step-icon-content {
                         span {
@@ -60,7 +82,8 @@
                 }
 
                 &.mat-step-icon-state-edit {
-                    background-position: 0px -120px;
+                    --hyt-step-ring: var(--mat-sys-secondary);
+                    --hyt-step-fill: var(--mat-sys-secondary);
 
                     .mat-step-icon-content {
                         mat-icon {
@@ -116,7 +139,6 @@
             .mat-step-icon {
                 &.mat-step-icon-state-number {
                     &::after {
-                        transform: scale(0.65);
                         color: #b9b9b9;
                     }
                 }
@@ -141,7 +163,6 @@
             .mat-step-icon {
                 &.mat-step-icon-state-number {
                     &::after {
-                        transform: scale(0.65);
                         color: #b9b9b9;
                     }
                 }
@@ -165,7 +186,6 @@
             .mat-step-icon {
                 &.mat-step-icon-state-number {
                     &::after {
-                        transform: scale(0.65);
                         color: #b9b9b9;
                     }
                 }
@@ -189,7 +209,6 @@
             .mat-step-icon {
                 &.mat-step-icon-state-number {
                     &::after {
-                        transform: scale(0.65);
                         color: #b9b9b9;
                     }
                 }
@@ -213,7 +232,6 @@
             .mat-step-icon {
                 &.mat-step-icon-state-number {
                     &::after {
-                        transform: scale(0.65);
                         color: #b9b9b9;
                     }
                 }
@@ -237,7 +255,6 @@
             .mat-step-icon {
                 &.mat-step-icon-state-number {
                     &::after {
-                        transform: scale(0.65);
                         color: #b9b9b9;
                     }
                 }
@@ -261,7 +278,6 @@
             .mat-step-icon {
                 &.mat-step-icon-state-number {
                     &::after {
-                        transform: scale(0.65);
                         color: #b9b9b9;
                     }
                 }
