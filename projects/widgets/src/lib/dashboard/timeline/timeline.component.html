@@ -26,12 +26,17 @@
 
         <div id="picker-timeline">
 
-            <hyt-button-toggle
-                [selectedValue]="domainInterval"
-                [range]="timeRange"
-                (valueChanged)="rangeChanged($event)"
+            <mat-button-toggle-group
                 id="time-button-toggle"
-            ></hyt-button-toggle>
+                [value]="domainInterval"
+                (change)="rangeChanged($event.value)"
+                aria-label="Time step"
+                i18n-aria-label="@@HYT_timeline_time_step"
+            >
+                @for (time of timeRange; track time.value) {
+                    <mat-button-toggle [value]="time.value">{{ time.label }}</mat-button-toggle>
+                }
+            </mat-button-toggle-group>
 
             <div class="date-picker-export-data-container">
               <hyt-date-picker

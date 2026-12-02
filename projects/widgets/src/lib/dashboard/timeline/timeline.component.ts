@@ -107,7 +107,7 @@ export class TimelineComponent implements OnChanges {
   /**
    * Selectable time steps
    */
-  timeRange: {} = [
+  timeRange: { label: string; value: TimeStep }[] = [
     // { label: 'Second', value: 'millisecond' },
     { label: 'Seconds', value: 'second' },
     { label: 'Minutes', value: 'minute' },

@@ -4,7 +4,6 @@
 
 export * from './lib/components.module';
 export * from './lib/hyt-autocomplete/hyt-autocomplete.component'
-export * from './lib/hyt-button-toggle/hyt-button-toggle.component';
 export * from './lib/hyt-card/hyt-card.component';
 export * from './lib/hyt-checkbox/hyt-checkbox.component';
 export * from './lib/hyt-date-picker/hyt-date-picker.component';
@@ -71,7 +70,6 @@ export { HytLazyPaginationTableComponent, LazyTableHeader } from './lib/hyt-lazy
 export { HytInfiniteScrollingTableComponent, TableHeader } from './lib/hyt-infinite-scrolling-table/hyt-infinite-scrolling-table.component';
 export { HytInfoComponent } from './lib/hyt-info/hyt-info.component';
 export { HytInnerFieldSelectComponent } from './lib/hyt-inner-field-select/hyt-inner-field-select.component';
-export { HytButtonToggleComponent } from './lib/hyt-button-toggle/hyt-button-toggle.component';
 export { HytNotificationBoxComponent } from './lib/hyt-notification-box/notification-box.component';
 export { HytLoginComponent } from './lib/hyt-login/login.component';
 export { HytAccordionGroupComponent } from './lib/hyt-accordion/hyt-accordion-group.component';

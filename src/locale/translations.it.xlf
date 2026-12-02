@@ -3893,6 +3893,10 @@
         <source>Open calendar</source>
         <target>Apri calendario</target>
       </trans-unit>
+      <trans-unit id="HYT_timeline_time_step" datatype="html">
+        <source>Time step</source>
+        <target>Unità di tempo</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
