@@ -1,14 +1,37 @@
-$primary: #0956b6;
-$primaryDarker: #094894;
+$primary: var(--mat-sys-primary);
+$primaryDarker: var(--hyt-primary-dark);
 
 .hyt-project-card {
     position: relative;
     width: 225px;
     aspect-ratio: 4/5;
 
+    // Hexagon pattern used when no custom image is set (.card-pattern): the SVG mask gives the shape,
+    // the background color gives the theme color
+    @mixin card-pattern($mask, $color) {
+        background-color: var(--mat-sys-surface-container-lowest);
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: $color;
+            mask-image: url($mask);
+            mask-repeat: no-repeat;
+            mask-position: bottom center;
+            mask-size: cover;
+        }
+    }
+
     mat-card {
-        background-color: #0d416d;
-        background-image: url("/assets/images/projects/Card_Idle.png");
+        &.card-pattern {
+            @include card-pattern("/assets/images/projects/card-front-mask.svg", var(--mat-sys-primary));
+        }
+
+        background-color: var(--hyt-primary-dark-unsaturated);
         background-repeat: no-repeat;
         background-position: bottom center;
         background-size: cover;
@@ -24,8 +47,8 @@ $primaryDarker: #094894;
             bottom: 0;
             left: 0;
             width: 100%;
-            background: rgb(9, 72, 148);
-            background: linear-gradient(0deg, $primaryDarker 0%, #2558a5c7 100%);
+            background: var(--hyt-primary-dark);
+            background: linear-gradient(0deg, $primaryDarker 0%, color-mix(in srgb, var(--mat-sys-primary) 78%, transparent) 100%);
 
             span {
                 font-size: 1.5em;
@@ -40,8 +63,8 @@ $primaryDarker: #094894;
             }
 
             &.title-front-card-custom-bg {
-                background: #2558a5c7;
-                background: linear-gradient(0deg, #084185 0%, #2558a5c7 50%, #2558a5c7 100%);
+                background: color-mix(in srgb, var(--mat-sys-primary) 78%, transparent);
+                background: linear-gradient(0deg, var(--hyt-primary-dark) 0%, color-mix(in srgb, var(--mat-sys-primary) 78%, transparent) 50%, color-mix(in srgb, var(--mat-sys-primary) 78%, transparent) 100%);
             }
         }
 
@@ -61,12 +84,20 @@ $primaryDarker: #094894;
             justify-content: space-between;
             flex-direction: column;
             padding: 6px 6px 44px;
-            background-image: url("/assets/images/projects/Card_Round-Hover.png");
             background-repeat: no-repeat;
             background-position: bottom center;
             background-size: cover;
             transform: translateY(100%);
             transition: all .25s ease-in-out;
+
+            &.card-pattern {
+                @include card-pattern("/assets/images/projects/card-back-mask.svg", var(--mat-sys-outline-variant));
+
+                // the transform makes this box a stacking context: the pattern stays behind its content
+                &::before {
+                    z-index: -1;
+                }
+            }
 
             .content-card {
                 display: grid;
@@ -78,7 +109,7 @@ $primaryDarker: #094894;
                     text-overflow: ellipsis;
                     font-size: 1.2em;
                     line-height: 35px;
-                    color: #0956b6;
+                    color: var(--mat-sys-primary);
                 }
 
                 .card-description {
@@ -97,7 +128,7 @@ $primaryDarker: #094894;
             }
 
             .card-elements {
-                color: #0956b6;
+                color: var(--mat-sys-primary);
                 display: flex;
                 flex-direction: column;
                 gap: 6px 0;
@@ -165,12 +196,12 @@ $primaryDarker: #094894;
     .delete-project-btn {
         width: 30px;
         height: 30px;
-        background-color: #523dd6;
+        background-color: var(--mat-sys-primary);
         text-align: center;
         position: absolute;
         top: -16px;
         right: -12px;
-        color: #fff;
+        color: var(--mat-sys-on-primary);
         border-radius: 50%;
         padding-top: 5px;
         cursor: pointer;

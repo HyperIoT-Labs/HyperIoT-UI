@@ -26,7 +26,7 @@
         
                 h3 {
                     text-transform: uppercase;
-                    color: rgba(30, 88, 165, 0.75);
+                    color: var(--mat-sys-primary);
                     margin-bottom: 0; 
                     font-size: 1.4em;
                 }
@@ -44,7 +44,7 @@
         background: #fff;
         border-bottom-left-radius: 8px;
         border-bottom-right-radius: 8px;
-        color: #0956B6;
+        color: var(--mat-sys-primary);
         font-weight: 600;
         
         .hyt-icon{
@@ -61,7 +61,7 @@
                     position: absolute;
                     top: 50%;
                     left: 0;
-                    background: #0956b6;
+                    background: var(--mat-sys-primary);
                 }
             }
         }

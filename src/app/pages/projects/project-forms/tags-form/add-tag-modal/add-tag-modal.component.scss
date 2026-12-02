@@ -58,9 +58,9 @@
 
   .dialog-header {
 
-    background-color: #2258a5;
+    background-color: var(--mat-sys-primary);
     padding: 8px 10px;
-    color: #fff;
+    color: var(--mat-sys-on-primary);
     text-align: center;
     font-size: 1.3em;
     position: relative;
@@ -76,10 +76,10 @@
         font-size: 1.3em;
         transform: translateY(-50%);
         cursor: pointer;
-        color: #fff;
+        color: var(--mat-sys-on-primary);
   
         &:hover {
-          color: #002456;
+          opacity: 0.7;
         }
   
       }
@@ -141,8 +141,8 @@
         }
 
         #colorPickerReset {
-          background-color: #2258a5;
-          color: #ffffff;
+          background-color: var(--mat-sys-primary);
+          color: var(--mat-sys-on-primary);
           padding: 5px 10px;
           border-radius: 5px;
           cursor: pointer;

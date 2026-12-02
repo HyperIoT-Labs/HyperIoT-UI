@@ -9,8 +9,8 @@
 }
 
 #hyt-picker-container #hyt-picker-table .thead {
-  color: #ffffff;
-  background-color: #0956b6;
+  color: var(--mat-sys-on-primary);
+  background-color: var(--mat-sys-primary);
   padding: 8px;
 }
 

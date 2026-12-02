@@ -90,7 +90,7 @@
 
       padding: 10px 25px 25px 25px;
       border-width: 0px 1px 1px 1px;
-      border-color: #003679;
+      border-color: var(--hyt-primary-dark);
       border-style: dotted;
       position: relative;
 
@@ -106,7 +106,7 @@
         align-items: flex-start;
         justify-content: center;
         padding-top: 10%;
-        color: #2558a5;
+        color: var(--mat-sys-primary);
         font-weight: bold;
       }
 
@@ -138,7 +138,7 @@
         margin: 0 auto 0px auto;
         padding: 10px;
         text-align: center;
-        color: #3674c3;
+        color: var(--mat-sys-primary);
         font-size: 1.8em;
         word-break: break-word;
 
@@ -147,7 +147,7 @@
           &#specific-area-name {
 
             font-style: italic;
-            color: #3c8ed3;
+            color: var(--mat-sys-secondary);
             font-weight: 400;
             margin-left: 10px;
 
@@ -225,7 +225,7 @@
     h2 {
       font-size: 1.5em;
       font-style: italic;
-      color: #0956b6;
+      color: var(--mat-sys-primary);
     }
   }
 

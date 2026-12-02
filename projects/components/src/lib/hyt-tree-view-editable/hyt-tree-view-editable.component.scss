@@ -4,7 +4,7 @@ mat-tree-node {
     background-color: #ffffff;
     font-weight: bold;
     border-bottom: 0.5px solid #c7c7c7;
-    border-top: 1.5px solid #0956B6;
+    border-top: 1.5px solid var(--mat-sys-primary);
     font-size: .8em;
   
     .flex-container {
@@ -101,7 +101,7 @@ mat-tree-node {
             }
   
             &:hover {
-              color: #008aff;
+              color: var(--mat-sys-primary);
             }
   
           }
@@ -212,7 +212,7 @@ mat-tree-node {
             }
   
             &:hover {
-              color: #008aff;
+              color: var(--mat-sys-primary);
             }
   
           }
@@ -323,7 +323,7 @@ mat-tree-node {
             }
     
             &:hover {
-              color: #008aff;
+              color: var(--mat-sys-primary);
             }
     
           }

@@ -58,13 +58,13 @@ mat-tree {
 
             &.mat-mdc-checkbox-checked .mdc-checkbox__native-control:checked ~ .mdc-checkbox__background {
               background-color: #ffffff !important;
-              border: 2px solid #1a3f73 !important;
+              border: 2px solid var(--hyt-primary-dark-unsaturated) !important;
 
               &::before {
                 content: "";
                 width: 8px;
                 height: 8px;
-                background-color: #1a3f73;
+                background-color: var(--hyt-primary-dark-unsaturated);
                 position: absolute;
               }
             }
@@ -72,13 +72,13 @@ mat-tree {
             .mdc-checkbox__native-control:indeterminate ~ .mdc-checkbox__background,
             .mdc-checkbox__native-control[data-indeterminate=true] ~ .mdc-checkbox__background {
               background-color: #ffffff !important;
-              border: 2px solid #1a3f73 !important;
+              border: 2px solid var(--hyt-primary-dark-unsaturated) !important;
 
               &::before {
                 content: '';
                 border-left: 13px solid transparent;
                 border-right: 0px solid transparent;
-                border-top: 13px solid #1a3f73;
+                border-top: 13px solid var(--hyt-primary-dark-unsaturated);
                 transform: rotate(90deg);
               }
             }
@@ -94,7 +94,7 @@ mat-tree {
             vertical-align: sub;
 
             &:hover.btn-add-node {
-              color: #008aff;
+              color: var(--mat-sys-primary);
             }
 
           }
@@ -161,13 +161,13 @@ mat-tree {
 
           &.mat-mdc-checkbox-checked.mat-accent .mdc-checkbox__native-control:checked ~ .mdc-checkbox__background {
             background-color: #ffffff !important;
-            border: 2px solid #1a3f73 !important;
+            border: 2px solid var(--hyt-primary-dark-unsaturated) !important;
 
             &::before {
               content: "";
               width: 8px;
               height: 8px;
-              background-color: #1a3f73;
+              background-color: var(--hyt-primary-dark-unsaturated);
               position: absolute;
             }
           }
@@ -182,7 +182,7 @@ mat-tree {
           cursor: pointer;
 
             &:hover.btn-add-node {
-              color: #008aff;
+              color: var(--mat-sys-primary);
             }
 
         }
@@ -217,7 +217,7 @@ mat-tree {
 
             &:hover {
 
-              color: #008aff;
+              color: var(--mat-sys-primary);
               cursor: pointer;
 
             }

@@ -185,8 +185,8 @@
             }
   
             &.alert-loading {
-              border-color: lightblue;
-              color: #6386c3;
+              border-color: var(--mat-sys-secondary-container);
+              color: var(--mat-sys-primary);
               font-style: italic;
   
               p {

@@ -20,7 +20,7 @@
             &.text-loading {
 
                 font-size: 1.6em;
-                color: #175dbb;
+                color: var(--mat-sys-primary);
 
             }
 
@@ -37,7 +37,7 @@
         }
 
         .loader {
-            color: #0956B6;
+            color: var(--mat-sys-primary);
             text-indent: -9999em;
             margin: 100px auto 0px auto;
             position: relative;

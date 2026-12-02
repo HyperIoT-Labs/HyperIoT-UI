@@ -4,19 +4,6 @@
     height: auto;
     .recording {
 
-        // disable fixed height for toolbar buttons
-        .mat-mdc-button {
-            height: auto;
-        }
-
-        &:not(.inLoading) {
-            .mat-mdc-button {
-                &:hover {
-                    color: #008aff;
-                }
-            }
-        }
-
         #reload-btn,
         #play-pause-btn {
             display: flex;

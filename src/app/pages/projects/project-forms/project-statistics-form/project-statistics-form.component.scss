@@ -137,7 +137,7 @@
 
                                     &.active {
 
-                                        border-bottom: 3px solid #1f8fff;
+                                        border-bottom: 3px solid var(--mat-sys-primary);
 
                                         a {
 
@@ -208,7 +208,7 @@
                                                     outline: none;
                                                     border: none;
                                                     border-bottom: 1px solid darkgrey;
-                                                    color: #006ddb;
+                                                    color: var(--mat-sys-primary);
                                                     font-weight: bold;
 
                                                 }
@@ -238,7 +238,7 @@
                                                 outline: none;
                                                 border: none;
                                                 border-bottom: 1px solid darkgrey;
-                                                color: #006ddb;
+                                                color: var(--mat-sys-primary);
                                                 font-weight: bold;
                                                 margin-left: 10px;
 

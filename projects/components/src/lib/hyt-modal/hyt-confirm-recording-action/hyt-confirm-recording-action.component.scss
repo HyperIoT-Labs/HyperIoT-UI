@@ -79,19 +79,19 @@
                     }
 
                     &.active {
-                        color: dodgerblue;
+                        color: var(--mat-sys-primary);
                         &:before {
                             content: "\e954";
                             font-family: 'HytFonts';
-                            color: white;
-                            border-color: dodgerblue;
-                            background-color: dodgerblue;
+                            color: var(--mat-sys-on-primary);
+                            border-color: var(--mat-sys-primary);
+                            background-color: var(--mat-sys-primary);
                             line-height: 28px;
                             padding-left: 0;
                             font-size: 1.5em;
                         }
                         &:after {
-                            background-color: dodgerblue;
+                            background-color: var(--mat-sys-primary);
                         }
                     }
 

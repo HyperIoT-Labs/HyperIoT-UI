@@ -6,8 +6,8 @@
   top: 0;
 
   #container-autentication-box {
-    background: #17A4FA;
-    background: linear-gradient(-130deg, #17A4FA, #0A1E3C);
+    background: var(--mat-sys-secondary);
+    background: linear-gradient(-130deg, var(--mat-sys-secondary), color-mix(in srgb, var(--hyt-primary-dark) 50%, black));
     width: 100%;
     height: 100%;
     position: fixed;

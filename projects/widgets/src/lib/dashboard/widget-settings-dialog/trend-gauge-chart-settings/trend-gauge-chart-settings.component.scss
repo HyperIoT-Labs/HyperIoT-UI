@@ -1,7 +1,7 @@
 :host {
   .box-fields-customization-title {
     display: flex;
-    color: #0856b6;
+    color: var(--mat-sys-primary);
     align-items: center;
     gap: 4px;
     text-transform: uppercase;

@@ -238,7 +238,7 @@
         font-size: 1.5em;
         margin-top: -5px;
         margin-right: -6px;
-        color: #0956b6;
+        color: var(--mat-sys-primary);
     }
   
     & .text {
@@ -247,7 +247,7 @@
       padding-right: 4px;
       vertical-align: top;
       line-height: 20px;
-      color: #0047a0;
+      color: var(--hyt-primary-dark);
     }
   }
   

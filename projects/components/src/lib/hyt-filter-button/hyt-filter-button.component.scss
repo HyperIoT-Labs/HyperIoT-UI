@@ -1,5 +1,5 @@
-$primary: #0956B6;
-$primaryDarker: #094894;
+$primary: var(--mat-sys-primary);
+$primaryDarker: var(--hyt-primary-dark);
 
 .hyt-filter-button-container {
     .hyt-filter-button {
@@ -45,7 +45,7 @@ $primaryDarker: #094894;
 
                 ~.hyt-icon,
                 ~span {
-                    color: #fff;
+                    color: var(--mat-sys-on-primary);
                 }
             }
         }
@@ -57,7 +57,7 @@ $primaryDarker: #094894;
 
         &:has(> input:checked) {
             background: $primary;
-            color: #fff;
+            color: var(--mat-sys-on-primary);
             cursor: auto;
         }
 

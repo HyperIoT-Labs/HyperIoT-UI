@@ -88,7 +88,7 @@
 
                 circle {
 
-                    stroke: #b3e0fc;
+                    stroke: var(--mat-sys-primary);
 
                 }
 
@@ -107,7 +107,7 @@
                 &#form-title {
                     padding-left: 13px;
                     padding-right: 13px;
-                    color: #0956b6;
+                    color: var(--mat-sys-primary);
                     font-size: 1.8em;
                     margin-bottom: 0px;
                     text-align: center;
@@ -152,14 +152,14 @@
                         font-size: 1.5em;
                         margin-top: -5px;
                         margin-right: -6px;
-                        color: #0956b6;
+                        color: var(--mat-sys-primary);
 
                     }
 
                     .text {
                         margin: 0;
                         line-height: 20px;
-                        color: #0047a0;
+                        color: var(--hyt-primary-dark);
                     }
 
                 }
@@ -292,7 +292,7 @@
                     align-items: center;
                     padding: 10px 20px;
                     border-width: 0px 1px 1px 1px;
-                    border-color: #003679;
+                    border-color: var(--hyt-primary-dark);
                     border-style: dotted;
 
                     .treeview {

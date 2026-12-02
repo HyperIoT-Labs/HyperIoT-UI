@@ -14,13 +14,13 @@
         .title-no-project {
             font-size: 2.2em;
             text-transform: uppercase;
-            color: #0d416d;
+            color: var(--hyt-primary-dark-unsaturated);
             margin-bottom: 0px;
         }
 
         .subtitle-no-project {
             font-size: 1.1em;
-            color: #2d82cb;
+            color: var(--mat-sys-secondary);
             margin-bottom: 60px;
             font-style: italic;
         }

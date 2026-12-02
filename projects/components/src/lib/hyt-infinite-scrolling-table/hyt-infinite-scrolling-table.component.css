@@ -54,7 +54,6 @@
 .cdk-overlay-container .hyt-header-tooltip .mdc-tooltip__surface {
   word-break: break-all;
   white-space: normal;
-  background-color: #266dca;
 }
 
 .hyt-lazy-pagination-table .file-cell {

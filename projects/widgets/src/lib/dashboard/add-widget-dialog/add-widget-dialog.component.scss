@@ -2,7 +2,7 @@
 
     #title-modal {
         text-transform: uppercase;
-        background-color: #0956B6;
+        background-color: var(--mat-sys-primary);
     }
 
     .loader,
@@ -16,7 +16,7 @@
     }
 
     .loader {
-        color: #0956B6;
+        color: var(--mat-sys-primary);
         text-indent: -9999em;
         margin: 216px auto 0px auto;
         position: relative;
@@ -96,8 +96,8 @@
                     outline: none;
 
                     &:hover {
-                        color:#0d59c5;
-                        border-bottom: solid 2px #17a4fa;
+                        color:var(--mat-sys-primary);
+                        border-bottom: solid 2px var(--mat-sys-secondary);
 
                         &[disabled] {
                             border-bottom: none;
@@ -110,9 +110,9 @@
                     }
 
                     &.selected {
-                        color:#0d59c5;
-                        border-bottom: solid 1px #17a4fa;
-                        background-color: #e6f0ff;
+                        color:var(--mat-sys-primary);
+                        border-bottom: solid 1px var(--mat-sys-secondary);
+                        background-color: var(--mat-sys-secondary-container);
                     }
 
                     .cat-name {
@@ -190,8 +190,8 @@
                         position: relative;
                         padding-left: 7px;
                         padding-right: 7px;
-                        border-bottom: 0.5px solid #0956b6;
-                        color: #0956b6;
+                        border-bottom: 0.5px solid var(--mat-sys-primary);
+                        color: var(--mat-sys-primary);
                         height: 27px;
                         line-height: 27px;
                         font-size: .8em;
@@ -208,20 +208,20 @@
                         border-top-left-radius: 5px;
                         border-top-right-radius: 5px;
 
-                        background: rgba(23,163,250,1);
-                        background: -moz-linear-gradient(top, rgba(206,234,251,1) 0%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0) 100%);
-                        background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(206,234,251,1)), color-stop(60%, rgba(255,255,255,0.4)), color-stop(100%, rgba(255,255,255,0)));
-                        background: -webkit-linear-gradient(top, rgba(206,234,251,1) 0%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0) 100%);
-                        background: -o-linear-gradient(top, rgba(206,234,251,1) 0%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0) 100%);
-                        background: -ms-linear-gradient(top, rgba(206,234,251,1) 0%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0) 100%);
-                        background: linear-gradient(to bottom, rgba(206,234,251,1) 0%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0) 100%);
+                        background: var(--mat-sys-secondary);
+                        background: -moz-linear-gradient(top, var(--mat-sys-secondary-container) 0%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0) 100%);
+                        background: -webkit-gradient(left top, left bottom, color-stop(0%, var(--mat-sys-secondary-container)), color-stop(60%, rgba(255,255,255,0.4)), color-stop(100%, rgba(255,255,255,0)));
+                        background: -webkit-linear-gradient(top, var(--mat-sys-secondary-container) 0%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0) 100%);
+                        background: -o-linear-gradient(top, var(--mat-sys-secondary-container) 0%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0) 100%);
+                        background: -ms-linear-gradient(top, var(--mat-sys-secondary-container) 0%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0) 100%);
+                        background: linear-gradient(to bottom, var(--mat-sys-secondary-container) 0%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0) 100%);
                         filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ceeafb', endColorstr='#ffffff', GradientType=0 );
                     }
 
                 }
 
                 &.selected {
-                    border: solid 2px #17a4fa;
+                    border: solid 2px var(--mat-sys-secondary);
                 }
 
                 &:active, &.selected {
@@ -301,7 +301,7 @@
                 font-size: .8em;
 
                 h3 {
-                    color: #0956b6;
+                    color: var(--mat-sys-primary);
                     font-size: 1.65em;
                 }
 
@@ -314,7 +314,7 @@
 
                 label {
                     font-weight: bold;
-                    color: #0956b6;
+                    color: var(--mat-sys-primary);
                 }
 
             }
