@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 .data-simulator-container {
     height: 100%;
     display: flex;
@@ -28,22 +30,14 @@
     padding: 18px 0px;
 }
 
-.data-simulator-starter-icon {
-    font-size: 3rem;
-    border: 2px solid black;
-    border-radius: 50%;
-}
-
 .data-simulator-starter-button {
+    @include mat.fab-overrides((container-shape: 50%));
     font-size: 48px;
     width: 80px;
     height: 80px;
-    background-color: var(--mat-sys-primary);
 
-    // icon vertically centered
     .hyt-icon {
-        position: relative;
-        top: -2px;
+        display: flex;
     }
 }
 

@@ -30,6 +30,9 @@ export class DataSimulatorComponent extends BaseWidgetComponent {
 
   isActive = false;
 
+  readonly startLabel = $localize`:@@HYT_start_simulation:Start simulation`;
+  readonly pauseLabel = $localize`:@@HYT_pause_simulation:Pause simulation`;
+
   wasActiveBeforeStop = false;
 
   packetInfo: string;

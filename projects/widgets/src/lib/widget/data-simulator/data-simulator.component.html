@@ -43,8 +43,13 @@
             <mat-spinner strokeWidth="5" diameter="42"></mat-spinner>
             }
             @if (status === 1) {
-            <button mat-fab class="data-simulator-starter-button" (click)="toggleActive()">
-              <span class="hyt-icon" [ngClass]="isActive ? 'icon-hyt_pause' : 'icon-hyt_play'"></span>
+            <button
+              matFab
+              class="data-simulator-starter-button"
+              [attr.aria-label]="isActive ? pauseLabel : startLabel"
+              (click)="toggleActive()"
+            >
+              <span class="hyt-icon" [class]="isActive ? 'icon-hyt_pause' : 'icon-hyt_play'" aria-hidden="true"></span>
             </button>
             }
             @if (status === -2) {

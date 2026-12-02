@@ -3897,6 +3897,26 @@
         <source>Time step</source>
         <target>Unità di tempo</target>
       </trans-unit>
+      <trans-unit id="HYT_areas_list" datatype="html">
+        <source>Areas list</source>
+        <target>Elenco aree</target>
+      </trans-unit>
+      <trans-unit id="HYT_refresh_data" datatype="html">
+        <source>Refresh data</source>
+        <target>Aggiorna dati</target>
+      </trans-unit>
+      <trans-unit id="HYT_reset_selection" datatype="html">
+        <source>Reset selection</source>
+        <target>Annulla selezione</target>
+      </trans-unit>
+      <trans-unit id="HYT_start_simulation" datatype="html">
+        <source>Start simulation</source>
+        <target>Avvia simulazione</target>
+      </trans-unit>
+      <trans-unit id="HYT_pause_simulation" datatype="html">
+        <source>Pause simulation</source>
+        <target>Metti in pausa simulazione</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
