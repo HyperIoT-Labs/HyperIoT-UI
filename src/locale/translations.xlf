@@ -2911,6 +2911,9 @@
       <trans-unit id="HYT_open_calendar" datatype="html">
         <source>Open calendar</source>
       </trans-unit>
+      <trans-unit id="HYT_timeline_time_step" datatype="html">
+        <source>Time step</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

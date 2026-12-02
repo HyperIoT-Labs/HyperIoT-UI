@@ -24,7 +24,6 @@ import { HytDatePickerComponent } from './hyt-date-picker/hyt-date-picker.compon
 import { PickerPopUpComponent } from './hyt-date-picker/picker-pop-up/picker-pop-up.component';
 import { HytLazyPaginationTableComponent } from './hyt-lazy-pagination-table/hyt-lazy-pagination-table.component';
 import { PageInputDirective } from './hyt-lazy-pagination-table/page-input.directive';
-import { HytButtonToggleComponent } from './hyt-button-toggle/hyt-button-toggle.component';
 import { HytInfiniteScrollingTableComponent } from './hyt-infinite-scrolling-table/hyt-infinite-scrolling-table.component';
 import { HytNotificationBoxComponent } from './hyt-notification-box/notification-box.component';
 import { HytAccordionGroupComponent } from './hyt-accordion/hyt-accordion-group.component';
@@ -90,7 +89,6 @@ import { MapDeviceInfoComponent } from './hyt-map/components/map-device-info/map
         PickerPopUpComponent,
         HytLazyPaginationTableComponent,
         PageInputDirective,
-        HytButtonToggleComponent,
         HytInfiniteScrollingTableComponent,
         HytNotificationBoxComponent,
         HytAccordionGroupComponent,
@@ -162,7 +160,6 @@ import { MapDeviceInfoComponent } from './hyt-map/components/map-device-info/map
         HytHexagonComponent,
         HytDatePickerComponent,
         HytLazyPaginationTableComponent,
-        HytButtonToggleComponent,
         HytInfiniteScrollingTableComponent,
         HytNotificationBoxComponent,
         HytAccordionGroupComponent,
