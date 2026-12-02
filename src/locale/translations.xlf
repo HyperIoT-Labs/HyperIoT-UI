@@ -2914,6 +2914,9 @@
       <trans-unit id="HYT_timeline_time_step" datatype="html">
         <source>Time step</source>
       </trans-unit>
+      <trans-unit id="HYT_areas_list" datatype="html">
+        <source>Areas list</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

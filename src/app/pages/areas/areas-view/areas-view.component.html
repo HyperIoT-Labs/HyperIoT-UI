@@ -17,10 +17,12 @@
             <div class="col-4 left-tools">
 
                 @if (areaId) {
-                <div id="areas-btn" class="button" [routerLink]="['/areas', projectId]">
-                    <span class="hyt-icon hyt-icon icon-hyt_map"></span>
-                    <p>Areas List</p>
-                </div>
+                    <a matButton id="areas-btn" class="toolbar-button" [routerLink]="['/areas', projectId]">
+                        <span class="toolbar-button-content">
+                            <span class="hyt-icon icon-hyt_map" aria-hidden="true"></span>
+                            <span class="button-label" i18n="@@HYT_areas_list">Areas list</span>
+                        </span>
+                    </a>
                 }
             </div>
 
@@ -42,13 +44,12 @@
             <div class="col-4 right-tools">
 
                 @if (areaId) {
-                <div id="dashboard-btn"
-                     class="button"
-                     [routerLink]="['/areas', projectId, areaId, 'dashboards']"
-                >
-                    <span class="hyt-icon hyt-icon icon-hyt_dash"></span>
-                    <p>Dashboard</p>
-                </div>
+                    <a matButton id="dashboard-btn" class="toolbar-button" [routerLink]="['/areas', projectId, areaId, 'dashboards']">
+                        <span class="toolbar-button-content">
+                            <span class="hyt-icon icon-hyt_dash" aria-hidden="true"></span>
+                            <span class="button-label" i18n="@@HYT_dashboard">Dashboard</span>
+                        </span>
+                    </a>
                 }
 
             </div>
