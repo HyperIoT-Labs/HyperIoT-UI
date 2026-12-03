@@ -1,0 +1,88 @@
+// Reset of the browser defaults
+// :where() keeps the specificity at 0, so any class, Angular Material included, wins over them.
+
+// no :where() here: it does not accept pseudo-elements, and * has no specificity anyway
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// mobile: no font inflation in landscape and no colored box when a link or button is tapped
+:where(html) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(body) {
+  margin: 0;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+  margin-bottom: .5rem;
+}
+
+:where(p, ol, ul, dl) {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+:where(ol ol, ul ul, ol ul, ul ol) {
+  margin-bottom: 0;
+}
+
+:where(img, svg) {
+  vertical-align: middle;
+}
+
+:where(table) {
+  border-collapse: collapse;
+}
+
+:where(th) {
+  text-align: inherit;
+}
+
+// legacy forms use native labels with this spacing; the labels of the Material components have their own
+:where(label:not(.mdc-label, .mdc-floating-label)) {
+  display: inline-block;
+  margin-bottom: .5rem;
+}
+
+:where(input, button, select, optgroup, textarea) {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+// legacy native buttons rely on it; not on the Material buttons: it would push their icons down
+:where(input, select, optgroup, textarea, button:not(.mat-mdc-button-base)) {
+  line-height: inherit;
+}
+
+:where(button:not(:disabled), [type="button"]:not(:disabled), [type="reset"]:not(:disabled), [type="submit"]:not(:disabled), [role="button"]) {
+  cursor: pointer;
+}
+
+:where(textarea) {
+  resize: vertical;
+}
+
+:where(fieldset) {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+:where(legend) {
+  width: 100%;
+  padding: 0;
+  margin-bottom: .5rem;
+}
+
+[hidden] {
+  display: none !important;
+}
