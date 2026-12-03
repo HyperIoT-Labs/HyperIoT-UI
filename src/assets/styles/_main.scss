@@ -8,9 +8,6 @@
 @import 'ngx-toastr/toastr';
 // Bootstrap
 @import "../../../node_modules/bootstrap/scss/functions";
-// TEMPORARY FIX: link colors used by reboot, taken from the theme
-$link-color: var(--mat-sys-primary);
-$link-hover-color: var(--hyt-primary-dark);
 @import "../../../node_modules/bootstrap/scss/variables";
 @import "../../../node_modules/bootstrap/scss/mixins";
 // toastr dependency: commented to use the regular style of toastr (not bootstrap)
@@ -35,29 +32,10 @@ $container-max-widths: (
     xxl: 1210px
 );
 
-// Optional
-@import "../../../node_modules/bootstrap/scss/reboot";
-
-// TEMPORARY FIXES for Angular Material components: overrides needed because the global
-// Bootstrap styles (reboot) conflict with the Material ones, or because the Material
+// TEMPORARY FIXES for Angular Material components: overrides needed because the Material
 // defaults differ from the application ones
-mat-checkbox label,
-mat-radio-button label {
-  margin-bottom: 0;
-}
-
 .mat-mdc-button-base {
   white-space: nowrap;
-}
-
-// reboot gives buttons "line-height: inherit", which pushes down the icon of icon buttons
-.mat-mdc-icon-button {
-  line-height: normal;
-}
-
-// reboot underlines links on hover, also the ones styled as buttons (<a matButton>)
-a.mat-mdc-button-base:hover {
-  text-decoration: none;
 }
 
 .mdc-button__label .hyt-icon,
@@ -65,6 +43,7 @@ a.mat-mdc-button-base:hover {
   vertical-align: middle;
 }
 
+// Optional
 // @import "../../../node_modules/bootstrap/scss/type";
 // @import "../../../node_modules/bootstrap/scss/images";
 // @import "../../../node_modules/bootstrap/scss/code";
@@ -75,24 +54,12 @@ a.mat-mdc-button-base:hover {
 @import "../../../node_modules/bootstrap/scss/utilities/spacing";
 
 /* Abstracts */
-@import "./abstracts/functions";
 @import "./abstracts/mixins";
 
 /* Base */
 @import "./base/reset";
+@import "./base/elements";
 @import "./base/typography.scss";
 
-/* Widget */
-@import "./widgets/generalWidget";
-@import "./widgets/lines";
-@import "./widgets/gauges";
-
-/* Layout */
-@import "./layout/navigation";
-@import "./layout/header";
-@import "./layout/sidebar";
-@import "./layout/body";
-
-/* Pages */
-@import "./pages/login";
-
+/* Vendors */
+@import "./vendors/plotly";

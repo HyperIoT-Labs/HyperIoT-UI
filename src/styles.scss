@@ -2,11 +2,6 @@
 @use "./assets/styles/theme/theme";
 @import "./assets/styles/main";
 
-// native radio buttons, checkboxes and sliders follow the theme
-html {
-    accent-color: var(--mat-sys-primary);
-}
-
 #bodyMap {
     .blue {
         fill-rule: evenodd;
