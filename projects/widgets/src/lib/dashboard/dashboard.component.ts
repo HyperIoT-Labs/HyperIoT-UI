@@ -23,7 +23,7 @@ import {
   UserSiteSettingActions,
   UserSiteSettingSelectors
 } from 'core';
-import { debounceTime, delay, PartialObserver, Subject, Subscription, takeUntil, tap } from 'rxjs';
+import { debounceTime, delay, PartialObserver, Subject, Subscription, take, takeUntil, tap } from 'rxjs';
 import { AddWidgetDialogComponent } from './add-widget-dialog/add-widget-dialog.component';
 import { DashboardConfigService } from './dashboard-config.service';
 import { DashboardViewComponent } from './dashboard-view/dashboard-view.component';
@@ -222,6 +222,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
           this.areaPath = areas;
 
           this.store.select(UserSiteSettingSelectors.selectDefaultAreasDashboardDataSource)
+            .pipe(take(1))
             .subscribe((defaultDatasource) => {
               this.loadDashboardByDatasource(defaultDatasource);
             });
@@ -265,6 +266,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
             this.loadDashboardByDatasource(dataSourceByNavigationState);
           } else {
             this.store.select(UserSiteSettingSelectors.selectLastHdDashboardDataSource)
+              .pipe(take(1))
               .subscribe((defaultDatasource) => {
                 this.loadDashboardByDatasource(defaultDatasource);
               });
@@ -280,9 +282,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    if (this.updateRecordingInterval) {
-      clearInterval(this.updateRecordingInterval);
-    }
+    this.stopTopologyPolling();
 
     if (this.ngUnsubscribe) {
       this.ngUnsubscribe.next();
@@ -296,20 +296,29 @@ export class DashboardComponent implements OnInit, OnDestroy {
     switch (defaultDatasource) {
       case REALTIME:
         this.signalIsOn = true;
-
-        this.updateTopologyStatus();
-        this.updateRecordingInterval = setInterval(() => {
-          this.updateTopologyStatus();
-        }, 60000);
-
+        this.startTopologyPolling();
         this.getRealTimeDashboard();
         break;
 
       case OFFLINE:
         this.signalIsOn = false;
+        this.stopTopologyPolling();
         this.getOfflineDashboard();
         break;
     }
+  }
+
+  private startTopologyPolling() {
+    this.stopTopologyPolling();
+    this.updateTopologyStatus();
+    this.updateRecordingInterval = setInterval(() => {
+      this.updateTopologyStatus();
+    }, 60_000);
+  }
+
+  private stopTopologyPolling() {
+    clearInterval(this.updateRecordingInterval);
+    this.updateRecordingInterval = undefined;
   }
 
   applyPreset() {
@@ -332,17 +341,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.pageStatus = PageStatus.Loading;
     this.idProjectSelected = event.value;
     this.recordStateInLoading = true;
-    clearInterval(this.updateRecordingInterval);
-
-    if (this.signalIsOn) {
-      this.updateTopologyStatus();
-      this.updateRecordingInterval = setInterval(() => {
-        this.updateTopologyStatus();
-      }, 60_000);
-    }
 
     if (!this.showAreas) {
       this.store.select(UserSiteSettingSelectors.selectDefaultProjectsDashboardDataSource)
+        .pipe(take(1))
         .subscribe((defaultDatasource) => {
           this.loadDashboardByDatasource(defaultDatasource);
         });
@@ -487,6 +489,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
                 this.idProjectSelected = this.hProjectListOptions[0].id;
               }
               this.store.select(UserSiteSettingSelectors.selectDefaultProjectsDashboardDataSource)
+                .pipe(take(1))
                 .subscribe((defaultDatasource) => {
                   this.loadDashboardByDatasource(defaultDatasource);
                 });
