@@ -2766,12 +2766,6 @@
       <trans-unit id="HYT_thresholds" datatype="html">
         <source>Thresholds</source>
       </trans-unit>
-      <trans-unit id="HYT_colorpicker_description" datatype="html">
-        <source>Choose the color that you want for the threshold line.</source>
-      </trans-unit>
-      <trans-unit id="HYT_line_description" datatype="html">
-        <source>Choose the type and thickness of the threshold line.</source>
-      </trans-unit>
 
       <trans-unit id="HYT_start_time" datatype="html">
         <source>Start Time</source>
