@@ -350,11 +350,11 @@ export class PacketEnrichmentFormComponent extends ProjectFormEntity implements 
   }
 
   categoryDirty(): boolean {
-    return this.assetTagComponent ? this.assetTagComponent.isDirty() : false;
+    return this.assetCategoryComponent ? this.assetCategoryComponent.isDirty() : false;
   }
 
   tagDirty(): boolean {
-    return this.assetCategoryComponent ? this.assetCategoryComponent.isDirty() : false;
+    return this.assetTagComponent ? this.assetTagComponent.isDirty() : false;
   }
 
   fftDirty(): boolean {
@@ -366,11 +366,18 @@ export class PacketEnrichmentFormComponent extends ProjectFormEntity implements 
   }
 
   isValid(): boolean {
-    return super.isValid() && !this.invalidRules()
-      && (
-        this.fourierTransformComponent?.isValid() ||
-        this.computeFieldRuleComponent?.isValid()
-      );
+    if (!super.isValid() || this.invalidRules()) {
+      return false;
+    }
+    // only the types with their own configuration have a sub-form to validate
+    switch (this.selectedEnrichmentType) {
+      case EnrichmentType.FOURIER_TRANSFORM_ENRICHMENT:
+        return !!this.fourierTransformComponent?.isValid();
+      case EnrichmentType.COMPUTE_FIELD_RULE_ACTION:
+        return !!this.computeFieldRuleComponent?.isValid();
+      default:
+        return true;
+    }
   }
 
   isDirty(): boolean {
