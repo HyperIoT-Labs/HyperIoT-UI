@@ -259,8 +259,8 @@ export class DataExportComponent implements OnInit {
 
           if (started) {
             if (hasErrors) {
-              this.exportErrorList.push({ hPacketId, exportId });
-              this.logger.error('Error:', errorMessages);
+              this.exportInProgress = false;
+              this.form.enable();
               this.exportErrorList.push({ hPacketId, exportId });
               this.logger.error('Error:', errorMessages);
             } else {
