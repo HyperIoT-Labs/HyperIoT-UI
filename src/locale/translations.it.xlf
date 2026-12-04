@@ -3700,6 +3700,10 @@
         <source>Thresholds</source>
         <target>Soglie</target>
       </trans-unit>
+      <trans-unit id="HYT_show_thresholds" datatype="html">
+        <source>Show Thresholds</source>
+        <target>Mostra soglie</target>
+      </trans-unit>
 
       <trans-unit id="HYT_start_time" datatype="html">
         <source>Start Time</source>

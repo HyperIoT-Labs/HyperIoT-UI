@@ -101,8 +101,7 @@
                 <h3 id="title-thresholds" i18n="@@HYT_thresholds">Thresholds</h3>
             </div>
             <mat-checkbox color="primary" [(ngModel)]="thresholdActive" [ngModelOptions]="{ standalone: true }"
-                (ngModelChange)="isChecked()">Show/Collapse Thresholds</mat-checkbox>
-            @if (collapseThresold) {
+                i18n="@@HYT_show_thresholds">Show Thresholds</mat-checkbox>
             <div class="config-threshold">
                 <ng-container [formGroup]="thresholdsForm">
                     @for (thresholdControl of thresholdsForm.controls; track thresholdControl; let i = $index) {
@@ -248,7 +247,6 @@
                     }
                 </ng-container>
             </div>
-            }
         </div>
         }
     </div>

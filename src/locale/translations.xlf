@@ -2766,6 +2766,9 @@
       <trans-unit id="HYT_thresholds" datatype="html">
         <source>Thresholds</source>
       </trans-unit>
+      <trans-unit id="HYT_show_thresholds" datatype="html">
+        <source>Show Thresholds</source>
+      </trans-unit>
 
       <trans-unit id="HYT_start_time" datatype="html">
         <source>Start Time</source>
