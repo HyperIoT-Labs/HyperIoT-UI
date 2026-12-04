@@ -109,9 +109,14 @@
               }
             </mat-radio-group>
 
-            @if (i!=0) {
-            <span class="hyt-icon icon-hyt_cancel" (click)="removeCondition(i)"></span>
-            }
+            <div class="remove-condition">
+              @if (i!=0) {
+                <button matIconButton type="button" (click)="removeCondition(i)"
+                  i18n-aria-label="@@HYT_remove_condition" aria-label="Remove condition">
+                  <mat-icon fontSet="hyt-icon" fontIcon="icon-hyt_cancel" />
+                </button>
+              }
+            </div>
 
           </div>
 

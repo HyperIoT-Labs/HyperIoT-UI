@@ -3885,6 +3885,10 @@
         <source>Open calendar</source>
         <target>Apri calendario</target>
       </trans-unit>
+      <trans-unit id="HYT_remove_condition" datatype="html">
+        <source>Remove condition</source>
+        <target>Rimuovi condizione</target>
+      </trans-unit>
       <trans-unit id="HYT_timeline_time_step" datatype="html">
         <source>Time step</source>
         <target>Unità di tempo</target>
