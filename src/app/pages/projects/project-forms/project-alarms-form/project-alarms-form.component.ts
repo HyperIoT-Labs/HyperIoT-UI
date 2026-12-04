@@ -832,9 +832,6 @@ export class ProjectAlarmsFormComponent extends ProjectFormEntity implements OnI
     this.eventsAlarm = [];
     this.addEventMode = false;
 
-    // if there are pending changes, propose to save
-    if (this.form.touched === true) this.openConfirmEventDialog();
-
     // cancel pending params
     this.eventListMap = new Map<number, any>();
     this.selectedId = 0;
