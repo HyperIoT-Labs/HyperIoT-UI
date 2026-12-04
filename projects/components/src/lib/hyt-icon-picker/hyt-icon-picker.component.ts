@@ -28,8 +28,8 @@ export class HytIconPickerComponent implements ControlValueAccessor {
     private dialogService: DialogService,
   ) { }
 
-  writeValue(value: string): void {
-    this.value = value;
+  writeValue(value: string | null | undefined): void {
+    this.value = value ?? '';
   }
 
   registerOnChange(fn: any): void {
@@ -44,6 +44,9 @@ export class HytIconPickerComponent implements ControlValueAccessor {
     const layout: DialogLayout = { width: '900px', height: '700px', backgroundClosable: true };
     const dialogRef = this.dialogService.open(HytIconPickerListComponent, { data: this.value, ...layout  });
     dialogRef.dialogRef.afterClosed().subscribe(res => {
+      if (res === undefined) {
+        return;
+      }
       this.value = res;
       this.onChange(this.value);
     });

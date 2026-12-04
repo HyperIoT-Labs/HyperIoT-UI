@@ -27,16 +27,16 @@ export class TimeChartSettingsComponent implements OnInit, OnDestroy, OnChanges 
     @Input() hDeviceId;
     @Input() checkbox: boolean = false;
     selectedFields = [];
-    selectedPackets = [];
+
+    private selectedPacketId: number | null = null;
+    private selectedFieldIds: number[] = [];
+    private projectRules: Rule[] | null = null;
 
     thresholds: { [key: string]: Rule[] } = {};
     filteredThresholds: any = {};
     thresholdsIds: number[] = [];
     thresholdActive: boolean = false;
     thresholdsForm: UntypedFormArray = this.fb.array([]);
-    collapseThresold: boolean = false;
-
-    collapsedThresholdValues: any = {};
 
     trendActive: boolean = false;
     trendForm: UntypedFormArray = this.fb.array([]);
@@ -102,26 +102,17 @@ export class TimeChartSettingsComponent implements OnInit, OnDestroy, OnChanges 
 
         else this.addTrendToForm(null);
 
-        if (this.widget.config.threshold) {
-            this.thresholdActive = this.widget.config.threshold.thresholdActive;
-            if (this.thresholdActive) {
-                if (this.widget.config.threshold.thresholds.length > 0) {
-                    this.widget.config.threshold.thresholds.forEach(threshold => {
-                        this.addThresholdToForm(threshold);
-                    });
-                }
-                this.isChecked();
-            } else {
-                this.pageStatus = PageStatus.Ready;
-            }
-        }
-        if (this.thresholdActive && this.widget.config.threshold.thresholds.length === 0 && !this.emptyControlFound()) {
-            this.addThresholdToForm({
-                id: null,
-                line: this.defaultLine
-            })
-        }
-        if (!this.thresholdActive) {
+        // packet-select does not emit the saved selection
+        this.selectedPacketId = this.widget.config.packetId ?? null;
+        this.selectedFieldIds = Object.keys(this.widget.config.packetFields ?? {}).map(id => parseInt(id, 10));
+
+        if (this.checkbox) {
+            this.thresholdActive = this.widget.config.threshold?.thresholdActive ?? false;
+            (this.widget.config.threshold?.thresholds ?? []).forEach(threshold => {
+                this.addThresholdToForm(threshold);
+            });
+            this.loadThresholds();
+        } else {
             this.pageStatus = PageStatus.Ready;
         }
         this.subscription = this.modalApply.subscribe((event) => {
@@ -203,10 +194,20 @@ export class TimeChartSettingsComponent implements OnInit, OnDestroy, OnChanges 
 
         // check content of the 2 selects
         if (!this.trendSelectedFields.some(itemId => this.selectedFields.some(field => field.id === itemId))) this.trendSelectedFields = [];
+
+        this.selectedFieldIds = fields.map(field => parseInt(field.id, 10));
+        this.refreshThresholds();
     }
 
     onSelectedPacketChange(packet) {
-        this.selectedPackets = [packet.id];
+        this.selectedPacketId = packet.id;
+        this.refreshThresholds();
+    }
+
+    private refreshThresholds() {
+        if (this.checkbox) {
+            this.loadThresholds();
+        }
     }
 
     onPacketFieldTrendChange(event) {
@@ -244,6 +245,8 @@ export class TimeChartSettingsComponent implements OnInit, OnDestroy, OnChanges 
     }
 
     assignThresholdsFormValuesToConfig() {
+        if (!this.checkbox) return;
+
         const thresholds: Threshold[] = this.thresholdsForm.controls.map(control => {
             return {
                 id: control.get('id').value,
@@ -256,85 +259,93 @@ export class TimeChartSettingsComponent implements OnInit, OnDestroy, OnChanges 
             };
         });
 
-        if (this.thresholdActive) {
-            this.widget.config.threshold = {
-                thresholdActive: this.thresholdActive,
-                thresholds: thresholds
-            };
-        }
-
-        //if collapsed, i have to assign previos values
-        else this.widget.config.threshold = this.collapsedThresholdValues;
-
+        this.widget.config.threshold = {
+            thresholdActive: this.thresholdActive,
+            thresholds: thresholds
+        };
     }
 
-    isChecked() {
-        // if collapsed save previous values
-        if (!this.thresholdActive) this.collapsedThresholdValues = this.widget.config.threshold;
-
-        // collapse or not
-        this.collapseThresold = this.thresholdActive;
-
-        if ((this.selectedFields.length === 0 && !this.widget.config.packetId) || !this.thresholdActive) {
-            return this.pageStatus = PageStatus.Ready;
-        };
+    private loadThresholds() {
+        if (this.selectedPacketId === null) {
+            this.pageStatus = PageStatus.Ready;
+            return;
+        }
 
         // First show && nothing
-        if (this.thresholdActive && Object.keys(this.thresholdsForm.controls).length == 0) {
+        if (this.thresholdsForm.length === 0) {
             this.addThresholdToForm({
                 id: null,
                 line: this.defaultLine
             })
         }
 
+        if (this.projectRules) {
+            this.updateThresholds();
+            return;
+        }
+
         this.ruleService.findAllRuleByProjectId(this.widget.projectId).subscribe({
             next: (rules) => {
                 this.pageStatus = PageStatus.Ready;
-                this.thresholds = rules
-                    .filter((rule) => {
-                        let ruleDefinition = rule.ruleDefinition;
-                        if (rule.type !== Rule.TypeEnum.ALARMEVENT) return false;
-
-                        ruleDefinition = ruleDefinition.replace(/"/g, '').trim();
-                        const ruleArray: string[] = ruleDefinition.match(/[^AND|OR]+(AND|OR)?/g).map(x => x.trim());
-                        const packets: number[] = this.widget.config.packetId
-                            ? this.widget.config.packetId
-                            : this.selectedPackets;
-                        const fields: number[] = this.widget.config.packetFields && Object.keys(this.widget.config.packetFields).length > 0
-                            ? [...new Set(Object.keys(this.widget.config.packetFields))].map(field => parseInt(field))
-                            : [...new Set(this.selectedFields.map(field => parseInt(field.id)))];
-
-                        for (let k = 0; k < ruleArray.length; k++) {
-                            const tempSplitted: string[] = ruleArray[k].split(' ').filter(i => i);
-                            const packetFieldPart = tempSplitted.shift();
-                            const splitted: string[] = packetFieldPart.split('.');
-
-                            if (this.getOperator(ruleArray[k]) === "=" || this.getOperator(ruleArray[k]) === "!=") return false;
-
-                            if (splitted.length === 1) return false;
-                            else {
-                                if (!(packets && (typeof packets === 'number' ? packets === parseInt(splitted[0]) : packets.includes(parseInt(splitted[0]))) && fields.includes(parseInt(splitted[1])))) {
-                                    return false;
-                                }
-                            }
-                        }
-                        return true;
-                    })
-                    .reduce((groupedRules, rule) => {
-                        const alarmName = rule.actions[0].alarmName;
-                        if (!groupedRules[alarmName]) {
-                            groupedRules[alarmName] = [];
-                        }
-                        groupedRules[alarmName].push(rule);
-                        return groupedRules;
-                    }, {});
-                this.filterThresholds();
+                this.projectRules = rules;
+                this.updateThresholds();
             },
             error: (err) => {
                 console.error('Error retrieving thresholds', err);
                 this.pageStatus = PageStatus.Error;
             }
         })
+    }
+
+    private updateThresholds() {
+        this.thresholds = this.projectRules
+            .filter((rule) => {
+                let ruleDefinition = rule.ruleDefinition;
+                if (rule.type !== Rule.TypeEnum.ALARMEVENT) return false;
+
+                ruleDefinition = ruleDefinition.replace(/"/g, '').trim();
+                const ruleArray: string[] = ruleDefinition.match(/[^AND|OR]+(AND|OR)?/g).map(x => x.trim());
+
+                for (let k = 0; k < ruleArray.length; k++) {
+                    const tempSplitted: string[] = ruleArray[k].split(' ').filter(i => i);
+                    const packetFieldPart = tempSplitted.shift();
+                    const splitted: string[] = packetFieldPart.split('.');
+
+                    if (this.getOperator(ruleArray[k]) === "=" || this.getOperator(ruleArray[k]) === "!=") return false;
+
+                    if (splitted.length === 1) return false;
+                    else {
+                        if (parseInt(splitted[0]) !== this.selectedPacketId || !this.selectedFieldIds.includes(parseInt(splitted[1]))) {
+                            return false;
+                        }
+                    }
+                }
+                return true;
+            })
+            .reduce((groupedRules, rule) => {
+                // alarmName is missing in the generated RuleAction type
+                const alarmName = (rule.actions[0] as { alarmName?: string }).alarmName;
+                if (!groupedRules[alarmName]) {
+                    groupedRules[alarmName] = [];
+                }
+                groupedRules[alarmName].push(rule);
+                return groupedRules;
+            }, {});
+
+        for (let i = this.thresholdsForm.length - 1; i >= 0; i--) {
+            const id = this.thresholdsForm.at(i).get('id')?.value;
+            if (id !== null && !this.findThresholdRule(id)) {
+                this.thresholdsForm.removeAt(i);
+            }
+        }
+
+        this.filterThresholds();
+        if (!this.emptyControlFound() && (this.thresholdsForm.length === 0 || Object.keys(this.filteredThresholds).length > 0)) {
+            this.addThresholdToForm({
+                id: null,
+                line: this.defaultLine
+            });
+        }
     }
 
     isTrendChecked() {

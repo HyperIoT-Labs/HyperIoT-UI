@@ -2766,11 +2766,8 @@
       <trans-unit id="HYT_thresholds" datatype="html">
         <source>Thresholds</source>
       </trans-unit>
-      <trans-unit id="HYT_colorpicker_description" datatype="html">
-        <source>Choose the color that you want for the threshold line.</source>
-      </trans-unit>
-      <trans-unit id="HYT_line_description" datatype="html">
-        <source>Choose the type and thickness of the threshold line.</source>
+      <trans-unit id="HYT_show_thresholds" datatype="html">
+        <source>Show Thresholds</source>
       </trans-unit>
 
       <trans-unit id="HYT_start_time" datatype="html">
@@ -2910,6 +2907,9 @@
       </trans-unit>
       <trans-unit id="HYT_open_calendar" datatype="html">
         <source>Open calendar</source>
+      </trans-unit>
+      <trans-unit id="HYT_remove_condition" datatype="html">
+        <source>Remove condition</source>
       </trans-unit>
       <trans-unit id="HYT_timeline_time_step" datatype="html">
         <source>Time step</source>

@@ -91,7 +91,7 @@ export class ProjectDetailComponent implements OnInit, OnDestroy {
   defaultData = [
     {
       data: {
-          type: 'source'
+          type: 'sources'
       },
       name: 'Sources',
       icon: 'icon-hyt_StreamCloud_Lamp',
@@ -516,6 +516,14 @@ export class ProjectDetailComponent implements OnInit, OnDestroy {
 
   onNodeClick(node) {
     this.logger.debug('onNodeClick', node);
+    // Sources only groups the devices and has no page: expand or collapse it instead of navigating
+    if (node.data?.type === 'sources') {
+      this.treeView.treeControl.toggle(node);
+      if (this.currentNode) {
+        this.treeView.setActiveNode(this.currentNode);
+      }
+      return;
+    }
     if (node.data && node.data.type) {
       this.router.navigate(
         [{ outlets: { projectDetails: node.data.id ? [node.data.type, node.data.id] : node.data.type } }],

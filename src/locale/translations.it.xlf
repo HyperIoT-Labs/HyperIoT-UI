@@ -3700,13 +3700,9 @@
         <source>Thresholds</source>
         <target>Soglie</target>
       </trans-unit>
-      <trans-unit id="HYT_colorpicker_description" datatype="html">
-        <source>Choose the color that you want for the threshold line.</source>
-        <target>Scegli il colore che vuoi per la linea di soglia.</target>
-      </trans-unit>
-      <trans-unit id="HYT_line_description" datatype="html">
-        <source>Choose the type and thickness of the threshold line.</source>
-        <target>Scegli il tipo e lo spessore della linea di soglia.</target>
+      <trans-unit id="HYT_show_thresholds" datatype="html">
+        <source>Show Thresholds</source>
+        <target>Mostra soglie</target>
       </trans-unit>
 
       <trans-unit id="HYT_start_time" datatype="html">
@@ -3892,6 +3888,10 @@
       <trans-unit id="HYT_open_calendar" datatype="html">
         <source>Open calendar</source>
         <target>Apri calendario</target>
+      </trans-unit>
+      <trans-unit id="HYT_remove_condition" datatype="html">
+        <source>Remove condition</source>
+        <target>Rimuovi condizione</target>
       </trans-unit>
       <trans-unit id="HYT_timeline_time_step" datatype="html">
         <source>Time step</source>

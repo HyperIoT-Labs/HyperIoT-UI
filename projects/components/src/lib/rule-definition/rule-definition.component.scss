@@ -30,6 +30,11 @@
         gap: 12px;
         align-items: center;
     }
+
+    .remove-condition {
+        flex-shrink: 0;
+        width: var(--mat-icon-button-state-layer-size, 40px);
+    }
     
     mat-radio-group {
         display: flex;

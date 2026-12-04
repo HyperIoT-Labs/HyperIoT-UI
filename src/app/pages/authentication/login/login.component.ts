@@ -155,16 +155,6 @@ export class LoginComponent implements OnInit {
   }
 
   /**
-   * keyDownFunction() is used to trigger login() whaen 'ENTER' key is pressed
-   * @param event the key pressed
-   */
-  keyDownFunction(event) {
-    if (event.keyCode === 13) {
-      this.login();
-    }
-  }
-
-  /**
    * encrypting() is used to encript a string with CryptoJS
    * @param message the string to encrypt
    * @param key the key used to encrypt

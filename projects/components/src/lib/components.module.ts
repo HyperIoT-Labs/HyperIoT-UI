@@ -64,6 +64,7 @@ import { HytNoData } from './hyt-no-data/hyt-no-data.component';
 import { CustomSelectPositionDirective } from './directives/positionSelect.directive';
 import { MapDeviceEditComponent } from './hyt-map/components/map-device-edit/map-device-edit.component';
 import { MapDeviceInfoComponent } from './hyt-map/components/map-device-info/map-device-info.component';
+import { FieldValuePipe } from './pipes/field-value.pipe';
 
 @NgModule({
     declarations: [
@@ -137,6 +138,7 @@ import { MapDeviceInfoComponent } from './hyt-map/components/map-device-info/map
         RouterModule,
         PlotlyModule,
         LeafletModule,
+        FieldValuePipe,
     ],
     exports: [
         CronEditorComponent,
