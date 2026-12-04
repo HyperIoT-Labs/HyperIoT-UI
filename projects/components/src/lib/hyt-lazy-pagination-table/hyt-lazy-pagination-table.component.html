@@ -24,7 +24,7 @@
                       </div>
                       }
                       @if (item.type !== 'FILE') {
-                      {{ data[item.value] || "-" }}
+                      {{ data[item.value] | hytFieldValue }}
                       }
                     </td>
                     }

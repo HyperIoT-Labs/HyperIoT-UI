@@ -26,6 +26,7 @@ export * from './lib/hyt-tri-checkbox/hyt-tri-checkbox.component';
 export * from './lib/hyt-infinite-scrolling-table/hyt-infinite-scrolling-table.component';
 export * from './lib/hyt-notification-box/notification-box.component'
 export * from './lib/hyt-bim/bim.component';
+export * from './lib/pipes/field-value.pipe';
 
 export * from './lib/hyt-map/map.component';
 export * from './lib/hyt-map/components/leaflet-map/leaflet-map.component';
