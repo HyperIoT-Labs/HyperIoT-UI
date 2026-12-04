@@ -213,6 +213,10 @@ export class MultiStatusWidgetComponent extends BaseWidgetComponent implements O
       case 'TEXT':
         output = this.widget.config.fieldValuesMapList[fieldId].valuesMap.find(ele => ele.value === element)?.output;
         break;
+      case 'BOOLEAN':
+        output = this.widget.config.fieldValuesMapList[fieldId].valuesMap
+          .find(ele => String(ele.value).trim().toLowerCase() === String(element).toLowerCase())?.output;
+        break;
     }
 
     if (output) this.chartData[fieldName].output = output;
