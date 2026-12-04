@@ -219,12 +219,6 @@ export class DeviceFormComponent extends ProjectFormEntity implements AfterViewI
     );
   }
 
-  keyDownFunction(event): void {
-    if (event.keyCode === 13) {
-      this.updatePassword();
-    }
-  }
-
   /**
    * This method performs the form control on input elements for the "change password" form and returns the status of the elements
    */

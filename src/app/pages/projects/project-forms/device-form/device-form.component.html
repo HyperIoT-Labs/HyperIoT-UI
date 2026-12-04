@@ -124,7 +124,7 @@
                 }
                 <!-- CHANGE PASSWORD FORM-->
                 @if (entity.id && devicePasswordChangeEnabled) {
-                <form #cpf="ngForm" id="form-password" [formGroup]="changePasswordForm" (ngSubmit)="updatePassword()" (keydown)="keyDownFunction($event)">
+                <form #cpf="ngForm" id="form-password" [formGroup]="changePasswordForm" (ngSubmit)="updatePassword()">
                     <!--form id="form-password"-->
 
                         <div class="row row-field-password">
@@ -185,7 +185,7 @@
                                 >
                                     <ng-container i18n="@@HYT_change_password">Update password</ng-container>
                                 </button>
-                                <button matButton id ="cancel-change-password-btn" (click)="cancelPasswordChange($event)">
+                                <button matButton type="button" id ="cancel-change-password-btn" (click)="cancelPasswordChange($event)">
                                     <ng-container i18n="@@HYT_change_password">Cancel</ng-container>
                                 </button>
                             </div> <!-- Container Change Password Button -->
