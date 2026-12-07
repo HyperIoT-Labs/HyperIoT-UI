@@ -5,6 +5,7 @@ import { PageStatus } from '../../../models/pageStatus';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { HytTreeViewProjectComponent, MapTypeKey, MapItemAction } from 'components';
+import { DASHBOARD_MODES } from 'widgets';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 
@@ -416,7 +417,7 @@ export class ContainerAreaMapComponent implements OnInit, OnChanges, OnDestroy {
 
       const deviceId = item.id;
       if (dataSource) {
-        this.router.navigate(['hdevice', this.projectId, deviceId, action], { state: { dataSource } });
+        this.router.navigate(['hdevice', this.projectId, deviceId, action, DASHBOARD_MODES[dataSource]]);
       } else {
         this.router.navigate(['hdevice', this.projectId, deviceId, action]);
       }
@@ -425,7 +426,7 @@ export class ContainerAreaMapComponent implements OnInit, OnChanges, OnDestroy {
 
       const deviceId = item.device.id;
       if (dataSource) {
-        this.router.navigate(['hdevice', this.projectId, deviceId, action], { state: { dataSource } });
+        this.router.navigate(['hdevice', this.projectId, deviceId, action, DASHBOARD_MODES[dataSource]]);
       } else {
         this.router.navigate(['hdevice', this.projectId, deviceId, action]);
       }

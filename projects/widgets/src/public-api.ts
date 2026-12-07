@@ -31,6 +31,8 @@ export { AlarmsWidgetComponent } from './lib/widget/alarms-widget/alarms-widget.
 export { ServiceType } from './lib/service/model/service-type';
 export * from './lib/dashboard/dashboard.module'
 export * from './lib/dashboard/dashboard.component'
+export * from './lib/dashboard/dashboard-mode.guard';
+export * from './lib/dashboard/model/dashboard-mode';
 export * from './lib/dashboard/dashboard-config.service'
 export * from './lib/dashboard/dashboard-config.service'
 export * from './lib/dashboard/add-widget-dialog/add-widget-dialog.component'
