@@ -6,9 +6,10 @@ import {
   OnDestroy,
   OnInit,
   ViewChild,
-  ViewEncapsulation
+  ViewEncapsulation,
+  inject
 } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ConfirmDialogService, DialogService } from 'components';
 import {
   AlgorithmOfflineDataService,
@@ -20,10 +21,9 @@ import {
   Logger,
   LoggerService,
   OfflineDataService,
-  UserSiteSettingActions,
-  UserSiteSettingSelectors
+  UserSiteSettingService
 } from 'core';
-import { debounceTime, delay, PartialObserver, Subject, Subscription, take, takeUntil, tap } from 'rxjs';
+import { debounceTime, delay, PartialObserver, Subject, Subscription, takeUntil, tap } from 'rxjs';
 import { AddWidgetDialogComponent } from './add-widget-dialog/add-widget-dialog.component';
 import { DashboardConfigService } from './dashboard-config.service';
 import { DashboardViewComponent } from './dashboard-view/dashboard-view.component';
@@ -31,8 +31,8 @@ import { DashboardPreset, DashboardPresetModel } from './model/dashboard.model';
 import { DashboardEventService } from './services/dashboard-event.service';
 import { DashboardEvent } from './services/dashboard-event.model';
 import ExtractDataFromUrl = DashboardEvent.ExtractDataFromUrl;
-import { Store } from '@ngrx/store';
 import { DefaultTimelineRange } from './model/dashboardTimelineDefaultRange';
+import { DASHBOARD_MODES, getDashboardTypeByMode } from './model/dashboard-mode';
 
 enum PageStatus {
   Loading = 0,
@@ -175,7 +175,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   private logger: Logger;
 
-  private dataSourceByNavigationState: Dashboard.DashboardTypeEnum | undefined = this.router.currentNavigation().extras.state?.dataSource;
+  private readonly userSiteSettingService = inject(UserSiteSettingService);
+
+  /** Project/area/device of the loaded dashboard */
+  private loadedDashboardKey: string | undefined;
 
   constructor(
     private dashboardConfigService: DashboardConfigService,
@@ -190,7 +193,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef,
     private loggerService: LoggerService,
     private dashboardEvent: DashboardEventService,
-    private store: Store
   ) {
     this.offlineWidgetStatus = PageStatus.Standard;
     this.logger = new Logger(this.loggerService);
@@ -201,33 +203,46 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.showAreas = this.activatedRoute.snapshot.routeConfig.path.startsWith('areas/');
     this.showHDevice = this.activatedRoute.snapshot.routeConfig.path.startsWith('hdevice/');
 
-    this.idProjectSelected = +this.activatedRoute.snapshot.params.projectId;
-
-    // For project dashboard, try to restore last selected project id from localStorage if idProjectSelected is null
-    if (!this.idProjectSelected && !this.showAreas && !this.showHDevice) {
-      this.idProjectSelected = +localStorage.getItem('last-dashboard-project') || null;
-    }
-
     this.offlineDataService.countEventSubject.subscribe(res => {
       this.offlineWidgetStatus = res;
     });
 
-    if (this.showAreas) {
-      // load area realtime Dashboard
-      if (!this.areaId) {
-        this.areaId = +this.activatedRoute.snapshot.params.areaId;
-      }
-      if (this.areaId) {
-        this.areaService.getAreaPath(this.areaId).subscribe((areas: Area[]) => {
-          this.areaPath = areas;
+    // reused by the router when only the params change
+    this.activatedRoute.paramMap
+      .pipe(takeUntil(this.ngUnsubscribe))
+      .subscribe(params => this.onRouteParamsChange(params));
 
-          this.store.select(UserSiteSettingSelectors.selectDefaultAreasDashboardDataSource)
-            .pipe(take(1))
-            .subscribe((defaultDatasource) => {
-              this.loadDashboardByDatasource(defaultDatasource);
-            });
-        });
-      }
+    this.applyPreset();
+  }
+
+  private onRouteParamsChange(params: ParamMap) {
+    const datasource = getDashboardTypeByMode(params.get('mode'));
+    this.idProjectSelected = +params.get('projectId') || null;
+    if (this.showAreas) {
+      this.areaId = +params.get('areaId');
+    } else if (this.showHDevice) {
+      this.hDeviceId = +params.get('hDeviceId');
+    }
+
+    if (params.has('mode') && !datasource) {
+      // unknown mode: the guard picks the default
+      this.navigateToDashboard(undefined, true);
+      return;
+    }
+
+    const dashboardKey = `${this.idProjectSelected}/${this.areaId}/${this.hDeviceId}`;
+    if (dashboardKey === this.loadedDashboardKey) {
+      // only the mode changed
+      this.loadDashboardByUrl(datasource);
+      return;
+    }
+    this.loadedDashboardKey = dashboardKey;
+
+    if (this.showAreas) {
+      this.areaService.getAreaPath(this.areaId).subscribe((areas: Area[]) => {
+        this.areaPath = areas;
+        this.loadDashboardByUrl(datasource);
+      });
     } else if (this.showHDevice) {
       // extract data from previous url
       const prevUrlParameterData: ExtractDataFromUrl = this.dashboardEvent.extractDataFromUrl();
@@ -235,50 +250,31 @@ export class DashboardComponent implements OnInit, OnDestroy {
       if (prevUrlParameterData && prevUrlParameterData.type === 'area') {
         this.deviceAreaId = +prevUrlParameterData.id;
       }
-      // load area realtime Dashboard
-      if (!this.hDeviceId) {
-        this.hDeviceId = +this.activatedRoute.snapshot.params.hDeviceId;
-      }
-      if (this.hDeviceId) {
-        this.hDeviceService.findHDevice(this.hDeviceId).subscribe((hDevice: HDevice) => {
-          if (hDevice) {
-            this.currentDevice = hDevice;
-            // TODO: terminate tooltip
-            /*            this.currentDeviceTooltip = `
-                        Brand: ${hDevice.brand}
-                        Model: ${hDevice.model}
-                        Firmware ver.: ${hDevice.firmwareVersion}
-                        SW ver.: ${hDevice.softwareVersion}
-                        Device id: ${hDevice.id}
-                      `;*/
-          }
-
-          const dataSourceByNavigationState = this.dataSourceByNavigationState;
-          if (dataSourceByNavigationState) {
-            this.store.dispatch(
-              UserSiteSettingActions.updatePartialSettings({
-                userSiteSetting: {
-                  lastHdDashboardDataSource: dataSourceByNavigationState,
-                }
-              })
-            );
-
-            this.loadDashboardByDatasource(dataSourceByNavigationState);
-          } else {
-            this.store.select(UserSiteSettingSelectors.selectLastHdDashboardDataSource)
-              .pipe(take(1))
-              .subscribe((defaultDatasource) => {
-                this.loadDashboardByDatasource(defaultDatasource);
-              });
-          }
-        });
-      }
+      this.hDeviceService.findHDevice(this.hDeviceId).subscribe((hDevice: HDevice) => {
+        if (hDevice) {
+          this.currentDevice = hDevice;
+          // TODO: terminate tooltip
+          /*            this.currentDeviceTooltip = `
+                      Brand: ${hDevice.brand}
+                      Model: ${hDevice.model}
+                      Firmware ver.: ${hDevice.firmwareVersion}
+                      SW ver.: ${hDevice.softwareVersion}
+                      Device id: ${hDevice.id}
+                    `;*/
+        }
+        this.loadDashboardByUrl(datasource);
+      });
     } else {
       // projects dashboards
-      this.getProjectList();
+      this.packetsInDashboard = [];
+      this.recordStateInLoading = true;
+      if (datasource && this.hProjectList.some(hProject => hProject.id === this.idProjectSelected)) {
+        // project list already loaded
+        this.loadDashboardByUrl(datasource);
+      } else {
+        this.getProjectList(datasource);
+      }
     }
-
-    this.applyPreset();
   }
 
   ngOnDestroy() {
@@ -306,6 +302,31 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.getOfflineDashboard();
         break;
     }
+  }
+
+  private loadDashboardByUrl(datasource: Dashboard.DashboardTypeEnum) {
+    if (this.showHDevice) {
+      this.userSiteSettingService.update({ lastHdDashboardDataSource: datasource });
+    } else if (!this.showAreas) {
+      this.userSiteSettingService.update({ lastDashboardProjectId: this.idProjectSelected });
+    }
+
+    this.loadDashboardByDatasource(datasource);
+  }
+
+  private navigateToDashboard(datasource: Dashboard.DashboardTypeEnum | undefined, replaceUrl = false) {
+    let commands: (string | number)[];
+    if (this.showAreas) {
+      commands = ['/areas', this.idProjectSelected, this.areaId, 'dashboards'];
+    } else if (this.showHDevice) {
+      commands = ['/hdevice', this.idProjectSelected, this.hDeviceId, 'dashboards'];
+    } else {
+      commands = ['/dashboards', this.idProjectSelected];
+    }
+    if (datasource) {
+      commands.push(DASHBOARD_MODES[datasource]);
+    }
+    this.router.navigate(commands, { replaceUrl });
   }
 
   private startTopologyPolling() {
@@ -337,18 +358,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
    * @param event
    */
   onSelectChange(event) {
-    this.packetsInDashboard = [];
-    this.pageStatus = PageStatus.Loading;
-    this.idProjectSelected = event.value;
-    this.recordStateInLoading = true;
-
-    if (!this.showAreas) {
-      this.store.select(UserSiteSettingSelectors.selectDefaultProjectsDashboardDataSource)
-        .pipe(take(1))
-        .subscribe((defaultDatasource) => {
-          this.loadDashboardByDatasource(defaultDatasource);
-        });
-    }
+    const defaultDatasource = this.userSiteSettingService.defaultProjectsDashboardDataSource();
+    this.router.navigate(['/dashboards', event.value, DASHBOARD_MODES[defaultDatasource]]);
   }
 
   /**
@@ -356,19 +367,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
    * @param event
    */
   changeSignalState(event) {
-    const toggleDataSource = this.signalIsOn ? OFFLINE : REALTIME;
-
-    if (this.showHDevice) {
-      this.store.dispatch(
-        UserSiteSettingActions.updatePartialSettings({
-          userSiteSetting: {
-            lastHdDashboardDataSource: toggleDataSource,
-          }
-        })
-      );
-    }
-
-    this.loadDashboardByDatasource(toggleDataSource);
+    this.navigateToDashboard(this.signalIsOn ? OFFLINE : REALTIME);
   }
 
   changeStreamState(event) {
@@ -464,7 +463,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.router.navigateByUrl(`/projects/${this.idProjectSelected}`);
   }
 
-  private getProjectList() {
+  private getProjectList(datasource: Dashboard.DashboardTypeEnum | undefined) {
     this.subProjectList = this.dashboardConfigService.getProjectsList()
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe(
@@ -484,15 +483,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
             });
 
             if (this.hProjectListOptions.length > 0) {
-              if (!this.idProjectSelected || !this.hProjectList.some(hProject => hProject.id === this.idProjectSelected)) {
-                // Fallback to first available project id if idProjectSelected is null or no project matches that id
-                this.idProjectSelected = this.hProjectListOptions[0].id;
+              const isProjectInList = this.hProjectList.some(hProject => hProject.id === this.idProjectSelected);
+              if (datasource && isProjectInList) {
+                this.loadDashboardByUrl(datasource);
+              } else {
+                if (!isProjectInList) {
+                  // Fallback to first available project id if idProjectSelected is null or no project matches that id
+                  this.idProjectSelected = this.hProjectListOptions[0].id;
+                }
+                // fix the URL: the params change loads the dashboard
+                this.navigateToDashboard(datasource, true);
               }
-              this.store.select(UserSiteSettingSelectors.selectDefaultProjectsDashboardDataSource)
-                .pipe(take(1))
-                .subscribe((defaultDatasource) => {
-                  this.loadDashboardByDatasource(defaultDatasource);
-                });
             } else {
               this.pageStatus = PageStatus.New;
             }
@@ -572,10 +573,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.ngUnsubscribe))
         .subscribe(responseHandler, errorHandler);
     } else {
-      // Update last visited project id in localStorage
-      localStorage.setItem('last-dashboard-project', String(this.idProjectSelected));
-      // Sync project ID in URL
-      this.router.navigate(['dashboards', this.idProjectSelected], { replaceUrl: true });
       // load project realtime Dashboard
       this.dashboardConfigService.getRealtimeDashboardFromProject(this.idProjectSelected)
         .pipe(takeUntil(this.ngUnsubscribe))

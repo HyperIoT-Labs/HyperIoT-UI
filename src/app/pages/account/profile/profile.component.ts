@@ -1,14 +1,13 @@
-import { Component, OnInit, ViewEncapsulation, ChangeDetectorRef, Injector, effect } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ChangeDetectorRef, Injector, effect, inject } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder } from '@angular/forms';
-import { HUserService, HUser, HDevicesService, Area_Service, HProjectService, Dashboard, UserSiteSettingSelectors, UserSiteSettingActions } from 'core';
+import { HUserService, HUser, HDevicesService, Area_Service, HProjectService, Dashboard, UserSiteSettingService } from 'core';
 import { BrandingService } from '../../../services/branding/branding.service';
 import { ThemeService } from '../../../services/theme/theme.service';
 import { AuthenticationHttpErrorHandlerService } from '../../../services/errorHandler/authentication-http-error-handler.service';
 import { HYTError } from 'src/app/services/errorHandler/models/models';
 import { Router } from '@angular/router';
 import { HyperiotLogoMobilePath, HyperiotLogoPath } from 'src/app/constants';
-import { forkJoin, map, take, } from 'rxjs';
-import { Store } from '@ngrx/store';
+import { forkJoin, map } from 'rxjs';
 
 @Component({
     selector: 'hyt-profile',
@@ -40,6 +39,8 @@ export class ProfileComponent implements OnInit {
   brandingForm: UntypedFormGroup;
 
   defaultDashboardSettings: UntypedFormGroup;
+
+  private readonly userSiteSettingService = inject(UserSiteSettingService);
 
   generalError = 0;
 
@@ -155,7 +156,6 @@ export class ProfileComponent implements OnInit {
     private brandingService: BrandingService,
     private themeService: ThemeService,
     private injector: Injector,
-    private store: Store
   ) {
   }
 
@@ -171,42 +171,21 @@ export class ProfileComponent implements OnInit {
       primaryColor: [''],
     });
 
-    this.store.select(UserSiteSettingSelectors.selectUserSiteSetting)
-      .pipe(
-        take(1)
-      )
-      .subscribe(({
-        defaultProjectsDashboardDataSource,
-        defaultAreasDashboardDataSource,
-      }) => {
-        this.defaultDashboardSettings = this.fb.group({
-          defaultProjectsDashboardDataSource,
-          defaultAreasDashboardDataSource
-        });
-      });
+    this.defaultDashboardSettings = this.fb.group({
+      defaultProjectsDashboardDataSource: this.userSiteSettingService.defaultProjectsDashboardDataSource(),
+      defaultAreasDashboardDataSource: this.userSiteSettingService.defaultAreasDashboardDataSource(),
+    });
 
     this.defaultDashboardSettings.controls.defaultProjectsDashboardDataSource
       .valueChanges
       .subscribe((defaultProjectsDashboardDataSource) => {
-        this.store.dispatch(
-          UserSiteSettingActions.updatePartialSettings({
-            userSiteSetting: {
-              defaultProjectsDashboardDataSource,
-            }
-          })
-        );
+        this.userSiteSettingService.update({ defaultProjectsDashboardDataSource });
       });
 
     this.defaultDashboardSettings.controls.defaultAreasDashboardDataSource
       .valueChanges
       .subscribe((defaultAreasDashboardDataSource) => {
-        this.store.dispatch(
-          UserSiteSettingActions.updatePartialSettings({
-            userSiteSetting: {
-              defaultAreasDashboardDataSource,
-            }
-          })
-        );
+        this.userSiteSettingService.update({ defaultAreasDashboardDataSource });
       });
 
     if (localStorage.getItem('user') !== null) {

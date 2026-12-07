@@ -4,6 +4,7 @@ import {
   OnDestroy,
   OnInit,
   ViewEncapsulation,
+  inject,
 } from "@angular/core";
 import { ActivatedRoute, NavigationEnd, Router } from "@angular/router";
 import {
@@ -12,17 +13,16 @@ import {
   Logger,
   LoggerService,
   RealtimeDataService,
-  UserSiteSettingSelectors,
+  UserSiteSettingService,
   NotificationSelectors,
 } from "core";
 import { BrandingService } from "./services/branding/branding.service";
 import { ToastrService } from "ngx-toastr";
-import {Subject, Subscription, filter, takeUntil, map} from "rxjs";
+import {Subject, Subscription, filter, takeUntil} from "rxjs";
 import { environment } from "../environments/environment";
 import {HttpContext} from "@angular/common/http";
 import {CookieService} from "ngx-cookie-service";
 import { Store } from "@ngrx/store";
-import { concatLatestFrom } from '@ngrx/operators';
 
 @Component({
     selector: "hyt-root",
@@ -48,6 +48,8 @@ export class AppComponent implements OnInit, OnDestroy {
    * logger service
    */
   private logger: Logger;
+
+  private readonly userSiteSettingService = inject(UserSiteSettingService);
 
   logoPaths = this.brandingService.logo;
 
@@ -127,17 +129,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.alarmSubscription = this.store.select(NotificationSelectors.selectLastNotification)
     .pipe(
-      concatLatestFrom(
-        () => this.store.select(UserSiteSettingSelectors.selectNotificationActive)
-      ),
-      filter(
-        ([value, isNotificationEnabled]) => {
-          return !!(isNotificationEnabled && value);
-        }
-      ),
-      map(
-        ([value, isNotificationEnabled]) => value
-      )
+      filter((value) => !!(this.userSiteSettingService.notificationActive() && value))
     )
     .subscribe({
       next: (notification) => {

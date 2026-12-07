@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { HDeviceActions, HPacketActions, HProject, HProjectActions, HProjectService, LiveAlarmActions, RuleActions, UserSiteSettingActions } from 'core';
+import { HDeviceActions, HPacketActions, HProject, HProjectActions, HProjectService, LiveAlarmActions, RuleActions, UserSiteSettingService } from 'core';
 import { BrandingService } from '../branding/branding.service';
 
 @Injectable({
@@ -9,6 +9,8 @@ import { BrandingService } from '../branding/branding.service';
 export class PostLoginService {
 
   private _isLogged = false;
+
+  private readonly userSiteSettingService = inject(UserSiteSettingService);
 
   constructor(
     private brandingService: BrandingService,
@@ -21,7 +23,7 @@ export class PostLoginService {
       this.brandingService.load();
 
       this.fetchProjectsDetails();
-      this.store.dispatch(UserSiteSettingActions.load());
+      this.userSiteSettingService.load();
 
       this.store.dispatch(RuleActions.loadRules());
       this._isLogged = true;
@@ -35,7 +37,7 @@ export class PostLoginService {
     this.store.dispatch(HPacketActions.clearHPackets());
     this.store.dispatch(RuleActions.clearRules());
     this.store.dispatch(LiveAlarmActions.clearLiveAlarms());
-    this.store.dispatch(UserSiteSettingActions.clear());
+    this.userSiteSettingService.clear();
     this._isLogged = false;
   }
 

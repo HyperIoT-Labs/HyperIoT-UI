@@ -34,6 +34,7 @@ export { CoreConfig } from './lib/config.service';
 
 export { NotificationManagerService } from './lib/hyperiot-service/notification-manager/notification-manager.service';
 export * from './lib/hyperiot-service/notification-manager/models/notification.model';
+export * from './lib/hyperiot-service/user-site-setting/user-site-setting.service';
 
 export { GlobalErrorHandlerService } from './lib/hyperiot-service/error-handler/global-error-handler.service';
 export * from './lib/hyperiot-service/error-handler/models/error.model';

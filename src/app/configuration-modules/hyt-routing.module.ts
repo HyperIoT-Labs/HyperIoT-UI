@@ -28,6 +28,7 @@ import { AreasViewComponent } from '../pages/areas/areas-view/areas-view.compone
 import { ProjectStatisticsFormComponent } from '../pages/projects/project-forms/project-statistics-form/project-statistics-form.component';
 import { ProjectAlarmsFormComponent } from '../pages/projects/project-forms/project-alarms-form/project-alarms-form.component';
 import {DashComponent} from '../pages/dash/dash.component';
+import { dashboardModeGuard } from 'widgets';
 import { PostLoginService } from '../services/postLogin/post-login.service';
 import { adminAreaGuard } from '../pages/admin/admin-access.guard';
 
@@ -212,13 +213,21 @@ const hyperiotRoutes: Routes = [
   {
     path: 'dashboards',
     component: DashComponent,
-    canActivate: [LoggedInGuard],
+    canActivate: [LoggedInGuard, dashboardModeGuard],
     data: {
       showToolBar: true,
     }
   },
   {
     path: 'dashboards/:projectId',
+    component: DashComponent,
+    canActivate: [LoggedInGuard, dashboardModeGuard],
+    data: {
+      showToolBar: true,
+    },
+  },
+  {
+    path: 'dashboards/:projectId/:mode',
     component: DashComponent,
     canActivate: [LoggedInGuard],
     data: {
@@ -252,6 +261,14 @@ const hyperiotRoutes: Routes = [
   {
     path: 'areas/:projectId/:areaId/dashboards',
     component: DashComponent,
+    canActivate: [LoggedInGuard, dashboardModeGuard],
+    data: {
+      showToolBar: true,
+    }
+  },
+  {
+    path: 'areas/:projectId/:areaId/dashboards/:mode',
+    component: DashComponent,
     canActivate: [LoggedInGuard],
     data: {
       showToolBar: true,
@@ -260,13 +277,13 @@ const hyperiotRoutes: Routes = [
   {
     path: 'hdevice/:projectId/:hDeviceId/dashboards',
     component: DashComponent,
-    canActivate: [LoggedInGuard],
+    canActivate: [LoggedInGuard, dashboardModeGuard],
     data: {
       showToolBar: true,
     }
   },
   {
-    path: 'hdevice/:projectId/:hDeviceId/dashboards/:datasource',
+    path: 'hdevice/:projectId/:hDeviceId/dashboards/:mode',
     component: DashComponent,
     canActivate: [LoggedInGuard],
     data: {

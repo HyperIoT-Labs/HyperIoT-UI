@@ -1,8 +1,8 @@
 import { animate, group, query, style, transition, trigger } from '@angular/animations';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import {  DialogRef } from 'components';
-import { LiveAlarmSelectors, Logger, LoggerService, UserSiteSettingActions, UserSiteSettingSelectors } from 'core';
+import { LiveAlarmSelectors, Logger, LoggerService, UserSiteSettingService } from 'core';
 
 @Component({
     selector: 'hyt-notification-dialog',
@@ -38,8 +38,8 @@ import { LiveAlarmSelectors, Logger, LoggerService, UserSiteSettingActions, User
     standalone: false
 })
 export class NotificationDialogComponent {
-  /** Notification active get from alarmWrapperService */
-  eventNotificationIsOn = this.store.select(UserSiteSettingSelectors.selectNotificationActive);
+  private readonly userSiteSettingService = inject(UserSiteSettingService);
+  readonly notificationActive = this.userSiteSettingService.notificationActive;
   /** HYOT logger */
   private logger: Logger
 
@@ -63,8 +63,8 @@ export class NotificationDialogComponent {
    * Set off the notification is active OR viceversa
    */
   changeEventNotificationState() {
-    this.logger.info("changeEventNotificationState - new status", this.eventNotificationIsOn);
-    this.store.dispatch(UserSiteSettingActions.toggleNotification());
+    this.userSiteSettingService.toggleNotification();
+    this.logger.info("changeEventNotificationState - new status", this.notificationActive());
   }
 
 }
