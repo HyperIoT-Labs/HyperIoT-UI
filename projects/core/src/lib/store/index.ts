@@ -9,7 +9,6 @@ import { HProjectStore } from './hProjects/hProjects.reducer';
 import { HDeviceStore } from './hDevices/hDevices.reducer';
 import { HPacketStore } from './hPackets/hPackets.reducer';
 import { RuleStore } from './rules/rules.reducer';
-import { UserSiteSettingStore } from './user-site-setting/user-site-setting.reducer';
 
 import { RulesEffects } from './rules';
 import { HProjectsEffects } from './hProjects';
@@ -25,7 +24,6 @@ export * from './hProjects';
 export * from './live-alarms';
 export * from './notification';
 export * from './rules';
-export * from './user-site-setting';
 export * from './data-export-notification';
 
 export namespace HyperiotStore {
@@ -36,7 +34,6 @@ export namespace HyperiotStore {
     hDevices: HDeviceStore.State,
     hPackets: HPacketStore.State,
     notifications: NotificationStore.State,
-    userSiteSetting: UserSiteSettingStore.State,
     dataExportNotification: DataExportNotificationStore.State
   };
 
@@ -47,7 +44,6 @@ export namespace HyperiotStore {
     hDevices: HDeviceStore.reducer,
     hPackets: HPacketStore.reducer,
     notifications: NotificationStore.reducer,
-    userSiteSetting: UserSiteSettingStore.reducer,
     dataExportNotification: DataExportNotificationStore.reducer
   };
 

@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { map } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { DialogRef, OverlayService } from 'components';
-import { UserSiteSettingSelectors, Logger, LoggerService, DataExportNotificationSelectors } from 'core';
+import { UserSiteSettingService, Logger, LoggerService, DataExportNotificationSelectors } from 'core';
 import { DataExportNotificationDialogComponent } from '../../dialogs/data-export-notification-notification-dialog/data-export-notification-dialog.component';
 
 @Component({
@@ -12,8 +12,7 @@ import { DataExportNotificationDialogComponent } from '../../dialogs/data-export
     standalone: false
 })
 export class DataExportNotificationButtonComponent {
-  /** Notification active get from alarmWrapperService */
-  eventNotificationIsOn$ = this.store.select(UserSiteSettingSelectors.selectNotificationActive);
+  readonly notificationActive = inject(UserSiteSettingService).notificationActive;
   /** Overlay object valorized only when panel is open */
   notificationPanel: DialogRef<any>;
   /** HYOT logger */

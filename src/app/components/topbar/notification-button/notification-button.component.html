@@ -2,16 +2,16 @@
     mat-button
     class="event-bell"
     (click)="showPanel($event)"
-    [matTooltip]="tooltipStatus(eventNotificationIsOn | async)"
+    [matTooltip]="tooltipStatus(notificationActive())"
     matTooltipPosition="below"
 >
-    @if (eventNotificationIsOn | async) {
+    @if (notificationActive()) {
     <div
         class="notification-count"
         [ngStyle]="{'font-size': (notificationCount$ | async) > 99 ? '.65em' : '.8em'}"
     >{{ notificationCountLabel$ | async }}</div>
     }
-    <div id="event-notification-btn" [class.off-notification]="!(eventNotificationIsOn | async)">
+    <div id="event-notification-btn" [class.off-notification]="!notificationActive()">
         <span class="hyt-icon icon-hyt_notification"></span>
     </div>
 </button>

@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { DialogRef, OverlayService } from 'components';
-import { LiveAlarmSelectors, Logger, LoggerService, UserSiteSettingSelectors } from 'core';
+import { LiveAlarmSelectors, Logger, LoggerService, UserSiteSettingService } from 'core';
 import { NotificationDialogComponent } from '../../dialogs/notification-dialog/notification-dialog.component';
 import { Store } from '@ngrx/store';
 import { map } from 'rxjs';
@@ -12,8 +12,7 @@ import { map } from 'rxjs';
     standalone: false
 })
 export class NotificationButtonComponent {
-  /** Notification active get from alarmWrapperService */
-  eventNotificationIsOn = this.store.select(UserSiteSettingSelectors.selectNotificationActive);
+  readonly notificationActive = inject(UserSiteSettingService).notificationActive;
   /** Overlay object valorized only when panel is open */
   notificationPanel: DialogRef<any>;
   /** HYOT logger */

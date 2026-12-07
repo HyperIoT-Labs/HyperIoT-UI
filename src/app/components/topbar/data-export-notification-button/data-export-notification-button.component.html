@@ -1,4 +1,4 @@
-@if (eventNotificationIsOn$ | async; as eventNotificationIsOn) {
+@if (notificationActive(); as eventNotificationIsOn) {
 <button
   mat-button
   class="event-bell"
