@@ -11,7 +11,8 @@
                 showSettings: true,
                 showPlay: false,
                 showRefresh: false,
-                showTable: false
+                showTable: false,
+                showSave: columnWidthsChanged()
         }">
         </hyperiot-common-toolbar>
     </header-widget>
@@ -23,6 +24,8 @@
             [headers]="tableHeaders"
             [dataLimit]="TABLE_LIMIT"
             [dataSource]="tableSource"
+            [columnWidths]="columnWidths()"
+            (columnWidthsChange)="onColumnWidthsChange($event)"
             (dataRequest)="dataRequest($event)"
         >
         </hyt-infinite-scrolling-table>

@@ -16,7 +16,7 @@
 .algorithm-history-table thead th {
     position: sticky;
     top: 0;
-    background-color: white;
+    background-color: var(--mat-sys-surface-container-high);
     text-align: left;
     white-space: nowrap;
 }
@@ -84,6 +84,7 @@
 
 .algorithm-history-table .results-table thead th {
     position: static;
+    background-color: transparent;
     font-weight: normal;
     color: grey;
 }

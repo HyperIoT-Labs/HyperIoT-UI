@@ -65,6 +65,7 @@ import { CustomSelectPositionDirective } from './directives/positionSelect.direc
 import { MapDeviceEditComponent } from './hyt-map/components/map-device-edit/map-device-edit.component';
 import { MapDeviceInfoComponent } from './hyt-map/components/map-device-info/map-device-info.component';
 import { FieldValuePipe } from './pipes/field-value.pipe';
+import { ColumnResizeHandleComponent } from './hyt-column-resize/column-resize-handle.component';
 
 @NgModule({
     declarations: [
@@ -139,6 +140,7 @@ import { FieldValuePipe } from './pipes/field-value.pipe';
         PlotlyModule,
         LeafletModule,
         FieldValuePipe,
+        ColumnResizeHandleComponent,
     ],
     exports: [
         CronEditorComponent,

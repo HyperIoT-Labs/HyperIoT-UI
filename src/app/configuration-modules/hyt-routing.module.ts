@@ -28,6 +28,7 @@ import { AreasViewComponent } from '../pages/areas/areas-view/areas-view.compone
 import { ProjectStatisticsFormComponent } from '../pages/projects/project-forms/project-statistics-form/project-statistics-form.component';
 import { ProjectAlarmsFormComponent } from '../pages/projects/project-forms/project-alarms-form/project-alarms-form.component';
 import {DashComponent} from '../pages/dash/dash.component';
+import { dashUnsavedChangesGuard } from '../pages/dash/dash-unsaved-changes.guard';
 import { dashboardModeGuard } from 'widgets';
 import { PostLoginService } from '../services/postLogin/post-login.service';
 import { adminAreaGuard } from '../pages/admin/admin-access.guard';
@@ -230,6 +231,7 @@ const hyperiotRoutes: Routes = [
     path: 'dashboards/:projectId/:mode',
     component: DashComponent,
     canActivate: [LoggedInGuard],
+    canDeactivate: [dashUnsavedChangesGuard],
     data: {
       showToolBar: true,
     },
@@ -270,6 +272,7 @@ const hyperiotRoutes: Routes = [
     path: 'areas/:projectId/:areaId/dashboards/:mode',
     component: DashComponent,
     canActivate: [LoggedInGuard],
+    canDeactivate: [dashUnsavedChangesGuard],
     data: {
       showToolBar: true,
     }
@@ -286,6 +289,7 @@ const hyperiotRoutes: Routes = [
     path: 'hdevice/:projectId/:hDeviceId/dashboards/:mode',
     component: DashComponent,
     canActivate: [LoggedInGuard],
+    canDeactivate: [dashUnsavedChangesGuard],
     data: {
       showToolBar: true,
     }

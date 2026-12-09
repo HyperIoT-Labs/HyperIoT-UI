@@ -1,12 +1,20 @@
 <div class="hyt-lazy-pagination-table">
     <div class="table-wrapper">
-        <table>
+        <table [style.min-width.px]="getTableMinWidth()">
+            <colgroup>
+                @for (header of headers; track header; let index = $index) {
+                    <col [style.width.px]="getColumnWidth(index)">
+                }
+            </colgroup>
             <thead>
                 <tr>
                     @for (header of headers; track header) {
                     <th [matTooltip]="header.label || header.value" matTooltipPosition="above"
                         matTooltipClass="hyt-header-tooltip">
                         {{ header.label || header.value }}
+                        <hyt-column-resize-handle
+                            (resize)="onColumnResize(header, $event)"
+                            (resizeEnd)="onColumnResizeEnd()" />
                     </th>
                     }
                 </tr>
@@ -24,7 +32,7 @@
                       </div>
                       }
                       @if (item.type !== 'FILE') {
-                      {{ data[item.value] | hytFieldValue }}
+                      <div class="cell-content">{{ data[item.value] | hytFieldValue }}</div>
                       }
                     </td>
                     }

@@ -1336,6 +1336,30 @@
         <source>Close</source>
         <target>Chiudi</target>
       </trans-unit>
+      <trans-unit id="HYT_toolbar_save_column_widths" datatype="html">
+        <source>Save column widths</source>
+        <target>Salva larghezza colonne</target>
+      </trans-unit>
+      <trans-unit id="HYT_reset_column_widths" datatype="html">
+        <source>Reset column widths</source>
+        <target>Ripristina larghezza colonne</target>
+      </trans-unit>
+      <trans-unit id="HYT_column_widths_reset_on_apply" datatype="html">
+        <source>The columns will share the available width when you apply the settings</source>
+        <target>Le colonne si divideranno la larghezza disponibile quando applichi le impostazioni</target>
+      </trans-unit>
+      <trans-unit id="HYT_dashboard_unsaved_column_widths" datatype="html">
+        <source>Some table column widths have not been saved.</source>
+        <target>Le larghezze delle colonne di alcune tabelle non sono state salvate.</target>
+      </trans-unit>
+      <trans-unit id="HYT_dashboard_changes_saved" datatype="html">
+        <source>Changes saved</source>
+        <target>Modifiche salvate</target>
+      </trans-unit>
+      <trans-unit id="HYT_dashboard_changes_not_saved" datatype="html">
+        <source>Error saving the changes</source>
+        <target>Errore durante il salvataggio delle modifiche</target>
+      </trans-unit>
       <trans-unit id="HYT_export" datatype="html">
         <source>Export</source>
         <target>Esporta</target>

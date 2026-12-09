@@ -1002,6 +1002,24 @@
       <trans-unit id="HYT_toolbar_close" datatype="html">
         <source>Close</source>
       </trans-unit>
+      <trans-unit id="HYT_toolbar_save_column_widths" datatype="html">
+        <source>Save column widths</source>
+      </trans-unit>
+      <trans-unit id="HYT_reset_column_widths" datatype="html">
+        <source>Reset column widths</source>
+      </trans-unit>
+      <trans-unit id="HYT_column_widths_reset_on_apply" datatype="html">
+        <source>The columns will share the available width when you apply the settings</source>
+      </trans-unit>
+      <trans-unit id="HYT_dashboard_unsaved_column_widths" datatype="html">
+        <source>Some table column widths have not been saved.</source>
+      </trans-unit>
+      <trans-unit id="HYT_dashboard_changes_saved" datatype="html">
+        <source>Changes saved</source>
+      </trans-unit>
+      <trans-unit id="HYT_dashboard_changes_not_saved" datatype="html">
+        <source>Error saving the changes</source>
+      </trans-unit>
       <trans-unit id="HYT_export" datatype="html">
         <source>Export</source>
       </trans-unit>

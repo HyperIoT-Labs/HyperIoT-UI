@@ -93,6 +93,9 @@ export class AlgorithmTableComponent extends BaseTableComponent implements After
       case 'toolbar:fullscreen':
         widgetAction.value = this.allData;
         break;
+      case 'toolbar:save':
+        this.saveColumnWidths();
+        break;
     }
     this.widgetAction.emit(widgetAction);
   }

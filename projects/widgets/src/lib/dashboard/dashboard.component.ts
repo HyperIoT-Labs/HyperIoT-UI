@@ -7,10 +7,11 @@ import {
   OnInit,
   ViewChild,
   ViewEncapsulation,
-  inject
+  inject,
+  viewChild
 } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { ConfirmDialogService, DialogService } from 'components';
+import { ConfirmDialogService, DialogService, HytSelectComponent } from 'components';
 import {
   AlgorithmOfflineDataService,
   Area,
@@ -23,7 +24,7 @@ import {
   OfflineDataService,
   UserSiteSettingService
 } from 'core';
-import { debounceTime, delay, PartialObserver, Subject, Subscription, takeUntil, tap } from 'rxjs';
+import { debounceTime, delay, Observable, PartialObserver, Subject, Subscription, takeUntil, tap } from 'rxjs';
 import { AddWidgetDialogComponent } from './add-widget-dialog/add-widget-dialog.component';
 import { DashboardConfigService } from './dashboard-config.service';
 import { DashboardViewComponent } from './dashboard-view/dashboard-view.component';
@@ -66,6 +67,8 @@ const { REALTIME, OFFLINE } = Dashboard.DashboardTypeEnum;
 export class DashboardComponent implements OnInit, OnDestroy {
   @ViewChild(DashboardViewComponent)
   dashboardView: DashboardViewComponent;
+
+  private readonly projectSelect = viewChild(HytSelectComponent);
 
   timelineDefaultRange: DefaultTimelineRange = null;
 
@@ -359,7 +362,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
    */
   onSelectChange(event) {
     const defaultDatasource = this.userSiteSettingService.defaultProjectsDashboardDataSource();
-    this.router.navigate(['/dashboards', event.value, DASHBOARD_MODES[defaultDatasource]]);
+    this.router.navigate(['/dashboards', event.value, DASHBOARD_MODES[defaultDatasource]]).then((navigated) => {
+      if (!navigated) {
+        this.projectSelect()?.formControl.setValue(this.idProjectSelected);
+      }
+    });
   }
 
   /**
@@ -432,6 +439,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
    */
   saveDashboard() {
     this.dashboardView.saveDashboard();
+  }
+
+  hasUnsavedChanges(): boolean {
+    return this.dashboardView?.dashboardLayout?.hasUnsavedChanges() ?? false;
+  }
+
+  saveUnsavedChanges(): Observable<unknown> {
+    return this.dashboardView.dashboardLayout.saveUnsavedChanges();
   }
 
   openWidgetModal() {

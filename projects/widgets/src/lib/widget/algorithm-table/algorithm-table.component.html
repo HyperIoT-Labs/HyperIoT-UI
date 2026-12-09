@@ -11,7 +11,8 @@
                 showSettings: true,
                 showPlay: false,
                 showRefresh: false,
-                showTable: false
+                showTable: false,
+                showSave: columnWidthsChanged()
             }">
         </hyperiot-common-toolbar>
     </header-widget>
@@ -26,6 +27,8 @@
                 #tableChild
                 [headers]="tableHeaders"
                 [dataSource]="tableSource"
+                [columnWidths]="columnWidths()"
+                (columnWidthsChange)="onColumnWidthsChange($event)"
             >
             </hyt-lazy-pagination-table>
         }

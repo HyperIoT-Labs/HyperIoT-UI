@@ -1,8 +1,9 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewEncapsulation, input, linkedSignal, output } from '@angular/core';
 import { FileHandlerService, HPacketField, HProjectService } from 'core';
 import { Observable, Subject } from 'rxjs';
 import { SelectOption } from '../hyt-select/hyt-select.component';
 import moment from 'moment';
+import { ColumnWidths, getColumnWidth, getTableMinWidth } from '../hyt-column-resize/column-widths';
 
 export type TableRowIndexes = [number, number];
 
@@ -34,6 +35,10 @@ export class HytLazyPaginationTableComponent implements OnInit {
 
   @Input()
   headers: LazyTableHeader[] = [];
+
+  readonly columnWidths = input<ColumnWidths>({});
+  readonly columnWidthsChange = output<ColumnWidths>();
+  private readonly widths = linkedSignal(() => this.columnWidths());
 
   math = Math;
 
@@ -107,6 +112,22 @@ export class HytLazyPaginationTableComponent implements OnInit {
     this.retrieveFile(queryData).subscribe(
       res => this.fileHandlerService.downloadFile(res, moment(queryData.timestamp).format('YYYY-MM-DD HH:mm:ss'), queryData.mimeType)
     );
+  }
+
+  getColumnWidth(index: number): number | null {
+    return getColumnWidth(this.headers, this.widths(), index);
+  }
+
+  getTableMinWidth(): number {
+    return getTableMinWidth(this.headers, this.widths());
+  }
+
+  onColumnResize(header: LazyTableHeader, width: number): void {
+    this.widths.update(widths => ({ ...widths, [header.value]: width }));
+  }
+
+  onColumnResizeEnd(): void {
+    this.columnWidthsChange.emit(this.widths());
   }
 
   updatePageData(asd: number) {

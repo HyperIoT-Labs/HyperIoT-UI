@@ -76,6 +76,10 @@ export class CommonToolbarComponent {
         this.action.emit('toolbar:refresh');
     }
 
+    onSave() {
+        this.action.emit('toolbar:save');
+    }
+
     onSettings() {
         this.action.emit('toolbar:settings');
     }
