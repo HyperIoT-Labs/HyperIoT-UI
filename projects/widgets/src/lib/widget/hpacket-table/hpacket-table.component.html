@@ -12,7 +12,8 @@
         showPlay: serviceType === serviceTypeList.ONLINE,
         showRefresh: false,
         showTable: false,
-        hideFullScreen: this.loadingOfflineData
+        hideFullScreen: this.loadingOfflineData,
+        showSave: columnWidthsChanged()
       }">
     </hyperiot-common-toolbar>
   </header-widget>
@@ -33,13 +34,17 @@
           [headers]="tableHeaders"
           [dataLimit]="TABLE_LIMIT"
           [dataSource]="tableSource"
+          [columnWidths]="columnWidths()"
+          (columnWidthsChange)="onColumnWidthsChange($event)"
           (dataRequest)="dataRequest($event)">
         </hyt-infinite-scrolling-table>
         }
         @if (serviceType === serviceTypeList.ONLINE) {
         <hyt-lazy-pagination-table #tableChild
           [headers]="tableHeaders"
-          [dataSource]="tableSource">
+          [dataSource]="tableSource"
+          [columnWidths]="columnWidths()"
+          (columnWidthsChange)="onColumnWidthsChange($event)">
         </hyt-lazy-pagination-table>
         }
       }

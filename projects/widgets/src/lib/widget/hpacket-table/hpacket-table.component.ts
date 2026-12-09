@@ -183,6 +183,9 @@ export class HpacketTableComponent extends BaseTableComponent implements AfterVi
       case 'toolbar:fullscreen':
         widgetAction.value = this.allData;
         break;
+      case 'toolbar:save':
+        this.saveColumnWidths();
+        break;
     }
     this.widgetAction.emit(widgetAction);
   }

@@ -166,6 +166,17 @@
                     }
                 </div>
 
+                @if (canResetColumnWidths) {
+                    <div class="column-widths-settings">
+                        <button matButton="outlined" type="button" [disabled]="columnWidthsReset()" (click)="columnWidthsReset.set(true)">
+                            <span i18n="@@HYT_reset_column_widths">Reset column widths</span>
+                        </button>
+                        @if (columnWidthsReset()) {
+                            <span i18n="@@HYT_column_widths_reset_on_apply">The columns will share the available width when you apply the settings</span>
+                        }
+                    </div>
+                }
+
             </form>
 
         </div>

@@ -7,10 +7,14 @@ import {
   OnInit,
   Component,
   ViewEncapsulation,
+  input,
+  linkedSignal,
+  output,
 } from '@angular/core';
 import { FileHandlerService, HPacketField, HProjectService } from 'core';
 import { Subject } from 'rxjs';
 import moment from 'moment';
+import { ColumnWidths, getColumnWidth, getTableMinWidth } from '../hyt-column-resize/column-widths';
 
 export interface TableHeader {
   value: string;
@@ -46,6 +50,10 @@ export class HytInfiniteScrollingTableComponent implements OnInit {
 
   @Input()
   dataLimit = 0;
+
+  readonly columnWidths = input<ColumnWidths>({});
+  readonly columnWidthsChange = output<ColumnWidths>();
+  private readonly widths = linkedSignal(() => this.columnWidths());
 
   tableData = [];
   startToLoadData = 200;
@@ -147,10 +155,20 @@ export class HytInfiniteScrollingTableComponent implements OnInit {
     }
   }
 
-  getTdStyleClassByHeader(headers: TableHeader[]): string{
-    const percent = 100 / headers.length;
-    const cssPercent = `${percent.toFixed(3).slice(0,-1)}%`;
-    return cssPercent;
+  getColumnWidth(index: number): number | null {
+    return getColumnWidth(this.headers, this.widths(), index);
+  }
+
+  getTableMinWidth(): number {
+    return getTableMinWidth(this.headers, this.widths());
+  }
+
+  onColumnResize(header: TableHeader, width: number): void {
+    this.widths.update(widths => ({ ...widths, [header.value]: width }));
+  }
+
+  onColumnResizeEnd(): void {
+    this.columnWidthsChange.emit(this.widths());
   }
 
 }

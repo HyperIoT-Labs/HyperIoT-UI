@@ -1,7 +1,8 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, ViewEncapsulation, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { GridStackNode, GridStackOptions, GridStackWidget } from 'gridstack';
+import { ToastrService } from 'ngx-toastr';
 import { elementCB, GridstackComponent } from 'gridstack/dist/angular';
 
 import {
@@ -13,8 +14,9 @@ import {
 } from 'core';
 
 import { ConfirmDialogService, DialogService } from 'components';
-import { Observable, Subject, Subscription } from 'rxjs';
+import { Observable, of, Subject, Subscription } from 'rxjs';
 import { map, takeUntil } from 'rxjs/operators';
+import { BaseWidgetComponent } from '../../base/base-widget/base-widget.component';
 import { WidgetAction, WidgetConfig } from '../../base/base-widget/model/widget.model';
 import { ServiceType } from '../../service/model/service-type';
 import { DashboardConfigService } from '../dashboard-config.service';
@@ -66,6 +68,7 @@ export class WidgetsDashboardLayoutComponent implements OnInit, OnDestroy {
 
   /** Last configuration sent to the server, used to skip saves when nothing changed */
   private lastSavedSnapshot: string;
+  private readonly toastr = inject(ToastrService);
 
   /**
    * Gridstack options of each widget, by widget id.
@@ -425,7 +428,25 @@ export class WidgetsDashboardLayoutComponent implements OnInit, OnDestroy {
       case 'widget:auto-save':
         this.onWidgetSettingClose(data);
         break;
+
+      case 'widget:save':
+        this.saveWidgetChanges(data.widget);
+        break;
     }
+  }
+
+  private saveWidgetChanges(widget: WidgetConfig): void {
+    this.putDashboard()
+      .pipe(takeUntil(this.ngUnsubscribe))
+      .subscribe({
+        next: () => this.toastr.success($localize`:@@HYT_dashboard_changes_saved:Changes saved`),
+        error: () => {
+          // the next save sends the changes again
+          this.lastSavedSnapshot = undefined;
+          widget.instance?.restoreUnsavedChanges();
+          this.toastr.error($localize`:@@HYT_dashboard_changes_not_saved:Error saving the changes`);
+        },
+      });
   }
 
   private openModal(widget: WidgetConfig) {
@@ -540,13 +561,7 @@ export class WidgetsDashboardLayoutComponent implements OnInit, OnDestroy {
   }
 
   saveDashboard(): void {
-    const snapshot = this.getDashboardSnapshot();
-    if (snapshot === this.lastSavedSnapshot) {
-      return;
-    }
-    this.lastSavedSnapshot = snapshot;
-
-    this.configService.putConfig(this.dashboardValue.id, this.dashboard)
+    this.putDashboard()
       .pipe(
         takeUntil(this.ngUnsubscribe)
       )
@@ -555,6 +570,30 @@ export class WidgetsDashboardLayoutComponent implements OnInit, OnDestroy {
           console.log('Dashboard updated');
         }
       });
+  }
+
+  hasUnsavedChanges(): boolean {
+    return this.getWidgetsWithUnsavedChanges().length > 0;
+  }
+
+  saveUnsavedChanges(): Observable<unknown> {
+    this.getWidgetsWithUnsavedChanges().forEach((widget) => widget.applyUnsavedChanges());
+    return this.putDashboard();
+  }
+
+  private putDashboard(): Observable<unknown> {
+    const snapshot = this.getDashboardSnapshot();
+    if (snapshot === this.lastSavedSnapshot) {
+      return of(null);
+    }
+    this.lastSavedSnapshot = snapshot;
+    return this.configService.putConfig(this.dashboardValue.id, this.dashboard);
+  }
+
+  private getWidgetsWithUnsavedChanges(): BaseWidgetComponent[] {
+    return this.dashboard
+      .map(({ instance }) => instance)
+      .filter((instance): instance is BaseWidgetComponent => !!instance?.hasUnsavedChanges());
   }
 
   private getTimestampFieldValue(packet: HPacket): number {

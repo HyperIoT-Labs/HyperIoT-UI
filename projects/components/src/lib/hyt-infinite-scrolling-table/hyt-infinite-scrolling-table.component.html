@@ -1,12 +1,20 @@
 <div class="hyt-lazy-pagination-table">
   <div #tableContainer class="table-wrapper" (scroll)="onScroll()">
-    <table>
+    <table [style.min-width.px]="getTableMinWidth()">
+      <colgroup>
+        @for (header of headers; track header; let index = $index) {
+          <col [style.width.px]="getColumnWidth(index)">
+        }
+      </colgroup>
       <thead>
         <tr>
           @for (header of headers; track header) {
           <th [matTooltip]="header.label || header.value" matTooltipPosition="above"
             matTooltipClass="hyt-header-tooltip">
             {{ header.label || header.value }}
+            <hyt-column-resize-handle
+              (resize)="onColumnResize(header, $event)"
+              (resizeEnd)="onColumnResizeEnd()" />
           </th>
           }
         </tr>
@@ -15,7 +23,7 @@
         @for (data of tableData; track data) {
         <tr class="single-row-data-elements">
           @for (item of headers; track item) {
-          <td [ngStyle]="{'width': getTdStyleClassByHeader(headers)}">
+          <td>
             @if (item.type === 'FILE') {
             <div class="file-cell">
               <span class="hyt-icon icon-hyt_search" (click)="openFile(data[item.value])"></span>
@@ -23,7 +31,7 @@
             </div>
             }
             @if (item.type !== 'FILE') {
-            {{ data[item.value] | hytFieldValue }}
+            <div class="cell-content">{{ data[item.value] | hytFieldValue }}</div>
             }
           </td>
           }

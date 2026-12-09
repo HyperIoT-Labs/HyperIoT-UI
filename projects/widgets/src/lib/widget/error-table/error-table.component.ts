@@ -120,6 +120,9 @@ export class ErrorTableComponent extends BaseTableComponent implements AfterView
       case 'toolbar:fullscreen':
         widgetAction.value = this.allData;
         break;
+      case 'toolbar:save':
+        this.saveColumnWidths();
+        break;
     }
     this.widgetAction.emit(widgetAction);
   }

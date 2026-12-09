@@ -43,6 +43,11 @@
       <span class="hyt-icon icon-hyt_statistics"></span>
     </button>
     }
+    @if (config.showSave) {
+    <button i18n-title="@@HYT_toolbar_save_column_widths" title="Save column widths" (click)="onSave()">
+      <span class="hyt-icon icon-hyt_save"></span>
+    </button>
+    }
     @if (!config.hideFullScreen) {
     <button class="toolbar-button drag-handle" i18n-title="@@HYT_toolbar_full_screen" title="Full Screen" (click)="onFullScreen()">
       <span class="hyt-icon icon-hyt_plusX"></span>

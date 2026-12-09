@@ -1,8 +1,9 @@
-import {Component, Inject, OnInit, ViewChild, ViewEncapsulation} from '@angular/core';
+import {Component, Inject, OnInit, ViewChild, ViewEncapsulation, signal} from '@angular/core';
 import {NgForm} from '@angular/forms';
 import { DIALOG_DATA, DialogRef } from 'components';
 import {Subject} from 'rxjs';
 import { AutoUpdateConfigStatus, ConfigModel } from '../../base/base-widget/model/widget.model';
+import { BaseTableComponent } from '../../base/base-table/base-table.component';
 
 @Component({
     selector: 'hyperiot-widget-settings-dialog',
@@ -25,6 +26,9 @@ export class WidgetSettingsDialogComponent implements OnInit {
 
   autoUpdateConfigStatus: AutoUpdateConfigStatus = AutoUpdateConfigStatus.UNNECESSARY;
 
+  canResetColumnWidths = false;
+  readonly columnWidthsReset = signal(false);
+
   constructor(
     private dialogRef: DialogRef<any>,
     @Inject(DIALOG_DATA) public data: any,
@@ -37,6 +41,7 @@ export class WidgetSettingsDialogComponent implements OnInit {
     this.dialogDataState = 1;
     this.areaId = this.data.areaId;
     this.hDeviceId = this.data.hDeviceId;
+    this.canResetColumnWidths = this.widget.instance instanceof BaseTableComponent && this.widget.instance.hasColumnWidths();
 
     this.autoUpdateConfig();
 
@@ -66,6 +71,9 @@ export class WidgetSettingsDialogComponent implements OnInit {
     this.widget.name = this.widgetName;
     // signal 'apply' to widget specific config component
     this.modalApply.next('apply');
+    if (this.columnWidthsReset()) {
+      this.widget.instance.resetColumnWidths();
+    }
     // reconfigure widget instance with new values
     this.widget.instance.configure();
     // close dialog

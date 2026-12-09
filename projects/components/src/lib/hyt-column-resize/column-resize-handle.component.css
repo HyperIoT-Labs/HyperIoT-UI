@@ -1,0 +1,23 @@
+:host {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+:host::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 3px;
+  height: 100%;
+}
+
+:host(:hover)::after,
+:host(.resizing)::after {
+  background-color: var(--mat-sys-primary);
+}
