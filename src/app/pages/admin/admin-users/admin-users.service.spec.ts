@@ -39,12 +39,11 @@ describe('AdminUsersService', () => {
     service = TestBed.inject(AdminUsersService);
   });
 
-  it('creates the user with trimmed fields and password, then assigns its roles', async () => {
+  it('creates the user active, with trimmed fields and password, then assigns its roles', async () => {
     const result = await firstValueFrom(service.create(formValue));
 
     const sent = hUserService.saveHUser.mock.calls[0][0] as HUser;
-    expect(sent).toMatchObject({ username: 'mrossi', password: RULE_COMPLIANT_VALUE, entityVersion: 1 });
-    expect(sent).not.toHaveProperty('active');
+    expect(sent).toMatchObject({ username: 'mrossi', password: RULE_COMPLIANT_VALUE, entityVersion: 1, active: true });
     expect(sent).not.toHaveProperty('admin');
     expect(rolesService.saveUserRole.mock.calls.map(call => [call[0], call[1]])).toEqual([[4, 10], [5, 10]]);
     expect(result).toEqual({ user: expect.objectContaining({ id: 10 }), failedRoleIds: [] });

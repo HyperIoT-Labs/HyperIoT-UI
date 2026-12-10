@@ -50,10 +50,12 @@ export class AdminUsersService {
     });
   }
 
+  /** `active` is always true, here and in `update`: the backend disables the user when it is missing. */
   create(value: UserFormValue): Observable<UserSaveResult> {
     const user: HUser = {
       entityVersion: 1,
       ...this.userFields(value),
+      active: true,
       password: value.password,
       passwordConfirm: value.passwordConfirm,
     };
