@@ -3,6 +3,8 @@
 }
 
 .relative-content{
+    display: block;
+    height: 100%;
     position: relative;
 }
 

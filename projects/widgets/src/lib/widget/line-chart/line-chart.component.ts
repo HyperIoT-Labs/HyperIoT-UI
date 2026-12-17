@@ -316,6 +316,18 @@ export class LineChartComponent extends BaseChartComponent implements OnInit, On
             return Object.values(this.widget.config.packetFields).some(prop => obj.hasOwnProperty(prop));
           });
 
+          const controller = this.dataChannel.controller;
+          if (
+            this.serviceType === ServiceType.OFFLINE &&
+            filteredEvent.length === 0 &&
+            !controller.rangeLoaded &&
+            !controller.isLoadAllRangeDataRunning
+          ) {
+            // none of the packets of this page has the fields: load the next page
+            this.dataService.loadNextData(this.channelId);
+            return;
+          }
+
           await this.computePacketData(filteredEvent);
         });
     }
@@ -351,6 +363,7 @@ export class LineChartComponent extends BaseChartComponent implements OnInit, On
     this.logger.debug('computePacketData', packetData);
 
     if (packetData.length === 0) {
+      this.loadingOfflineData = false;
       return;
     }
 
